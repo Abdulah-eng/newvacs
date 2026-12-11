@@ -380,7 +380,7 @@ export function PatientInterviewTab({ c, chat, interview, discovered, onAsk, onF
           question: text, chatHistory: chat, weekId: c.ENCOUNTER.week,
           diseaseStates: c.ENCOUNTER.diseaseStates, patientId: c.id, visitDay: c.ENCOUNTER.day,
           patientMasterProfile: c.PATIENT,
-          dailyCaseFacts: { vitals: c.VITALS, labs: c.LABS, problems: c.PROBLEMS, meds: c.MEDICATIONS, subjective: c.SUBJECTIVE_DOCUMENTED },
+          dailyCaseFacts: { chiefConcern: c.ENCOUNTER?.chiefConcern, vitals: c.VITALS, labs: c.LABS, problems: c.PROBLEMS, meds: c.MEDICATIONS, subjective: c.SUBJECTIVE_DOCUMENTED },
           aiQaGuide: c.INTERVIEW_KNOWLEDGE, hiddenInfoMap: Array.isArray(c.INTERVIEW_KNOWLEDGE) ? c.INTERVIEW_KNOWLEDGE.filter(k => k.field) : [],
         })
       })

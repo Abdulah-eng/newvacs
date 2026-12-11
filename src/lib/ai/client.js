@@ -29,7 +29,8 @@ export async function callJsonLlm(messages, modelOverride = null) {
   }
 
   let lastError = null
-  for (const model of modelsToTry) {
+  for (let i = 0; i < modelsToTry.length; i++) {
+    const model = modelsToTry[i]
     try {
       const response = await anthropic.messages.create({
         model: model,
@@ -82,20 +83,33 @@ export async function callJsonLlm(messages, modelOverride = null) {
     } catch (err) {
       console.warn(`Failed callJsonLlm with model ${model}:`, err.message)
       lastError = err
-      const isRateOrLimitError = 
-        err.message.includes('rate_limit') || 
-        err.message.includes('Limit 6000') || 
-        err.message.includes('Request too large') || 
-        err.message.includes('413') ||
-        err.message.includes('429') ||
-        err.status === 413 || 
-        err.status === 429
+      const msg = (err.message || '').toLowerCase()
+      const isRetryableError =
+        err instanceof SyntaxError ||
+        msg.includes('json') ||
+        msg.includes('rate_limit') ||
+        msg.includes('limit 6000') ||
+        msg.includes('request too large') ||
+        msg.includes('overloaded') ||
+        msg.includes('timeout') ||
+        msg.includes('fetch failed') ||
+        msg.includes('econnreset') ||
+        msg.includes('413') ||
+        msg.includes('429') ||
+        msg.includes('500') ||
+        msg.includes('502') ||
+        msg.includes('503') ||
+        msg.includes('529') ||
+        err.status === 413 ||
+        err.status === 429 ||
+        err.status >= 500
 
-      if (isRateOrLimitError && modelsToTry.indexOf(model) < modelsToTry.length - 1) {
-        console.log(`Retrying with fallback model...`)
-        continue // Try next model
+      if (isRetryableError && i < modelsToTry.length - 1) {
+        await new Promise(r => setTimeout(r, 350 * (i + 1)))
+        console.log(`Retrying callJsonLlm (attempt ${i + 2})...`)
+        continue // Try next attempt/model
       }
-      throw err // For other errors (like invalid API key), fail immediately
+      throw err // For non-retryable errors (like invalid API key), fail immediately
     }
   }
   throw lastError

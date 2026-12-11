@@ -135,7 +135,7 @@ function SimulationShellInner({ caseData, onExit }) {
               </button>
               <div className="flex items-center gap-4">
                 <span className="grid place-items-center w-[52px] h-[52px] rounded-full border border-white/20 bg-white/10 font-head text-[22px] font-medium tracking-wide">
-                  {P.name.split(' ').map(n=>n[0]).join('')}
+                  {P.name.split(' ').map(n => n[0]).join('')}
                 </span>
                 <div className="flex flex-col">
                   <h1 className="font-serif text-[26px] leading-tight font-medium tracking-wide">{P.name}</h1>
@@ -156,46 +156,46 @@ function SimulationShellInner({ caseData, onExit }) {
                 <p className="text-[12px] text-slate-300 mt-1">{P.setting || 'Collaborative Practice Ambulatory Care Clinic (within Primary Care)'}</p>
               </div>
               <div className="flex items-center gap-2 py-1">
-                 <button onClick={reset} className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 hover:bg-white/20 px-3.5 py-2 text-[12px] font-semibold transition tracking-wide">
-                   <RotateCcw size={14} /> Reset
-                 </button>
-                 <button onClick={onExit} className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 hover:bg-white/20 px-3.5 py-2 text-[12px] font-semibold transition tracking-wide">
-                   <LogOut size={14} /> Exit
-                 </button>
+                <button onClick={reset} className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 hover:bg-white/20 px-3.5 py-2 text-[12px] font-semibold transition tracking-wide">
+                  <RotateCcw size={14} /> Reset
+                </button>
+                <button onClick={onExit} className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 hover:bg-white/20 px-3.5 py-2 text-[12px] font-semibold transition tracking-wide">
+                  <LogOut size={14} /> Exit
+                </button>
               </div>
             </div>
           </div>
 
           {/* Middle Row: Columns */}
-          <div className="flex gap-6 overflow-x-auto thin-scroll">
-            <div className="flex-1 flex min-w-max border-l border-transparent">
-              <div className="border-r border-white/15 pr-6">
-                 <p className="text-[11px] text-slate-400 font-bold tracking-wider uppercase">CODE STATUS</p>
-                 <p className="text-[13px] text-white mt-1 font-medium">{P.codeStatus || 'Full Code'}</p>
+          <div className="flex flex-wrap gap-y-3">
+            <div className="flex-1 flex flex-wrap gap-y-3 items-start">
+              <div className="border-r border-white/15 pr-5">
+                <p className="text-[11px] text-slate-400 font-bold tracking-wider uppercase">CODE STATUS</p>
+                <p className="text-[13px] text-white mt-1 font-medium">{P.codeStatus || 'Full Code'}</p>
               </div>
-              <div className="border-r border-white/15 px-6">
-                 <p className="text-[11px] text-slate-400 font-bold tracking-wider uppercase">ISOLATION</p>
-                 <p className="text-[13px] text-white mt-1 font-medium">{P.isolation || 'None'}</p>
+              <div className="border-r border-white/15 px-5">
+                <p className="text-[11px] text-slate-400 font-bold tracking-wider uppercase">ISOLATION</p>
+                <p className="text-[13px] text-white mt-1 font-medium">{P.isolation || 'None'}</p>
               </div>
-              <div className="border-r border-white/15 px-6">
-                 <p className="text-[11px] text-slate-400 font-bold tracking-wider uppercase">COVERAGE</p>
-                 <p className="text-[13px] text-white mt-1 font-medium">{P.coverage || 'Aetna — Choice POS II (PPO)'}</p>
+              <div className="border-r border-white/15 px-5">
+                <p className="text-[11px] text-slate-400 font-bold tracking-wider uppercase">COVERAGE</p>
+                <p className="text-[13px] text-white mt-1 font-medium">{P.coverage || 'Aetna — Choice POS II (PPO)'}</p>
               </div>
-              <div className="border-r border-white/15 px-6">
-                 <p className="text-[11px] text-slate-400 font-bold tracking-wider uppercase">PHARMACIST OF RECORD</p>
-                 <p className="text-[13px] text-white mt-1 font-medium">{P.pharmacist || 'R. Patel, PharmD (Ambulatory Care)'}</p>
+              <div className="border-r border-white/15 px-5">
+                <p className="text-[11px] text-slate-400 font-bold tracking-wider uppercase">PHARMACIST OF RECORD</p>
+                <p className="text-[13px] text-white mt-1 font-medium break-words">{P.pharmacist || 'R. Patel, PharmD (Ambulatory Care)'}</p>
               </div>
-              <div className="border-r border-white/15 px-6">
-                 <p className="text-[11px] text-slate-400 font-bold tracking-wider uppercase">CARE MANAGER</p>
-                 <p className="text-[13px] text-white mt-1 font-medium">{P.careManager || 'S. Nguyen, RN (Chronic Care Mgmt)'}</p>
+              <div className="border-r border-white/15 px-5">
+                <p className="text-[11px] text-slate-400 font-bold tracking-wider uppercase">CARE MANAGER</p>
+                <p className="text-[13px] text-white mt-1 font-medium">{P.careManager || 'S. Nguyen, RN (Chronic Care Mgmt)'}</p>
               </div>
-              <div className="border-r border-white/15 px-6">
-                 <p className="text-[11px] text-slate-400 font-bold tracking-wider uppercase">LAST SEEN</p>
-                 <p className="text-[13px] text-white mt-1 font-medium">{P.lastSeen || '03/18/2026'}</p>
+              <div className="border-r border-white/15 px-5">
+                <p className="text-[11px] text-slate-400 font-bold tracking-wider uppercase">LAST SEEN</p>
+                <p className="text-[13px] text-white mt-1 font-medium">{P.lastSeen || '03/18/2026'}</p>
               </div>
-              <div className="px-6">
-                 <p className="text-[11px] text-slate-400 font-bold tracking-wider uppercase">NEXT APPT</p>
-                 <p className="text-[13px] text-white mt-1 font-medium">{P.nextAppt || '06/30/2026 10:30'}</p>
+              <div className="pl-5">
+                <p className="text-[11px] text-slate-400 font-bold tracking-wider uppercase">NEXT APPT</p>
+                <p className="text-[13px] text-white mt-1 font-medium">{P.nextAppt || '06/30/2026 10:30'}</p>
               </div>
             </div>
           </div>
@@ -206,9 +206,9 @@ function SimulationShellInner({ caseData, onExit }) {
               <p className="text-[11px] text-slate-400 font-bold tracking-wider uppercase mb-2">FLAGS</p>
               <div className="flex gap-2">
                 {(P.flags || ['Fall risk', 'Advance directive', 'FYI']).map((flag, i) => (
-                   <span key={i} className="text-[11px] font-bold tracking-wide bg-white/10 px-2 py-0.5 rounded text-white">
-                     {flag}
-                   </span>
+                  <span key={i} className="text-[11px] font-bold tracking-wide bg-white/10 px-2 py-0.5 rounded text-white">
+                    {flag}
+                  </span>
                 ))}
               </div>
             </div>
@@ -233,8 +233,7 @@ function SimulationShellInner({ caseData, onExit }) {
                 const Icon = t.icon
                 return (
                   <button key={t.id} onClick={() => openTab(t.id)}
-                    className={`w-full flex items-center gap-2.5 px-4 py-2 text-[13px] transition border-l-2 ${
-                      on ? 'border-teal bg-teal/5 text-navy font-semibold' : 'border-transparent text-slate-600 hover:bg-slate-50'}`}>
+                    className={`w-full flex items-center gap-2.5 px-4 py-2 text-[13px] transition border-l-2 ${on ? 'border-teal bg-teal/5 text-navy font-semibold' : 'border-transparent text-slate-600 hover:bg-slate-50'}`}>
                     <Icon size={15} className={on ? 'text-teal' : 'text-slate-400'} /> {t.label}
                   </button>
                 )
@@ -259,7 +258,7 @@ function SimulationShellInner({ caseData, onExit }) {
           {/* Main content */}
           <main className="flex-1 min-h-0 overflow-y-auto thin-scroll">
             <div className="max-w-5xl mx-auto px-4 sm:px-5 py-6">
-              
+
               {/* Standard tabs mount/unmount to keep DOM light and trigger fade-up */}
               {active !== 'interview' && (
                 <div key={active} className="fade-up">
@@ -284,7 +283,7 @@ function SimulationShellInner({ caseData, onExit }) {
               <div className={active === 'interview' ? 'block fade-up' : 'hidden'}>
                 <PatientInterviewTab c={caseData} chat={state.chat} interview={state.interview} discovered={state.discovered} onAsk={ask} onField={setInterview} isActive={active === 'interview'} />
               </div>
-              
+
             </div>
           </main>
         </div>

@@ -192,6 +192,8 @@ function Feedback({ result, patientName, visitDay, weekLabel }) {
       .map(f => `<div style="margin-bottom:6px;font-size:12px"><strong>${f.recommendation}:</strong> ${f.explanation}</div>`)
       .join('')
 
+    const hasGoldComparison = !!(result.gold_standard_comparison && String(result.gold_standard_comparison).trim() && String(result.gold_standard_comparison).trim() !== '—')
+
     const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -210,10 +212,10 @@ function Feedback({ result, patientName, visitDay, weekLabel }) {
     .section-title.red { color: #dc2626; }
     p { font-size: 13px; line-height: 1.6; color: #374151; }
     hr { border: none; border-top: 1px solid #e2e8f0; margin: 16px 0; }
-    .ded-row { display: flex; gap: 8px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid #f1f5f9; font-size: 12px; }
-    .ded-id { font-family: monospace; font-weight: 700; color: #475569; white-space: nowrap; min-width: 56px; }
-    .ded-pts { font-weight: 700; white-space: nowrap; min-width: 52px; }
-    .ded-reason { color: #374151; line-height: 1.5; }
+    .ded-row { display: flex; gap: 10px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid #f1f5f9; font-size: 12px; }
+    .ded-id { font-family: monospace; font-weight: 700; color: #475569; flex: 0 0 auto; min-width: 112px; white-space: nowrap; }
+    .ded-pts { font-weight: 700; white-space: nowrap; flex: 0 0 auto; min-width: 60px; }
+    .ded-reason { color: #374151; line-height: 1.5; flex: 1 1 auto; min-width: 0; }
     .disclaimer { font-size: 11px; color: #94a3b8; margin-top: 24px; border-top: 1px solid #e2e8f0; padding-top: 12px; }
     @media print { body { padding: 16px; } }
   </style>
@@ -240,11 +242,11 @@ function Feedback({ result, patientName, visitDay, weekLabel }) {
     <div class="section-title amber">Point Deductions (${deductions.length} item${deductions.length !== 1 ? 's' : ''})</div>
     ${deductionLines}
   </div>` : ''}
-  <hr/>
+  ${hasGoldComparison ? `<hr/>
   <div class="section">
     <div class="section-title navy">⚑ Gold Standard Comparison</div>
-    <p>${result.gold_standard_comparison || '—'}</p>
-  </div>
+    <p>${result.gold_standard_comparison}</p>
+  </div>` : ''}
 
   <p class="disclaimer">This is AI-generated formative feedback — a study aid. Use your preceptor's judgment as the final word.</p>
 </body>
@@ -340,12 +342,14 @@ function Feedback({ result, patientName, visitDay, weekLabel }) {
           )}
         </div>
 
-        <div className="pt-4">
-          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-navy mb-2">
-            <GraduationCap size={13} /> Gold Standard Comparison
-          </p>
-          <p className="text-[13px] text-slate-700 leading-relaxed">{result.gold_standard_comparison}</p>
-        </div>
+        {result.gold_standard_comparison && String(result.gold_standard_comparison).trim() && String(result.gold_standard_comparison).trim() !== '—' && (
+          <div className="pt-4">
+            <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-navy mb-2">
+              <GraduationCap size={13} /> Gold Standard Comparison
+            </p>
+            <p className="text-[13px] text-slate-700 leading-relaxed">{result.gold_standard_comparison}</p>
+          </div>
+        )}
       </div>
 
       <div className="px-5 py-3 bg-slate-50 border-t border-slate-100">

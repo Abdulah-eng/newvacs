@@ -13,8 +13,13 @@ const chartTabs = fs.readFileSync(path.join(__dirname, '../src/components/ChartT
 const iconMap = fs.readFileSync(path.join(__dirname, '../src/lib/iconMap.js'), 'utf8');
 const subjectiveTab = fs.readFileSync(path.join(__dirname, '../src/components/SubjectiveTab.jsx'), 'utf8');
 
+const soapNoteTab = fs.readFileSync(path.join(__dirname, '../src/components/SOAPNoteTab.jsx'), 'utf8');
+const simulationShell = fs.readFileSync(path.join(__dirname, '../src/components/SimulationShell.jsx'), 'utf8');
+const aiClient = fs.readFileSync(path.join(__dirname, '../src/lib/ai/client.js'), 'utf8');
+const interviewTab = fs.readFileSync(path.join(__dirname, '../src/components/PatientInterviewTab.jsx'), 'utf8');
+
 let passed = 0;
-let total = 43;
+let total = 51;
 
 // 1. MT-TUE-01: 2A.5 full credit accepts SpO2 98% with or without room air
 try {
@@ -506,6 +511,117 @@ try {
   console.log('✅ W4-RUBRICS-SUM: All 9 Week 4 rubrics sum to exactly 100.00 points');
   passed++;
 } catch (e) { console.error('❌ W4-RUBRICS-SUM failed:', e.message); }
+
+// 37. W4-UI-HEADER-AND-FEEDBACK: Header wrapping and PDF/Feedback Gold Standard & deduction styling
+try {
+  assert(simulationShell.includes('{/* Middle Row: Columns */}\n          <div className="flex flex-wrap gap-y-3">') || simulationShell.includes('{/* Middle Row: Columns */}\r\n          <div className="flex flex-wrap gap-y-3">'));
+  assert(soapNoteTab.includes("result.gold_standard_comparison && String(result.gold_standard_comparison).trim()"));
+  assert(soapNoteTab.includes('min-width: 112px;'));
+  console.log('✅ W4-UI-HEADER-AND-FEEDBACK: Header wraps cleanly and empty Gold Standard Comparison / deduction overlap fixed');
+  passed++;
+} catch (e) { console.error('❌ W4-UI-HEADER-AND-FEEDBACK failed:', e.message); }
+
+// 38. W4-LAB-ALIASES: ChartTabs handles Week 4 lab panel aliases and fallback group
+try {
+  for (const alias of ["'HbA1c'", "'Total Chol'", "'TG'", "'Hgb'", "'Plt'", "'K'"]) {
+    assert(chartTabs.includes(alias), `Missing alias ${alias} in ChartTabs.jsx`);
+  }
+  assert(chartTabs.includes("name: 'OTHER LABS'"));
+  console.log('✅ W4-LAB-ALIASES: ChartTabs renders Week 4 lab aliases and OTHER LABS fallback');
+  passed++;
+} catch (e) { console.error('❌ W4-LAB-ALIASES failed:', e.message); }
+
+// 39. W4-INTERVIEW-RETRY-AND-CC: AI client retries transient errors and PatientInterviewTab sends chiefConcern
+try {
+  assert(aiClient.includes('for (let i = 0; i < modelsToTry.length; i++)'));
+  assert(aiClient.includes('err instanceof SyntaxError'));
+  assert(interviewTab.includes('chiefConcern: c.ENCOUNTER?.chiefConcern'));
+  console.log('✅ W4-INTERVIEW-RETRY-AND-CC: Transient AI interview retry and chiefConcern context enabled');
+  passed++;
+} catch (e) { console.error('❌ W4-INTERVIEW-RETRY-AND-CC failed:', e.message); }
+
+// 40. W4-MT-REPORT: Michael Thompson Week 4 audit report fixes
+try {
+  const allW4Cases = patientsW4.W4_CASES || [];
+  const mtCases = allW4Cases.filter(c => c.PATIENT?.name === 'Michael Thompson');
+  assert.strictEqual(mtCases.length, 3);
+  for (const mc of mtCases) {
+    const tdap = mc.IMMUNIZATIONS.find(i => (i.name || i.vaccine) === 'Tdap');
+    assert(tdap && tdap.flag === 'normal' && tdap.status.includes('Up to date'), `MT Tdap invalid in ${mc.id}`);
+    const fh = mc.SUBJECTIVE_DOCUMENTED.find(s => s.label === 'Family History');
+    assert(fh && !fh.value.includes('CAD/HF'), `MT FH still has CAD/HF in ${mc.id}`);
+  }
+  const mtWed = allW4Cases.find(c => c.id === 'w4-michael_t4-wed');
+  const mtThu = allW4Cases.find(c => c.id === 'w4-michael_t4-thu');
+  assert(JSON.stringify(mtWed).includes('1 kg'));
+  assert(mtThu.ENCOUNTER.type.includes('6-Month Follow-Up'));
+  assert(JSON.stringify(mtThu).includes('Maximally tolerated dose'));
+  console.log('✅ W4-MT-REPORT: Michael Thompson Tdap, FH, Wed weight trend, and Thu encounter/metoprolol fixes verified');
+  passed++;
+} catch (e) { console.error('❌ W4-MT-REPORT failed:', e.message); }
+
+// 41. W4-AB-REPORT: Angela Brooks Week 4 audit report fixes
+try {
+  const allW4Cases = patientsW4.W4_CASES || [];
+  const abTue = allW4Cases.find(c => c.id === 'w4-angela_b-tue');
+  const abWed = allW4Cases.find(c => c.id === 'w4-angela_b-wed');
+  const abThu = allW4Cases.find(c => c.id === 'w4-angela_b-thu');
+  assert(JSON.stringify(abTue).includes('intermediate dose'));
+  assert(!JSON.stringify(abWed).includes('NT-proBNP 210'));
+  assert(JSON.stringify(abWed).includes('BNP 210'));
+  assert(!JSON.stringify(abThu.PROBLEMS).includes('No medication changes needed today'));
+  assert(JSON.stringify(abThu.PROBLEMS).includes('no MRA'));
+  const rub3B7 = rubrics['Week4_Patient_B_Thursday'].find(x => x.id === '3B.7');
+  assert(rub3B7.fullCredit.includes('MRA') && rub3B7.zeroCredit === '—');
+  console.log('✅ W4-AB-REPORT: Angela Brooks ARNI dose framing, BNP 210, and Thu HFrEF optimization rubric verified');
+  passed++;
+} catch (e) { console.error('❌ W4-AB-REPORT failed:', e.message); }
+
+// 42. W4-RJ-REPORT: Robert Jenkins CHA2DS2-VASc=6, Wed card order, comorbidities, 2023 ACC/AHA guideline
+try {
+  const allW4Cases = patientsW4.W4_CASES || [];
+  const rjCases = allW4Cases.filter(c => c.PATIENT?.name === 'Robert Jenkins');
+  assert.strictEqual(rjCases.length, 3);
+  for (const rc of rjCases) {
+    const s = JSON.stringify(rc);
+    assert(!s.includes('CHA2DS2-VASc = 4'), `Stale CHA2DS2-VASc = 4 in ${rc.id}`);
+    assert(s.includes('CHA2DS2-VASc = 6'), `Missing CHA2DS2-VASc = 6 in ${rc.id}`);
+    assert(!s.includes('VTE guideline'), `Stale VTE guideline in ${rc.id}`);
+    assert(JSON.stringify(rc.PROBLEMS).includes('T2DM') || JSON.stringify(rc.PROBLEMS).includes('Type 2 Diabetes'));
+  }
+  const rjWed = allW4Cases.find(c => c.id === 'w4-robert_j4-wed');
+  const idxA4 = rjWed.ASSESSMENT_CARDS.findIndex(a => a.id === 'w4c2_a4');
+  const idxA5 = rjWed.ASSESSMENT_CARDS.findIndex(a => a.id === 'w4c2_a5');
+  assert(idxA4 >= 0 && idxA5 >= 0 && idxA4 < idxA5, 'w4c2_a4 should precede w4c2_a5');
+  console.log('✅ W4-RJ-REPORT: Robert Jenkins CHA2DS2-VASc=6, card order, comorbidities, and 2023 AFib guideline verified');
+  passed++;
+} catch (e) { console.error('❌ W4-RJ-REPORT failed:', e.message); }
+
+// 43. W4-RJ-PROMPTS-CHA2DS2: Prompts reject CHA2DS2-VASc=4 and flag VTE guideline misuse
+try {
+  assert(prompts.includes('Accept CHA2DS2-VASc calculated as 6'));
+  assert(prompts.includes('ONLY as the correct score'));
+  assert(prompts.includes('flag VTE guideline misuse for AFib'));
+  console.log('✅ W4-RJ-PROMPTS-CHA2DS2: Prompts enforce CHA2DS2-VASc = 6 only and reject VTE guideline misuse');
+  passed++;
+} catch (e) { console.error('❌ W4-RJ-PROMPTS-CHA2DS2 failed:', e.message); }
+
+// 44. W4-ALL-W4-RUBRICS-AUDIT: Week 4 rubrics cleaned of stale weight, FH, and VTE strings
+try {
+  const w4RubricStr = Object.keys(rubrics)
+    .filter(k => k.startsWith('Week4_'))
+    .map(k => JSON.stringify(rubrics[k]))
+    .join('\n');
+  assert(!w4RubricStr.includes('down 2 kg'));
+  assert(!w4RubricStr.includes('Notes father with CAD/HF'));
+  assert(!w4RubricStr.includes('2026 AHA/ACC VTE'));
+  assert(!w4RubricStr.includes('2026 AHA/ACC PE/VTE'));
+  assert(!w4RubricStr.includes('2026 PE/VTE'));
+  const item1B17 = rubrics['Week4_Patient_B_Wednesday'].find(x => x.id === '1B.17');
+  assert(item1B17.fullCredit.includes('major bleeding') && item1B17.fullCredit.includes('ED visits') && item1B17.fullCredit.includes('hospitalizations'));
+  console.log('✅ W4-ALL-W4-RUBRICS-AUDIT: Stale Week 4 rubric strings cleaned and 1B.17 explicit');
+  passed++;
+} catch (e) { console.error('❌ W4-ALL-W4-RUBRICS-AUDIT failed:', e.message); }
 
 console.log('\n================================================================');
 console.log(`  Summary: ${passed} / ${total} tests passed!`);

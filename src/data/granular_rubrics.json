@@ -46952,11 +46952,11 @@
     },
     {
       "id": "1C.11",
-      "description": "Family history limited to paternal and maternal elements per note",
+      "description": "Family history limited to paternal and maternal elements per note (Father: MI at age 62, HTN; Mother: HTN, T2DM)",
       "points": 0.55,
-      "fullCredit": "Documents family history as presented (no additional speculative entries)",
+      "fullCredit": "Documents accurate family history as presented without adding unsupported conditions (no speculative paternal CAD/HF)",
       "halfCredit": "—",
-      "zeroCredit": "Adds unsupported FH"
+      "zeroCredit": "—"
     },
     {
       "id": "1D.1",
@@ -47520,10 +47520,10 @@
     },
     {
       "id": "2C.2",
-      "description": "BNP downward trend identified (320 → 165 → 92 pg/mL)",
+      "description": "Cardiac biomarker trend identified (baseline BNP 320 pg/mL; follow-up NT-proBNP 165 -> 92 pg/mL, noting assay difference)",
       "points": 0.7,
-      "fullCredit": "States BNP trending downward with all three values",
-      "halfCredit": "States BNP improved, not all three values",
+      "fullCredit": "States NT-proBNP improved from 165 to 92 pg/mL and overall clinical improvement from baseline BNP 320 pg/mL while distinguishing BNP vs NT-proBNP assays",
+      "halfCredit": "States biomarker improvement without distinguishing assays or missing values",
       "zeroCredit": "Omits trend"
     },
     {
@@ -48874,10 +48874,10 @@
     },
     {
       "id": "1E.12",
-      "description": "States Tdap status (last documented approximately 9 years ago)",
+      "description": "States Tdap status (last documented approximately 9 years ago; not yet overdue, due in ~1 year)",
       "points": 0.75,
-      "fullCredit": "States Tdap last documented approximately 9 years ago",
-      "halfCredit": "States Tdap overdue without approximately 9 years",
+      "fullCredit": "States Tdap last documented approximately 9 years ago (up to date / due within ~1 year, not overdue)",
+      "halfCredit": "States Tdap due within ~1 year or status without specifying ~9 years",
       "zeroCredit": "Omits Tdap"
     },
     {
@@ -49602,9 +49602,9 @@
     },
     {
       "id": "3D.4",
-      "description": "Identifies Tdap as requiring future update",
+      "description": "Identifies Tdap as up to date for now (~9 years ago) and due for booster in ~1 year",
       "points": 1,
-      "fullCredit": "Identifies Tdap as requiring future update",
+      "fullCredit": "Identifies Tdap as due for future update in ~1 year (not currently overdue)",
       "halfCredit": "Mentions Tdap without future update qualifier",
       "zeroCredit": "Omits"
     },
@@ -50244,9 +50244,9 @@
     },
     {
       "id": "1B.19",
-      "description": "Identifies signs and symptoms that warrant medical evaluation",
+      "description": "Identifies bleeding warning signs and symptoms that warrant medical evaluation",
       "points": 0.2,
-      "fullCredit": "States patient can identify bleeding warning signs",
+      "fullCredit": "States patient can identify bleeding warning signs warranting medical evaluation",
       "halfCredit": "—",
       "zeroCredit": "Omits"
     },
@@ -50572,17 +50572,17 @@
     },
     {
       "id": "1E.20",
-      "description": "Shingrix dose #1: completed",
+      "description": "Shingrix: dose #1 completed; dose #2 administered today",
       "points": 0.45,
-      "fullCredit": "States Shingrix dose 1 completed",
-      "halfCredit": "States Shingrix, no dose number",
+      "fullCredit": "States Shingrix dose #1 completed and dose #2 administered today",
+      "halfCredit": "States Shingrix status without both dose #1 and dose #2 details",
       "zeroCredit": "Omits"
     },
     {
       "id": "1E.21",
-      "description": "Tdap: remains due / not yet completed",
+      "description": "Tdap: booster administered today",
       "points": 0.45,
-      "fullCredit": "States Tdap remains due",
+      "fullCredit": "States Tdap booster administered today",
       "halfCredit": "—",
       "zeroCredit": "Omits"
     },
@@ -50676,11 +50676,11 @@
     },
     {
       "id": "1G.4",
-      "description": "Goal: understand chronic nature of atrial fibrillation and HFrEF management",
+      "description": "Goal: staying stable / understanding chronic management of atrial fibrillation and HFrEF",
       "points": 0.4,
-      "fullCredit": "States goal of understanding chronic disease management",
+      "fullCredit": "States goal of staying stable / out of hospital OR understanding chronic disease management",
       "halfCredit": "—",
-      "zeroCredit": "Omits"
+      "zeroCredit": "—"
     },
     {
       "id": "2A.1",
@@ -51100,11 +51100,11 @@
     },
     {
       "id": "3B.7",
-      "description": "No immediate medication adjustments warranted",
+      "description": "HFrEF pharmacotherapy assessment: current 3-pillar regimen stable OR guideline-directed optimization (e.g., adding MRA such as spironolactone, or titrating sacubitril/valsartan 49/51 mg BID toward target 97/103 mg BID as tolerated)",
       "points": 0.4,
-      "fullCredit": "States no medication changes needed at this time",
+      "fullCredit": "States current 3-pillar GDMT is stable/continued OR appropriately recommends guideline-directed HFrEF optimization (e.g., adding MRA such as spironolactone given K 4.4 / eGFR 72, or titrating sacubitril/valsartan toward target dose 97/103 mg BID)",
       "halfCredit": "—",
-      "zeroCredit": "Omits"
+      "zeroCredit": "—"
     },
     {
       "id": "3B.8",
@@ -52062,11 +52062,11 @@
     },
     {
       "id": "1B.12",
-      "description": "Initial self-report: taking medications 'for the most part'",
+      "description": "Initial self-report: taking medications 'for the most part' (or acknowledges adherence difficulty / missed doses due to cost)",
       "points": 0.2,
-      "fullCredit": "States initial self-report of taking medications mostly",
+      "fullCredit": "States initial self-report of taking medications 'for the most part' / mostly, or acknowledges missed doses / adherence difficulty due to cost",
       "halfCredit": "—",
-      "zeroCredit": "Omits"
+      "zeroCredit": "—"
     },
     {
       "id": "1B.13",
@@ -54112,10 +54112,10 @@
     },
     {
       "id": "1B.17",
-      "description": "Denies major bleeding, ED visits, and hospitalization related to bleeding",
+      "description": "Denies major bleeding, ED visits, and hospitalizations",
       "points": 0.2,
-      "fullCredit": "States denies all three",
-      "halfCredit": "States denies one or two",
+      "fullCredit": "States patient denies all three: major bleeding, ED visits, and hospitalizations",
+      "halfCredit": "States denies one or two of the three (major bleeding, ED visits, hospitalizations)",
       "zeroCredit": "Omits"
     },
     {
@@ -54800,9 +54800,9 @@
     },
     {
       "id": "2C.6",
-      "description": "eGFR 73 supports continued apixaban dosing at current dose",
+      "description": "Stable renal function (eGFR 73 mL/min/1.73m², SCr 0.90 mg/dL) supports continued apixaban 5 mg BID dosing without renal dose reduction (meets 0 of 3 AFib reduction criteria: age 68 <80, wt 84 kg >60, SCr 0.90 <1.5)",
       "points": 0.6,
-      "fullCredit": "Links eGFR 73 to continued appropriateness of full-dose apixaban",
+      "fullCredit": "Documents stable renal function / eGFR 73 (and/or 0 of 3 dose-reduction criteria met) supporting full-dose apixaban 5 mg BID",
       "halfCredit": "States renal function adequate, no apixaban link",
       "zeroCredit": "Omits"
     },
@@ -54920,7 +54920,7 @@
     },
     {
       "id": "3A.15",
-      "description": "Guideline basis: DOACs preferred over VKAs for nonvalvular AF; supports apixaban continuation (2026 PE/VTE or AF guideline)",
+      "description": "Guideline basis: DOACs preferred over VKAs for nonvalvular AF; supports apixaban continuation (2023 ACC/AHA/ACCP/HRS Atrial Fibrillation Guideline)",
       "points": 0.8,
       "fullCredit": "References guideline support for DOAC continuation in NVAF (apixaban as preferred agent)",
       "halfCredit": "References guideline without DOAC vs VKA specificity",
@@ -56706,7 +56706,7 @@
     },
     {
       "id": "3A.15",
-      "description": "Apixaban 5 mg BID identified as current agent (acceptable DOACs for nonvalvular AFib without APS: apixaban 5 mg BID, rivaroxaban 20 mg daily, dabigatran 150 mg BID, edoxaban 60 mg daily — 2026 AHA/ACC VTE guideline; DOACs recommended over VKAs per COR 1, LOE B-R)",
+      "description": "Apixaban 5 mg BID identified as current agent (acceptable DOACs for nonvalvular AFib without APS: apixaban 5 mg BID, rivaroxaban 20 mg daily, dabigatran 150 mg BID, edoxaban 60 mg daily — 2023 ACC/AHA/ACCP/HRS Atrial Fibrillation Guideline; DOACs recommended over VKAs)",
       "points": 0.75,
       "fullCredit": "Names apixaban 5 mg BID as current guideline-supported agent",
       "halfCredit": "Names apixaban, no dose/frequency",
@@ -57066,7 +57066,7 @@
     },
     {
       "id": "4A.1",
-      "description": "Continue apixaban 5 mg PO BID (acceptable DOAC alternatives per 2026 AHA/ACC VTE guideline COR 1, LOE B-R for nonvalvular AFib without APS: rivaroxaban 20 mg daily, dabigatran 150 mg BID, edoxaban 60 mg daily; VKAs recommended over DOACs only if thrombotic APS present)",
+      "description": "Continue apixaban 5 mg PO BID (acceptable DOAC alternatives per 2023 ACC/AHA/ACCP/HRS Atrial Fibrillation Guideline for nonvalvular AFib without APS: rivaroxaban 20 mg daily, dabigatran 150 mg BID, edoxaban 60 mg daily; VKAs recommended over DOACs for mechanical valves or moderate-to-severe mitral stenosis)",
       "points": 0.95,
       "fullCredit": "States continue apixaban 5 mg PO BID",
       "halfCredit": "States continue DOAC, no name/dose",
@@ -57768,7 +57768,7 @@
       "points": 0.3,
       "fullCredit": "States patient independently researched renal effects of medications",
       "halfCredit": "States patient researched without specifying topic",
-      "zeroCredit": "Omitted"
+      "zeroCredit": "—"
     },
     {
       "id": "1B.20",
@@ -57776,7 +57776,7 @@
       "points": 0.3,
       "fullCredit": "States patient considered stopping spironolactone but made no changes",
       "halfCredit": "States spironolactone concern without no-change confirmation",
-      "zeroCredit": "Omitted"
+      "zeroCredit": "—"
     },
     {
       "id": "1B.21",
@@ -59390,9 +59390,9 @@
       "id": "5B.3",
       "description": "Note contains no internal contradictions or conflicting statements",
       "points": 0.5,
-      "fullCredit": "No internal contradictions identified",
+      "fullCredit": "No internal contradictions identified (do not penalize VACS-supplied Assessment heading text)",
       "halfCredit": "One minor inconsistency present",
-      "zeroCredit": "Contradictory statements affecting clinical meaning"
+      "zeroCredit": "—"
     },
     {
       "id": "5C.1",
@@ -60158,9 +60158,9 @@
     },
     {
       "id": "1G.8",
-      "description": "Patient misconception (friend received injectable anticoagulation) is identified as requiring correction",
+      "description": "Patient misconception (friend received injectable heparin/LMWH bridging before surgery) is identified as requiring correction",
       "points": 0.2,
-      "fullCredit": "Identifies misconception requiring correction",
+      "fullCredit": "Identifies friend's bridging misconception as requiring correction (or notes patient expresses uncertainty and seeks clarification)",
       "halfCredit": "States friend's experience, no misconception framing",
       "zeroCredit": "Omits"
     },
@@ -60790,9 +60790,9 @@
     },
     {
       "id": "3C.10",
-      "description": "States apixaban does not require dose adjustment per standard AF criteria or supported in CKD 3b",
+      "description": "States apixaban 5 mg BID does not require dose reduction per standard AFib dose-reduction criteria (meets only 1 of 3: SCr >=1.5; age 76 <80 yrs, wt 82 kg >60 kg) and is supported in CKD 3b",
       "points": 0.8,
-      "fullCredit": "States standard apixaban dose (5 mg BID) continues without reduction using standard AF criteria (meets only 1 of 3: SCr) and/or noting CKD Stage 3b does not require dose reduction",
+      "fullCredit": "States standard apixaban dose (5 mg BID) continues without reduction using standard AF criteria (meets only 1 of 3: SCr) and/or noting CKD Stage 3b supports safe continuation",
       "halfCredit": "States no dose adjustment, no eGFR threshold rationale",
       "zeroCredit": "Omits"
     },
@@ -61046,7 +61046,7 @@
     },
     {
       "id": "4B.8",
-      "description": "States empagliflozin provides dual benefit for HFrEF and CKD (acceptable: dapagliflozin as SGLT2i alternative per 2022 AHA/ACC HF guidelines and 2026 AHA/ACC PE/VTE guidelines)",
+      "description": "States empagliflozin provides dual benefit for HFrEF and CKD (acceptable: dapagliflozin as SGLT2i alternative per 2022 AHA/ACC/HFSA HF guideline; periprocedural AFib management per 2023 ACC/AHA/ACCP/HRS AFib guideline)",
       "points": 0.5,
       "fullCredit": "States SGLT2i dual benefit for HFrEF and CKD",
       "halfCredit": "States empagliflozin continued, no dual-benefit rationale",
@@ -61118,9 +61118,9 @@
     },
     {
       "id": "4C.7",
-      "description": "States apixaban does not require dose adjustment per standard dose-reduction criteria or supported in CKD 3b",
+      "description": "States apixaban 5 mg BID does not require dose adjustment per standard AFib dose-reduction criteria (meets only 1 of 3 criteria: SCr >=1.5; age 76 <80 yrs, wt 82 kg >60 kg) and is supported in CKD 3b",
       "points": 0.8,
-      "fullCredit": "States apixaban does not require dose adjustment per standard dose-reduction criteria or supported in CKD 3b",
+      "fullCredit": "States apixaban 5 mg BID does not require dose adjustment per standard dose-reduction criteria (1 of 3 met: SCr) and is supported in CKD Stage 3b",
       "halfCredit": "States no dose adjustment needed, no eGFR or guideline basis",
       "zeroCredit": "Omits"
     },
@@ -82023,7 +82023,7 @@
       "id": "W4-A-WED-S11",
       "section": "Subjective",
       "subsection": "Family History",
-      "description": "Notes father with CAD/HF and mother with HTN",
+      "description": "Notes father with HTN and MI at age 62, and mother with HTN and T2DM (no unsupported CAD/HF in father)",
       "points": 1
     },
     {
@@ -82065,14 +82065,14 @@
       "id": "W4-A-WED-O3",
       "section": "Objective",
       "subsection": "Weight",
-      "description": "Documents weight 101 kg (down 2 kg from baseline — fluid loss)",
+      "description": "Documents weight 101 kg (down 1 kg from 102 kg baseline)",
       "points": 2
     },
     {
       "id": "W4-A-WED-O4",
       "section": "Objective",
       "subsection": "Labs - NT-proBNP",
-      "description": "Documents NT-proBNP 165 pg/mL (improved from 320 at baseline)",
+      "description": "Documents NT-proBNP 165 pg/mL (follow-up NT-proBNP assay; distinct from baseline BNP 320 pg/mL)",
       "points": 3
     },
     {
@@ -82093,7 +82093,7 @@
       "id": "W4-A-WED-O7",
       "section": "Objective",
       "subsection": "Trend interpretation",
-      "description": "Notes positive trend: NT-proBNP 320 → 165, weight down 2 kg, edema resolved",
+      "description": "Notes positive trend: baseline BNP 320 pg/mL with follow-up NT-proBNP 165 pg/mL (noting different assays), weight down 1 kg (102 -> 101 kg), edema resolved",
       "points": 2
     },
     {

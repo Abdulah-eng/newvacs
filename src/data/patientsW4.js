@@ -52,18 +52,18 @@ const michaelTue = makeCase({
     { name: 'COVID-19', status: 'Up to date (primary series completed)', flag: 'normal' },
     { name: 'Pneumococcal', status: 'Not documented (care gap)', flag: 'warn' },
     { name: 'Shingrix', status: 'Not documented (care gap)', flag: 'warn' },
-    { name: 'Tdap', status: 'Last documented approximately 9 years ago (overdue)', flag: 'warn' },
+    { name: 'Tdap', status: 'Up to date (last documented ~9 years ago; booster due in ~1 year)', flag: 'normal' },
   ],
   SUBJECTIVE_DOCUMENTED: [
-    { label: 'HPI', value: '58-year-old male referred by primary care provider for gradual onset of progressive exertional dyspnea, fatigue, reduced exercise tolerance with specific difficulty climbing stairs as the primary exertional trigger, and mild, intermittent, end-of-day bilateral ankle edema over the past 6 months at the ambulatory care cardiology clinic. Patient initially attributed symptoms to aging, weight gain, and reduced fitness / being out of shape. New nonischemic cardiomyopathy diagnosis with LVEF 35%. Denies chest pain, palpitations, syncope, orthopnea, paroxysmal nocturnal dyspnea (PND), recent hospitalizations, or recent emergency department visits.' },
-    { label: 'Past Medical History', value: 'Hypertension (HTN), Hyperlipidemia (HLD), Obesity (Class I Obesity via BMI 32.2 kg/m²).' },
-    { label: 'Social History', value: 'Married, lives with wife. Works full-time as an accountant. Former smoker (20 pack-year history, quit 5 years ago). Drinks 1–2 alcoholic beverages on weekends. Denies illicit drug use.' },
-    { label: 'Family History', value: 'Father had CAD/HF/HTN and MI at age 62. Mother has hypertension (HTN) and type 2 diabetes.' },
-    { label: 'OTC & Allergies', value: 'Daily multivitamin. Denies other OTC medications or herbal supplements. NKDA.' },
+    { label: 'HPI', value: '58-year-old male referred by primary care provider for gradual onset of progressive exertional dyspnea, fatigue, reduced exercise tolerance with difficulty climbing stairs, and mild intermittent end-of-day bilateral ankle edema over the past 6 months. Newly diagnosed HFrEF (LVEF 35%). Denies chest pain, palpitations, syncope, orthopnea, PND, recent hospitalizations, or ED visits.' },
+    { label: 'Past Medical History', value: 'Heart Failure with Reduced Ejection Fraction (HFrEF, LVEF 35%), Hypertension (HTN), Hyperlipidemia (HLD), Obesity (BMI 32.2 kg/m²).' },
+    { label: 'Social History', value: 'Married, lives with wife. Full-time accountant. Former smoker (20 pack-year history, quit 5 years ago). Drinks 1–2 alcoholic beverages on weekends. Denies illicit drug use.' },
+    { label: 'Family History', value: 'Father: hypertension (HTN) and myocardial infarction (MI) at age 62. Mother: hypertension (HTN) and type 2 diabetes.' },
+    { label: 'OTC & Allergies', value: 'Daily multivitamin. No other OTC medications or supplements documented. NKDA.' },
     { label: 'Past Surgical History', value: 'Appendectomy at age 24.' }
   ],
   OBJECTIVE_EXTRA: [
-    { label: 'Echocardiogram & Lab Interpretations', value: 'First Echocardiogram documented (no prior LVEF for comparison): LVEF 35%, mild left ventricular dilation, no significant valvular abnormalities. Laboratory Interpretations: BNP 320 pg/mL is elevated (supporting HFrEF diagnosis); NT-proBNP not obtained (only BNP reported). Serum potassium (4.3 mEq/L) meets safety threshold criteria for GDMT initiation. Renal function (SCr 1.0 mg/dL, eGFR 88 mL/min/1.73m²) meets safety threshold criteria for GDMT initiation. LFTs (AST 24 U/L, ALT 26 U/L) are within normal reference limits (confirming statin and GDMT safety). Glucose (102 mg/dL) is in the borderline elevated / pre-diabetic range. LDL-C (101 mg/dL) contextualized on current Atorvastatin 40 mg daily. TSH/thyroid studies not documented (noted as missing in initial HF workup). Office blood pressure (138/84 mmHg) is slightly above traditional HTN goals but meets safety criteria for GDMT initiation and titration.' }
+    { label: 'Echocardiogram & Objective Data', value: 'First Echocardiogram: LVEF 35%, mild left ventricular dilation, no significant valvular abnormalities (no prior LVEF for comparison). Labs: BNP 320 pg/mL (NT-proBNP not obtained), K 4.3 mEq/L, Na 139 mEq/L, BUN 17 mg/dL, SCr 1.0 mg/dL, eGFR 88 mL/min/1.73m², Glucose 102 mg/dL, AST 24 U/L, ALT 26 U/L, Total Chol 192 mg/dL, LDL-C 101 mg/dL, HDL-C 46 mg/dL, TG 178 mg/dL. TSH/thyroid panel not documented. Office BP 138/84 mmHg (repeat 136/82 mmHg).' }
   ],
   INTERVIEW_FIELDS: [
     { key: 'symptoms', label: 'Heart Failure Symptoms & Psychosocial Context', placeholder: 'Describe symptoms, fears, and education needs' },
@@ -78,6 +78,7 @@ const michaelTue = makeCase({
     'What counseling points should be provided during a new heart failure diagnosis?'
   ],
   INTERVIEW_KNOWLEDGE: [
+    { id: 'w4-michael_t4-tue_cc', topic: 'Chief concern', field: 'symptoms', keywords: ['bring you', 'brings you', 'concern', 'today', 'here for', 'happened', 'cardiologist'], response: "The cardiologist said my heart muscle is weak and I need to start new medications. Does this mean my heart is going to stop?" },
     { id: 'w4-michael_t4-tue_allerg', topic: 'Medication allergies', field: 'allergies', keywords: ['allergy', 'allergic', 'allergies', 'penicillin', 'sulfa', 'codeine', 'reaction', 'rash', 'hives'], response: "I do not have any known drug or food allergies." },
     { id: 'w4-michael_t4-tue_otc', topic: 'OTC / Supplements', field: 'otc', keywords: ['otc', 'over the counter', 'supplement', 'herb', 'vitamin', 'multivitamin'], response: "I take a daily multivitamin, but no other over-the-counter medications or supplements." },
     { id: 'w4-michael_t4-tue_alc', topic: 'Alcohol use', field: 'alcohol', keywords: ['alcohol', 'drink', 'beer', 'wine', 'liquor'], response: "I drink about 1 to 2 drinks on the weekends, usually a glass of wine or beer." },
@@ -145,7 +146,7 @@ const michaelTue = makeCase({
         {
           key: 'q5',
           q: 'What preventive care gaps exist and what is the plan for optimization?',
-          defaultAnswer: 'Preventive care gaps identified: Pneumococcal vaccination is not documented (care gap), Shingrix series is not documented (care gap), and Tdap is overdue (~9 years ago). Influenza and COVID-19 vaccinations are up to date. Preventive care optimization remains appropriate.'
+          defaultAnswer: 'Preventive care gaps identified: Pneumococcal vaccination is not documented (care gap), Shingrix series is not documented (care gap), and Tdap was last documented ~9 years ago (up to date; booster due within ~1 year). Influenza and COVID-19 vaccinations are up to date. Preventive care optimization remains appropriate.'
         }
       ]
     }
@@ -233,7 +234,7 @@ const michaelWed = makeCase({
   ALERTS: [],
   PROBLEMS: [
     { name: 'Orthostatic Hypotension (Primary MTP)', detail: 'Volume depletion from HCTZ + Carvedilol + Sacubitril/Valsartan. Target HCTZ for discontinuation while preserving GDMT.', flag: 'high' },
-    { name: 'HFrEF', detail: 'On 4-pillar GDMT x 3 months. Ankle edema resolved, weight down from baseline 102 to 101 kg, NT-proBNP 165 pg/mL (improved from baseline BNP 320 pg/mL).', flag: 'normal' },
+    { name: 'HFrEF', detail: 'On 4-pillar GDMT x 3 months. Ankle edema resolved, weight down 1 kg from baseline (102 kg to 101 kg), NT-proBNP 165 pg/mL (baseline visit used BNP 320 pg/mL; distinct assays not directly comparable numerically).', flag: 'normal' },
     { name: 'Hypertension', detail: 'BP low due to GDMT + HCTZ — discontinue HCTZ to raise BP headroom for GDMT maintenance', flag: 'warn' },
   ],
   MEDICATIONS: [
@@ -248,7 +249,7 @@ const michaelWed = makeCase({
   SUBJECTIVE_DOCUMENTED: [
     { label: 'HPI', value: '3-Month Follow-Up. Reports dizziness upon standing since starting the new medications. Dizziness is postural (standing up from desk or bed) and self-limited, resolving after a few seconds. Ankle edema has completely resolved and residual shortness of breath with stair-climbing has significantly improved. Denies chest pain, resting dyspnea, orthopnea, paroxysmal nocturnal dyspnea, or emergency department visits.' },
     { label: 'Social History', value: 'Married, lives with wife. Works full-time as an accountant. Former smoker (20 pack-year history, quit 5 years ago). Drinks 1-2 alcoholic beverages on weekends.' },
-    { label: 'Family History', value: 'Father had CAD/HF/HTN and MI at age 62. Mother has hypertension (HTN) and type 2 diabetes.' },
+    { label: 'Family History', value: 'Father: hypertension (HTN) and myocardial infarction (MI) at age 62. Mother: hypertension (HTN) and type 2 diabetes.' },
     { label: 'OTC & Allergies', value: 'Daily multivitamin. Denies other OTC medications or herbal supplements. NKDA.' },
     { label: 'Past Surgical History', value: 'Appendectomy at age 24.' }
   ],
@@ -268,6 +269,10 @@ const michaelWed = makeCase({
     'What is the next long-term goal?'
   ],
   INTERVIEW_KNOWLEDGE: [
+    { id: 'w4-michael_t4-wed_cc', topic: 'Chief concern', field: 'dizziness', keywords: ['bring you', 'brings you', 'concern', 'today', 'here for', 'how are you feeling', 'how have you been'], response: "I'm taking all the new pills, but I feel a bit dizzy when I stand up." },
+    { id: 'w4-michael_t4-wed_energy', topic: 'Energy and exercise', field: 'exercise', keywords: ['energy', 'walk', 'walking', 'exercise', 'activity', 'stamina', 'tired', 'fatigue'], response: "No big change in my energy yet, though my ankle swelling is gone. I haven't started a structured walking or exercise routine yet." },
+    { id: 'w4-michael_t4-wed_adh', topic: 'Medication adherence', field: 'adherence', keywords: ['miss', 'missed', 'skip', 'skipped', 'adherence', 'taking all', 'every day', 'forget'], response: "I'm taking all my new medications every day as prescribed—I haven't been missing doses." },
+    { id: 'w4-michael_t4-wed_diet', topic: 'Diet and sodium', field: 'diet', keywords: ['diet', 'salt', 'sodium', 'food', 'eat', 'eating', 'fluid'], response: "Nobody's really talked to me about diet or salt intake in detail yet, so I haven't made formal sodium changes." },
     { id: 'w4-michael_t4-wed_allerg', topic: 'Medication allergies', field: 'allergies', keywords: ['allergy', 'allergic', 'allergies', 'penicillin', 'sulfa', 'codeine', 'reaction', 'rash', 'hives'], response: "I do not have any known drug or food allergies." },
     { id: 'w4-michael_t4-wed_otc', topic: 'OTC / Supplements', field: 'otc', keywords: ['otc', 'over the counter', 'supplement', 'herb', 'vitamin', 'multivitamin'], response: "I take a daily multivitamin, but no other over-the-counter medications or supplements." },
     { id: 'w4-michael_t4-wed_alc', topic: 'Alcohol use', field: 'alcohol', keywords: ['alcohol', 'drink', 'beer', 'wine', 'liquor'], response: "I drink about 1 to 2 drinks on the weekends, usually a glass of wine or beer." },
@@ -306,7 +311,7 @@ const michaelWed = makeCase({
         {
           key: 'q3',
           q: 'What findings demonstrate treatment efficacy on 4-pillar GDMT?',
-          defaultAnswer: 'HFrEF is clinically improving on 4-pillar GDMT, evidenced by complete resolution of peripheral edema, 2 kg fluid weight reduction (103 kg -> 101 kg), and significant NT-proBNP improvement from baseline 320 pg/mL to 165 pg/mL.'
+          defaultAnswer: 'HFrEF is clinically improving on 4-pillar GDMT, evidenced by complete resolution of peripheral edema, 1 kg fluid weight reduction (102 kg -> 101 kg), and NT-proBNP 165 pg/mL (improved clinical trend noting distinct assay from baseline BNP 320 pg/mL).'
         },
         {
           key: 'q4',
@@ -345,9 +350,9 @@ const michaelThu = makeCase({
   id: 'w4-michael_t4-thu',
   PATIENT: { ...michaelTue.PATIENT },
   ENCOUNTER: { week: 'Week 4', 
-    day: 'Thursday', type: 'Routine Follow-up', difficulty: 'Advanced', difficultyTone: '7c3aed',
+    day: 'Thursday', type: '6-Month Follow-Up', difficulty: 'Advanced', difficultyTone: '7c3aed',
     chiefConcern: "I feel great and my heart function improved. Can I stop taking these medications?",
-    snapshotSummary: 'Michael presents to the ambulatory care cardiology clinic for a routine 6-month follow-up after GDMT optimization. EF improved from 35% to 45% (HFimpEF). Asks about discontinuing medications now that he feels well.',
+    snapshotSummary: 'Michael presents to the ambulatory care cardiology clinic for a 6-month follow-up after GDMT optimization (transitioned from carvedilol/dapagliflozin to once-daily metoprolol succinate 100 mg [maximally tolerated dose; HR 62 bpm] and empagliflozin 10 mg). EF improved from 35% to 45% (HFimpEF). Asks about discontinuing medications now that he feels well.',
     diseaseStates: ['HFrEF', 'HFimpEF', 'Hypertension', 'Hyperlipidemia'],
     learningObjectives: ['Recognize HFimpEF and why GDMT is maintained lifelong', 'Understand treatment success vs cure in heart failure'],
     visitDate: '12/24/2026',
@@ -365,15 +370,15 @@ const michaelThu = makeCase({
   ],
   ALERTS: [],
   PROBLEMS: [
-    { name: 'Heart Failure with Reduced Ejection Fraction (HFrEF) → HFimpEF', detail: 'LVEF improved from baseline 35% to 45% on 4-pillar GDMT. Fully optimized regimen.', flag: 'normal' },
+    { name: 'Heart Failure with Reduced Ejection Fraction (HFrEF) → HFimpEF', detail: 'LVEF improved from baseline 35% to 45% on 4-pillar GDMT (Sacubitril/Valsartan 97/103 mg BID; maximally tolerated Metoprolol Succinate 100 mg daily [limited by HR 62 bpm, target 200 mg daily]; Empagliflozin 10 mg daily; Spironolactone 25 mg daily).', flag: 'normal' },
     { name: 'Hypertension', detail: 'Controlled on current HF regimen (office BP 112/68, home 115/70)', flag: 'normal' },
     { name: 'Hyperlipidemia', detail: 'On Atorvastatin 40 mg daily for CV risk reduction', flag: 'normal' }
   ],
   MEDICATIONS: [
     { name: 'Sacubitril/Valsartan (Entresto)', dose: '97/103 mg', route: 'by mouth', freq: 'BID', indication: 'HFrEF', notes: 'Target dose achieved' },
-    { name: 'Metoprolol Succinate', dose: '100 mg', route: 'by mouth', freq: 'daily', indication: 'HFrEF', notes: 'Target dose achieved (extended-release)' },
-    { name: 'Empagliflozin', dose: '10 mg', route: 'by mouth', freq: 'daily', indication: 'HFrEF', notes: 'Target dose achieved' },
-    { name: 'Spironolactone', dose: '25 mg', route: 'by mouth', freq: 'daily', indication: 'HFrEF', notes: 'Most recently added GDMT agent (target dose)' },
+    { name: 'Metoprolol Succinate', dose: '100 mg', route: 'by mouth', freq: 'daily', indication: 'HFrEF', notes: 'Maximally tolerated dose (limited by HR 62 bpm; guideline target 200 mg daily); transitioned from carvedilol during optimization' },
+    { name: 'Empagliflozin', dose: '10 mg', route: 'by mouth', freq: 'daily', indication: 'HFrEF', notes: 'Target dose achieved; transitioned from dapagliflozin for formulary/once-daily consolidation' },
+    { name: 'Spironolactone', dose: '25 mg', route: 'by mouth', freq: 'daily', indication: 'HFrEF', notes: 'Active MRA pillar (target dose)' },
     { name: 'Atorvastatin', dose: '40 mg', route: 'by mouth', freq: 'daily', indication: 'HLD', notes: 'Cardiovascular risk reduction' },
   ],
   IMMUNIZATIONS: [
@@ -384,10 +389,10 @@ const michaelThu = makeCase({
     { name: 'Tdap', status: 'Up to date (due for booster in ~1 year)', flag: 'normal' },
   ],
   SUBJECTIVE_DOCUMENTED: [
-    { label: 'HPI', value: '58-year-old male presents for a routine 6-month follow-up at the ambulatory care cardiology clinic following 6 months of GDMT initiation. Reports marked improvement in exercise tolerance and energy; activities previously causing dyspnea are now easier. Walks for 30–40 minutes most days with only occasional fatigue during strenuous exertion. Dizziness and peripheral edema have completely resolved; weight is stable. Denies chest pain, orthopnea, paroxysmal nocturnal dyspnea (PND), palpitations, syncope, emergency department visits, or hospitalizations since last visit. Excellent medication adherence and good tolerability. Ongoing sodium reduction efforts reported. Asks if medications can be discontinued now that he feels well and heart function has improved.' },
+    { label: 'HPI', value: '58-year-old male presents for a 6-month follow-up at the ambulatory care cardiology clinic following 6 months of GDMT initiation (regimen transitioned from carvedilol/dapagliflozin to metoprolol succinate 100 mg daily and empagliflozin 10 mg daily during interim cardiology titration). Reports marked improvement in exercise tolerance and energy; activities previously causing dyspnea are now easier. Walks for 30–40 minutes most days with only occasional fatigue during strenuous exertion. Dizziness and peripheral edema have completely resolved; weight is stable. Denies chest pain, orthopnea, PND, palpitations, syncope, ED visits, or hospitalizations since last visit. Excellent medication adherence and good tolerability. Ongoing sodium reduction efforts reported. Asks if medications can be discontinued now that he feels well and heart function has improved.' },
     { label: 'Past Medical History', value: 'Heart Failure with Reduced Ejection Fraction (HFrEF, baseline LVEF 35%), Hypertension (HTN), Hyperlipidemia (HLD), Obesity.' },
     { label: 'Social History', value: 'Married, lives with wife. Works full-time as an accountant. Former smoker (20 pack-year history, quit 5 years ago). Drinks 1–2 alcoholic beverages on weekends. Denies illicit drug use. Patient maintains regular physical activity as an ongoing lifestyle goal (walking 30-40 min most days).' },
-    { label: 'Family History', value: 'Father had CAD/HF/HTN and MI at age 62. Mother has hypertension (HTN) and type 2 diabetes.' },
+    { label: 'Family History', value: 'Father: hypertension (HTN) and myocardial infarction (MI) at age 62. Mother: hypertension (HTN) and type 2 diabetes.' },
     { label: 'OTC & Allergies', value: 'Daily multivitamin. Denies other OTC medications or herbal supplements. NKDA.' },
     { label: 'Past Surgical History', value: 'Appendectomy at age 24.' }
   ],
@@ -433,7 +438,7 @@ const michaelThu = makeCase({
         { 
           key: 'q2', 
           q: 'Should GDMT be stopped or reduced now that LVEF has improved to 45%?',
-          defaultAnswer: 'No. Clinical scenario is identified as HFimpEF, NOT resolution or cure of disease. Per ACC/AHA guidelines, improvement reflects treatment success. Discontinuing or reducing GDMT carries high risk of recurrent LV dysfunction, worsening symptoms, HF hospitalization, and increased mortality. Spironolactone was the most recently added agent, completing the fully optimized 4-pillar GDMT regimen (Sacubitril/Valsartan, Metoprolol Succinate, Empagliflozin, Spironolactone). Primary focus of visit is maintenance, adherence reinforcement, and monitoring. All 4 GDMT pillars must be maintained as maximally tolerated GDMT long term at current target doses. Blood pressure, renal function, and potassium are acceptable and non-limiting for MRA and ARNi therapy.'
+          defaultAnswer: 'No. Clinical scenario is identified as HFimpEF, NOT resolution or cure of disease. Per ACC/AHA guidelines, improvement reflects treatment success. Discontinuing or reducing GDMT carries high risk of recurrent LV dysfunction, worsening symptoms, HF hospitalization, and increased mortality. All 4 GDMT pillars (Sacubitril/Valsartan 97/103 mg BID, maximally tolerated Metoprolol Succinate 100 mg daily [limited by HR 62 bpm; guideline target 200 mg daily], Empagliflozin 10 mg daily, Spironolactone 25 mg daily) must be maintained as maximally tolerated GDMT long term. Primary focus of visit is maintenance, adherence reinforcement, and monitoring. Blood pressure, renal function, and potassium are acceptable and non-limiting for MRA and ARNi therapy.'
         }
       ] 
     },
@@ -483,7 +488,7 @@ const michaelThu = makeCase({
       title: 'Heart Failure with Improved Ejection Fraction (HFimpEF) Management', 
       options: [
         { key: 'o1', label: 'Continue Sacubitril/Valsartan 97/103 mg PO twice daily (ARNI target dose)', correct: true },
-        { key: 'o2', label: 'Continue Metoprolol Succinate 100 mg PO daily (Beta-blocker target dose)', correct: true },
+        { key: 'o2', label: 'Continue Metoprolol Succinate 100 mg PO daily (maximally tolerated Beta-blocker dose; target 200 mg/day, limited by HR 62 bpm)', correct: true },
         { key: 'o3', label: 'Continue Empagliflozin 10 mg PO daily (SGLT2i target dose)', correct: true },
         { key: 'o4', label: 'Continue Spironolactone 25 mg PO daily (MRA target dose)', correct: true },
         { key: 'o5', label: 'Maintain maximally tolerated GDMT long term explicitly despite improvement in ejection fraction (no new additions or dose changes at this visit)', correct: true },
@@ -580,7 +585,7 @@ const angelaTue = makeCase({
     { name: 'Obesity Class I', detail: 'BMI 30.8 kg/m²', flag: 'warn' },
   ],
   MEDICATIONS: [
-    { name: 'Sacubitril/Valsartan', dose: '49/51 mg', route: 'by mouth', freq: 'BID', indication: 'HFrEF', notes: 'Missed evening doses 2-3x/week due to cost barrier — standard target dose 49/51 mg BID' },
+    { name: 'Sacubitril/Valsartan', dose: '49/51 mg', route: 'by mouth', freq: 'BID', indication: 'HFrEF', notes: 'Missed evening doses 2-3x/week due to cost barrier — current intermediate dose 49/51 mg BID (guideline target 97/103 mg BID)' },
     { name: 'Metoprolol Succinate', dose: '50 mg', route: 'by mouth', freq: 'daily', indication: 'HFrEF / Rate control', notes: 'Adherence maintained' },
     { name: 'Empagliflozin', dose: '10 mg', route: 'by mouth', freq: 'daily', indication: 'HFrEF', notes: 'Adherence maintained' },
     { name: 'Apixaban', dose: '5 mg', route: 'by mouth', freq: 'BID', indication: 'AFib stroke prevention', notes: 'Skipped 2-3x/week due to cost barrier; patient stretches supply toward the end of the month before refill date' },
@@ -594,15 +599,15 @@ const angelaTue = makeCase({
     { name: 'Tdap', status: 'Last documented ~11 years ago (overdue)', flag: 'warn' },
   ],
   SUBJECTIVE_DOCUMENTED: [
-    { label: 'HPI', value: '64-year-old female presents to the ambulatory care cardiology clinic for an initial visit regarding medication adherence, cost barriers, and disease management. Known HFrEF (LVEF 35%) and persistent nonvalvular atrial fibrillation (AFib). Patient reports feeling generally stable overall, but experiences mild fatigue and occasional exertional shortness of breath / dyspnea on exertion. Reports awareness of irregular heartbeat, but denies significant palpitations, worsening symptoms, chest pain, syncope, recent falls, significant lower extremity edema, recent emergency department visits, or recent hospitalizations. Initial self-report indicates taking medications "for the most part," but further history reveals she misses evening doses of Sacubitril/Valsartan 49/51 mg BID 2–3 times per week and skips or rations Apixaban 5 mg BID 2–3 times per week, specifically stretching her supply toward the end of the month before her refill date due to financial hardship. Patient identifies both Sacubitril/Valsartan and Apixaban / Eliquis as prohibitively expensive. Patient feels overwhelmed by the total number of medications and expresses a limited understanding of specific drug purposes, displaying a distinct knowledge gap regarding both stroke prevention and anticoagulation purpose in AFib (viewing Apixaban only generically as a "blood thinner"). Occasional transportation difficulty is noted and linked directly to refill difficulty. Patient explicitly states strong motivation to improve medication adherence, better understand her therapies, and improve her overall health.' },
+    { label: 'HPI', value: '64-year-old female presents to the ambulatory care cardiology clinic for an initial visit regarding medication management and adherence. Known HFrEF (LVEF 35%) and persistent nonvalvular atrial fibrillation (AFib). Reports feeling generally stable overall, with mild fatigue and occasional exertional dyspnea. Denies chest pain, syncope, recent falls, significant lower extremity edema, ED visits, or hospitalizations.' },
     { label: 'Past Medical History', value: 'Heart Failure with Reduced Ejection Fraction (HFrEF, LVEF 35%), Persistent Nonvalvular Atrial Fibrillation (AFib), Hypertension (HTN), Hyperlipidemia (HLD), Class I Obesity (BMI 30.8 kg/m²).' },
-    { label: 'Social History', value: 'Lives alone on a fixed income as a retired administrative assistant. Experiences occasional transportation difficulty (relying on public transit/bus or rides from relatives), which directly impacts medication refill timeliness. Former smoker (15 pack-year smoking history, quit ~8 years ago). Drinks 1 glass of wine per week. Denies illicit drug use.' },
-    { label: 'Family History', value: 'Father: suffered an ischemic stroke at age 70. Mother: history of heart failure. Sister: history of hypertension. No additional relevant surgical or family history beyond documented.' },
-    { label: 'OTC & Allergies', value: 'Tylenol (acetaminophen) PRN for occasional minor aches; explicitly avoids PRN NSAIDs and aspirin. No known drug allergies (NKDA).' },
-    { label: 'Past Surgical History', value: 'Cholecystectomy (gallbladder removal) several years ago. No additional relevant surgical history.' }
+    { label: 'Social History', value: 'Lives alone on a fixed income as a retired administrative assistant. Former smoker (15 pack-year history, quit ~8 years ago). Drinks 1 glass of wine per week. Denies illicit drug use.' },
+    { label: 'Family History', value: 'Father: ischemic stroke at age 70. Mother: heart failure. Sister: hypertension.' },
+    { label: 'OTC & Allergies', value: 'No known drug allergies (NKDA). OTC medication use not documented on intake — confirm in interview.' },
+    { label: 'Past Surgical History', value: 'Cholecystectomy (gallbladder removal) several years ago.' }
   ],
   OBJECTIVE_EXTRA: [
-    { label: 'Echocardiogram & Lab Interpretations', value: 'Echocardiogram (on file): LVEF 35%, persistent nonvalvular AFib, no significant interval change from prior imaging. Physical Exam: Irregularly irregular cardiac rhythm, clear lungs, no peripheral edema. Laboratory Interpretations: BNP 210 pg/mL contextualized for stable known HFrEF (elevated but stable/non-acute). Serum potassium (4.4 mEq/L) is normal and supports continued RAAS inhibitor / GDMT therapy. Renal function (SCr 1.0 mg/dL, eGFR 72 mL/min/1.73m²) and hepatic function (AST 24 U/L, ALT 21 U/L) are explicitly linked together as preserved and within normal limits, fully supporting the current medication regimen, GDMT, and full-dose Apixaban (5 mg BID). CBC (WBC 6.8, Hgb 13.2 g/dL, Plt 241k) is explicitly noted as without significant abnormalities. Absence of routine anticoagulation monitoring lab (INR/anti-Xa) noted as expected and unnecessary for DOAC therapy. CHA2DS2-VASc score calculated as 3 (Heart Failure +1, Hypertension +1, Female sex +1; Age 64 does not meet the ≥65 age criterion for a point; total score 3).' }
+    { label: 'Echocardiogram & Objective Data', value: 'Echocardiogram (on file): LVEF 35%, persistent nonvalvular AFib, no significant interval change from prior imaging. Physical Exam: Irregularly irregular cardiac rhythm, clear lungs, no peripheral edema. Labs: BNP 210 pg/mL, Na 139 mEq/L, K 4.4 mEq/L, BUN 18 mg/dL, SCr 1.0 mg/dL, eGFR 72 mL/min/1.73m², Glucose 106 mg/dL, AST 24 U/L, ALT 21 U/L, WBC 6.8 x10³/mm³, Hgb 13.2 g/dL, Plt 241 x10³/mm³. Routine coagulation labs (INR/anti-Xa) not ordered. CHA2DS2-VASc = 3 (HF +1, HTN +1, Female sex +1; Age 64 <65).' }
   ],
   INTERVIEW_FIELDS: [
     { key: 'apixaban', label: 'Apixaban Adherence & Cost', placeholder: 'Describe cost barriers and rationing behavior' },
@@ -616,6 +621,7 @@ const angelaTue = makeCase({
     'Why should HF therapy escalation be deferred until adherence improves?'
   ],
   INTERVIEW_KNOWLEDGE: [
+    { id: 'w4-angela_b-tue_cc', topic: 'Chief concern', field: 'apixaban', keywords: ['bring you', 'brings you', 'concern', 'today', 'here for'], response: "I have so many pills, and they cost too much. I'm trying to stay on top of things, but the routine has gotten harder." },
     { id: 'w4-angela_b-tue_allerg', topic: 'Medication allergies', field: 'allergies', keywords: ['allergy', 'allergic', 'allergies', 'penicillin', 'sulfa', 'codeine', 'reaction', 'rash', 'hives'], response: "I do not have any known drug or food allergies." },
     { id: 'w4-angela_b-tue_otc', topic: 'OTC / Supplements', field: 'otc', keywords: ['otc', 'over the counter', 'supplement', 'herb', 'vitamin', 'multivitamin'], response: "I take Tylenol PRN for occasional headaches or body aches, but I avoid aspirin and NSAIDs." },
     { id: 'w4-angela_b-tue_alc', topic: 'Alcohol use', field: 'alcohol', keywords: ['alcohol', 'drink', 'beer', 'wine', 'liquor'], response: "I drink about 1 glass of wine per week." },
@@ -698,7 +704,7 @@ const angelaTue = makeCase({
       id: 'w4b_p1', 
       title: 'HFrEF Guideline-Directed Medical Therapy (GDMT) Strategy', 
       options: [
-        { key: 'o1', label: 'Continue Sacubitril/Valsartan 49/51 mg PO twice daily (ARNI target maintenance dose)', correct: true },
+        { key: 'o1', label: 'Continue Sacubitril/Valsartan 49/51 mg PO twice daily (current intermediate dose; guideline target 97/103 mg BID, deferring uptitration until adherence improves)', correct: true },
         { key: 'o2', label: 'Continue Metoprolol Succinate 50 mg PO daily (Beta-blocker pillar)', correct: true },
         { key: 'o3', label: 'Continue Empagliflozin 10 mg PO daily (SGLT2i pillar)', correct: true },
         { key: 'o4', label: 'Avoid intensifying heart failure therapy at this time; defer GDMT titration until cost and adherence barriers are resolved and reassessed in 4 to 6 weeks', correct: true },
@@ -780,7 +786,7 @@ const angelaWed = makeCase({
     { label: 'WBC', value: '6.5', unit: 'x10³/mm³', flag: 'normal', labDate: '12/09/2026 07:50' },
     { label: 'Hgb', value: '13.0', unit: 'g/dL', flag: 'normal', labDate: '12/09/2026 07:50' },
     { label: 'Plt', value: '236', unit: 'x10³/mm³', flag: 'normal', labDate: '12/09/2026 07:50' },
-    { label: 'NT-proBNP', value: '210', unit: 'pg/mL', flag: 'high', labDate: '12/09/2026 07:50' }
+    { label: 'BNP', value: '210', unit: 'pg/mL', flag: 'high', labDate: '12/09/2026 07:50' }
   ],
   ALERTS: [{ level: 'high', text: 'Patient independently stopped Apixaban 5 mg BID due to minor cutaneous bruising. Elevated stroke risk (CHA2DS2-VASc = 3) warrants immediate resumption.' }],
   PROBLEMS: [
@@ -806,15 +812,15 @@ const angelaWed = makeCase({
     { name: 'Tdap', status: 'Last documented ~11 years ago (overdue, needs booster)', flag: 'warn' },
   ],
   SUBJECTIVE_DOCUMENTED: [
-    { label: 'HPI', value: '3-Month Follow-Up at the ambulatory care cardiology clinic. Patient successfully enrolled in Patient Assistance Program for Apixaban, resolving financial cost barriers. However, patient reports she independently discontinued Apixaban 5 mg BID several weeks ago after noticing small, non-painful cutaneous bruises on her arms and legs (lasting several weeks before resolving) and hearing a friend\'s anecdote about bleeding to death on blood thinners. Reports that the bruising specifically did not require medical evaluation or emergency care. Reports improved adherence to Sacubitril/Valsartan since last visit due to improved affordability. Patient reports HF symptoms (mild fatigue, exertional dyspnea) are stable. Denies worsening dyspnea, lower extremity edema, chest pain, syncope, orthopnea, paroxysmal nocturnal dyspnea (PND), hemoptysis, hematuria, hematochezia, melena, ED visits, hospitalizations, or major bleeding. Patient now understands Apixaban\'s stroke-prevention purpose as a foundation, but lacks understanding of the true magnitude of her stroke risk without anticoagulation. Expresses desire to understand minor vs major bleeding distinction and states willingness to continue anticoagulation therapy with better understanding and clinic guidance.' },
+    { label: 'HPI', value: '3-Month Follow-Up at the ambulatory care cardiology clinic. Enrolled in Patient Assistance Program for Apixaban, resolving financial cost barriers. Improved adherence to Sacubitril/Valsartan since last visit. HF symptoms (mild fatigue, exertional dyspnea) stable. Denies worsening dyspnea, lower extremity edema, chest pain, syncope, orthopnea, PND, ED visits, or hospitalizations. Reports stopping Apixaban recently due to bruising concerns — assess details in interview.' },
     { label: 'Past Medical History', value: 'Heart Failure with Reduced Ejection Fraction (HFrEF, LVEF 35%), Persistent Nonvalvular Atrial Fibrillation (AFib), Hypertension (HTN), Hyperlipidemia (HLD), Obesity.' },
     { label: 'Social History', value: 'Lives alone on fixed income, retired administrative assistant. Cost barrier resolved via PAP. Transportation via bus or family rides. Former smoker (15 pack-year history, quit ~8 years ago). Drinks 1 glass of wine per week. Denies illicit drug use.' },
     { label: 'Family History', value: 'Father: ischemic stroke at age 70. Mother: heart failure. Sister: hypertension.' },
-    { label: 'OTC & Allergies', value: 'Tylenol PRN for occasional headaches; avoids aspirin and NSAIDs. NKDA.' },
+    { label: 'OTC & Allergies', value: 'NKDA. OTC medication use not documented at check-in — confirm in interview.' },
     { label: 'Past Surgical History', value: 'Cholecystectomy (gallbladder removal).' }
   ],
   OBJECTIVE_EXTRA: [
-    { label: 'Objective Data & Laboratory Panel', value: 'Physical Exam: Cardiac rhythm is irregularly irregular on exam. Vital signs: BP 126/76 mmHg (repeat 124/74 mmHg), HR 84 bpm (irregularly irregular), Wt 84 kg, BMI 30.8 kg/m². Laboratory Data: Baseline Hgb 13.2 g/dL, current Hgb 13.0 g/dL. Platelet count 236 x10³/mm³. Serum sodium 139 mEq/L, potassium 4.3 mEq/L, BUN 17 mg/dL, SCr 1.0 mg/dL, eGFR 73 mL/min/1.73m², NT-proBNP 210 pg/mL. AST 24 U/L, ALT 21 U/L. Routine anti-Xa and INR tests were not performed because routine coagulation monitoring is not clinically indicated for DOAC therapy (Apixaban). Immunizations: Pneumococcal, Shingrix, and Tdap documented as uncompleted / care gaps.' }
+    { label: 'Objective Data & Physical Exam', value: 'Physical Exam: Irregularly irregular cardiac rhythm, clear lungs, no peripheral edema. Vital signs: BP 126/76 mmHg (repeat 124/74 mmHg), HR 84 bpm, Wt 84 kg, BMI 30.8 kg/m². Labs: Baseline Hgb 13.2 g/dL, current Hgb 13.0 g/dL, Plt 236 x10³/mm³, Na 139 mEq/L, K 4.3 mEq/L, BUN 17 mg/dL, SCr 1.0 mg/dL, eGFR 73 mL/min/1.73m², BNP 210 pg/mL, AST 24 U/L, ALT 21 U/L. Routine anti-Xa/INR not performed. Immunizations: Pneumococcal, Shingrix, and Tdap not yet completed.' }
   ],
   INTERVIEW_FIELDS: [
     { key: 'fear', label: 'Bruising & Bleeding Fear Assessment', placeholder: 'Assess bleeding symptoms and friend anecdote' },
@@ -828,6 +834,7 @@ const angelaWed = makeCase({
     'Why are vaccine gaps deferred to a future visit?'
   ],
   INTERVIEW_KNOWLEDGE: [
+    { id: 'w4-angela_b-wed_cc', topic: 'Chief concern', field: 'fear', keywords: ['bring you', 'brings you', 'concern', 'today', 'here for', 'how have you been'], response: "I started the Eliquis, but I stopped because I got bruises and got scared." },
     { id: 'w4-angela_b-wed_allerg', topic: 'Medication allergies', field: 'allergies', keywords: ['allergy', 'allergic', 'allergies', 'penicillin', 'sulfa', 'codeine', 'reaction', 'rash', 'hives'], response: "I do not have any known drug or food allergies." },
     { id: 'w4-angela_b-wed_otc', topic: 'OTC / Supplements', field: 'otc', keywords: ['otc', 'over the counter', 'supplement', 'herb', 'vitamin', 'multivitamin'], response: "I take Tylenol PRN for occasional headaches or body aches, but I avoid aspirin and NSAIDs." },
     { id: 'w4-angela_b-wed_alc', topic: 'Alcohol use', field: 'alcohol', keywords: ['alcohol', 'drink', 'beer', 'wine', 'liquor'], response: "I drink about 1 glass of wine per week." },
@@ -836,7 +843,7 @@ const angelaWed = makeCase({
     { id: 'w4-angela_b-wed_fh', topic: 'Family history', field: 'familyHistory', keywords: ['family history', 'father', 'mother', 'parents', 'brother', 'sister', 'sibling'], response: "My father had an ischemic stroke at age 70. My mother had heart failure. My sister has high blood pressure." },
     { id: 'w4-angela_b-wed_social', topic: 'Social history', field: 'socialHistory', keywords: ['live', 'marital', 'married', 'job', 'work', 'employ', 'living', 'transport', 'drive', 'alone', 'bus', 'ride', 'income', 'fixed', 'cost', 'afford'], response: "I live alone on a fixed income. The assistance program resolved the cost issue for Eliquis. Transportation can still be difficult." },
     { id: 'w4-angela_b-wed_surgery', topic: 'Past surgical history', field: 'surgery', keywords: ['surgery', 'surgeries', 'procedure', 'operation', 'gallbladder', 'cholecystectomy'], response: "Yes, I had my gallbladder removed (cholecystectomy) several years ago." },
-    { id: 'w4b2_bruise', topic: 'Bruising Symptoms', field: 'bleeding', keywords: ['bruise', 'bruising', 'bleed', 'bleeding', 'symptoms', 'nosebleed', 'gums', 'stool', 'urine', 'hematuria'], response: "I noticed small bruises on my arms and legs for several weeks without bumping into anything. They went away on their own and did not require any medical attention or emergency visit. I deny nosebleeds, gum bleeding, hemoptysis, hematuria, hematochezia, melena, ER visits, hospitalizations, or major bleeding. I want to understand minor vs major bleeding and I am willing to resume Eliquis if guided." },
+    { id: 'w4b2_bruise', topic: 'Bruising Symptoms', field: 'bleeding', keywords: ['bruise', 'bruising', 'bleed', 'bleeding', 'symptoms', 'nosebleed', 'gums', 'stool', 'urine', 'hematuria', 'injury', 'bump', 'pain', 'painful'], response: "I noticed small, painless bruises on my arms and legs for several weeks without bumping into anything or having any injury. They went away on their own and did not require any medical attention or emergency visit. I haven't had nosebleeds, gum bleeding, coughing up blood, blood in my urine, or dark/bloody stools. I want to understand minor vs major bleeding and I am willing to resume Eliquis if guided." },
     { id: 'w4b2_fear', topic: 'Fear of bleeding', field: 'fear', keywords: ['scared', 'fear', 'afraid', 'stop', 'why', 'friend'], response: "My friend told me a story about someone bleeding to death on blood thinners. Combined with the bruises, I panicked and stopped taking it. I didn't realize how high my stroke risk is." },
   ],
   ASSESSMENT_CARDS: [
@@ -974,9 +981,9 @@ const angelaThu = makeCase({
   ALERTS: [],
   PROBLEMS: [
     { name: 'Persistent Nonvalvular Atrial Fibrillation', detail: 'CHA2DS2-VASc = 3. Clinically stable. Anticoagulated on Apixaban 5 mg BID with 100% adherence and no bleeding. Lifelong therapy indicated.', flag: 'normal' },
-    { name: 'Heart Failure with Reduced Ejection Fraction (HFrEF)', detail: 'LVEF 35%. Stable HF symptoms (mild fatigue, exertional dyspnea). On 3-pillar GDMT.', flag: 'normal' },
-    { name: 'Hypertension', detail: 'Controlled on GDMT (BP 124/74, goal <130/80 mmHg). No medication changes needed today.', flag: 'normal' },
-    { name: 'Hyperlipidemia', detail: 'On Atorvastatin 40 mg daily (LDL goal <70 mg/dL). No medication changes needed today.', flag: 'normal' },
+    { name: 'Heart Failure with Reduced Ejection Fraction (HFrEF)', detail: 'LVEF 35%. Stable HF symptoms (mild fatigue, exertional dyspnea). On 3-pillar GDMT (Sacubitril/Valsartan 49/51 mg BID, Metoprolol Succinate 50 mg daily, Empagliflozin 10 mg daily); no MRA (K 4.4 mEq/L, eGFR 72 mL/min/1.73m²).', flag: 'normal' },
+    { name: 'Hypertension', detail: 'BP 124/74 mmHg on current regimen.', flag: 'normal' },
+    { name: 'Hyperlipidemia', detail: 'On Atorvastatin 40 mg daily.', flag: 'normal' },
     { name: 'Preventive Care Optimization', detail: 'Pneumococcal completed; Shingrix dose #2 administered today; Tdap booster administered today.', flag: 'normal' },
   ],
   MEDICATIONS: [
@@ -994,15 +1001,15 @@ const angelaThu = makeCase({
     { name: 'Tdap', status: 'Administered today (up to date)', flag: 'normal' },
   ],
   SUBJECTIVE_DOCUMENTED: [
-    { label: 'HPI', value: '64-year-old female presents for a routine 6-month follow-up at the ambulatory care cardiology clinic. Patient reports 100% medication adherence to Apixaban 5 mg BID twice daily using a daily pillbox, with no intentionally skipped doses. Patient states prior counseling and education helped her understand medication necessity, directly improving her adherence to 100%. Patient demonstrates clear understanding of Apixaban\'s specific role in reducing stroke risk by preventing blood clot formation in persistent AFib. Patient reports that prior bruising fears and knowledge barriers have completely resolved, and she now describes occasional minor bruising as resolved and no longer concerning. Can identify bleeding and stroke warning signs. Reports feeling increased confidence in managing her health and communicating with healthcare providers. Reports HF symptoms (mild fatigue, occasional exertional dyspnea) are unchanged and stable. Denies chest pain, resting dyspnea, orthopnea, paroxysmal nocturnal dyspnea (PND), syncope, lower extremity edema, emergency department visits, or hospitalizations since last visit. Patient explicitly asks about the expected long-term duration of anticoagulation and heart failure therapies.' },
+    { label: 'HPI', value: '64-year-old female presents for a routine 6-month follow-up at the ambulatory care cardiology clinic. Reports consistent adherence to Apixaban 5 mg BID and HF medications using a daily pillbox. Reports HF symptoms (mild fatigue, occasional exertional dyspnea) are unchanged and stable. Denies chest pain, resting dyspnea, orthopnea, PND, syncope, lower extremity edema, ED visits, or hospitalizations since last visit. Asks about expected long-term duration of therapy.' },
     { label: 'Past Medical History', value: 'Heart Failure with Reduced Ejection Fraction (HFrEF, LVEF 35%), Persistent Nonvalvular Atrial Fibrillation (AFib), Hypertension (HTN), Hyperlipidemia (HLD), Obesity.' },
-    { label: 'Social History', value: 'Lives alone, retired administrative assistant. Transportation barriers have been successfully resolved and improved via family support and public bus transit. Fixed income access maintained via assistance program enrollment. Former smoker (15 pack-years, quit 8 years ago). Drinks 1 glass of wine per week. Denies illicit drug use.' },
-    { label: 'Family History', value: 'Father: ischemic stroke at age 70. Mother: heart failure. Sister: hypertension. Family history explicitly linked to patient\'s elevated stroke and heart failure risk.' },
-    { label: 'OTC & Allergies', value: 'Tylenol PRN for occasional headaches; avoids aspirin and NSAIDs. NKDA.' },
+    { label: 'Social History', value: 'Lives alone, retired administrative assistant. Transportation barriers improved via family support and public bus transit. Fixed income access maintained via assistance program enrollment. Former smoker (15 pack-years, quit 8 years ago). Drinks 1 glass of wine per week. Denies illicit drug use.' },
+    { label: 'Family History', value: 'Father: ischemic stroke at age 70. Mother: heart failure. Sister: hypertension.' },
+    { label: 'OTC & Allergies', value: 'NKDA. Confirm OTC medication use in interview.' },
     { label: 'Past Surgical History', value: 'Cholecystectomy (prior gallbladder removal).' }
   ],
   OBJECTIVE_EXTRA: [
-    { label: 'Objective Trend & Lab Interpretations', value: 'Physical Exam: Cardiac rhythm is irregularly irregular on exam. Vital signs: BP 124/74 mmHg (repeat 122/72 mmHg, goal <130/80 mmHg), HR 80 bpm, Wt 84 kg, BMI 30.8 kg/m². Laboratory Data: WBC 6.6 x10³/mm³, Hgb 13.1 g/dL, Plt 241 x10³/mm³. SCr 1.0 mg/dL, eGFR 72 mL/min/1.73m², AST 24 U/L, ALT 21 U/L, Na 139 mEq/L, K 4.4 mEq/L. Absence of BNP/NT-proBNP noted as a missing data gap for stability assessment. Routine INR monitoring is unnecessary given DOAC (Apixaban) use. CHA2DS2-VASc score calculated as 3 (Heart Failure +1, HTN +1, Female +1; Age 64 does not meet ≥65 criterion). Apixaban dose-reduction criteria (age ≥80, weight ≤60 kg, SCr ≥1.5 mg/dL) are NOT met (Age 64, Wt 84 kg, SCr 1.0 mg/dL).' }
+    { label: 'Objective Trend & Lab Interpretations', value: 'Physical Exam: Irregularly irregular cardiac rhythm, clear lungs, no peripheral edema. Vital signs: BP 124/74 mmHg (repeat 122/72 mmHg), HR 80 bpm, Wt 84 kg, BMI 30.8 kg/m². Laboratory Data: WBC 6.6 x10³/mm³, Hgb 13.1 g/dL, Plt 241 x10³/mm³, Na 139 mEq/L, K 4.4 mEq/L, BUN 18 mg/dL, SCr 1.0 mg/dL, eGFR 72 mL/min/1.73m², AST 24 U/L, ALT 21 U/L. No BNP/NT-proBNP or INR obtained at this visit. CHA2DS2-VASc = 3 (HF +1, HTN +1, Female +1; Age 64 <65).' }
   ],
   INTERVIEW_FIELDS: [
     { key: 'adherence', label: 'Longitudinal Adherence & Duration Query', placeholder: 'Assess pillbox routine and answer duration questions' },
@@ -1016,6 +1023,7 @@ const angelaThu = makeCase({
     'What monitoring parameters should be evaluated long term?'
   ],
   INTERVIEW_KNOWLEDGE: [
+    { id: 'w4-angela_b-thu_cc', topic: 'Chief concern', field: 'adherence', keywords: ['bring you', 'brings you', 'concern', 'today', 'here for', 'how have you been'], response: "I've been taking the blood thinner, and I haven't had any bleeding." },
     { id: 'w4-angela_b-thu_allerg', topic: 'Medication allergies', field: 'allergies', keywords: ['allergy', 'allergic', 'allergies', 'penicillin', 'sulfa', 'codeine', 'reaction', 'rash', 'hives'], response: "I do not have any known drug or food allergies." },
     { id: 'w4-angela_b-thu_otc', topic: 'OTC / Supplements', field: 'otc', keywords: ['otc', 'over the counter', 'supplement', 'herb', 'vitamin', 'multivitamin'], response: "I take Tylenol PRN for occasional headaches or body aches, but I avoid aspirin and NSAIDs." },
     { id: 'w4-angela_b-thu_alc', topic: 'Alcohol use', field: 'alcohol', keywords: ['alcohol', 'drink', 'beer', 'wine', 'liquor'], response: "I drink about 1 glass of wine per week." },
@@ -1024,7 +1032,8 @@ const angelaThu = makeCase({
     { id: 'w4-angela_b-thu_fh', topic: 'Family history', field: 'familyHistory', keywords: ['family history', 'father', 'mother', 'parents', 'brother', 'sister', 'sibling'], response: "My father had an ischemic stroke at age 70. My mother had heart failure. My sister has high blood pressure. This family history reinforces my own stroke and heart failure risks." },
     { id: 'w4-angela_b-thu_social', topic: 'Social history', field: 'socialHistory', keywords: ['live', 'marital', 'married', 'job', 'work', 'employ', 'living', 'transport', 'drive', 'alone', 'bus', 'ride'], response: "I live alone, retired administrative assistant. Assistance program keeps my medication affordable. Family support and bus rides have resolved my transportation barriers." },
     { id: 'w4-angela_b-thu_surgery', topic: 'Past surgical history', field: 'surgery', keywords: ['surgery', 'surgeries', 'procedure', 'operation', 'gallbladder', 'cholecystectomy'], response: "Yes, I had my gallbladder removed (cholecystectomy)." },
-    { id: 'w4b3_adh', topic: 'Longitudinal Adherence & Duration Query', field: 'adherence', keywords: ['take', 'miss', 'every day', 'routine', 'how long', 'duration', 'stop'], response: "I use a pillbox and take all my medications every morning and night without missing any. My minor bruising resolved and doesn't bother me. I feel confident managing my health. How long do I need to keep taking Eliquis and these heart failure pills? Are they lifelong?" },
+    { id: 'w4b3_adh', topic: 'Longitudinal Adherence & Duration Query', field: 'adherence', keywords: ['take', 'miss', 'every day', 'routine', 'how long', 'duration', 'stop', 'goal', 'understand'], response: "I use a pillbox and take all my medications every morning and night without missing any. My minor bruising resolved and doesn't bother me. My main goal is staying stable and really understanding the chronic nature of my atrial fibrillation and heart failure and why these medicines are lifelong." },
+    { id: 'w4b3_warn', topic: 'Bleeding & Stroke Warning Signs', field: 'bleeding', keywords: ['warning', 'signs', 'bleeding', 'stroke', 'call', 'emergency', 'doctor', 'watch'], response: "I haven't had any bleeding. I know to watch out for serious warning signs like dark tarry stools, blood in my urine, coughing up blood, severe headaches, or sudden weakness and to call the clinic or seek care right away." },
   ],
   ASSESSMENT_CARDS: [
     { 
@@ -1178,15 +1187,15 @@ const robertTue = makeCase({
     { label: "HbA1c", value: "6.9", unit: "%", flag: "normal", labDate: "09/09/2026 07:50" }
   ],
   ALERTS: [
-    { level: "warn", text: "Apixaban dose-reduction criteria (Age ≥80, Wt ≤60kg, SCr ≥1.5 mg/dL): Age 76 [No]; Weight 82 kg [No — >60kg]; SCr 1.82 [Yes — ≥1.5]. Only ONE criterion met. Standard dose 5 mg BID is correct and most protective." },
-    { level: "warn", text: "Serum potassium 5.0 mEq/L represents borderline/mild hyperkalemia in CKD Stage 3b; continuation of Spironolactone and ARNI is appropriate with dietary review and 2-4 week lab recheck." }
+    { level: "warn", text: "Apixaban dose-reduction criteria (Age >=80, Wt <=60 kg, SCr >=1.5 mg/dL): Age 76, Weight 82 kg, SCr 1.82 mg/dL (1 of 3 criteria met)." },
+    { level: "warn", text: "Serum potassium 5.0 mEq/L in CKD Stage 3b." }
   ],
   PROBLEMS: [
-    { name: "1. Heart Failure with Reduced Ejection Fraction (HFrEF) — Stable on 4-Pillar GDMT", detail: "Diagnosed 4 years ago. LVEF 32% (slight improvement vs 30% baseline), NYHA Class II. Clinically stable on 4-pillar GDMT.", flag: "normal" },
-    { name: "2. Chronic Kidney Disease Stage 3b (CKD 3b) — Progressive Longitudinal Decline Over 12 Months", detail: "SCr 1.82 mg/dL, eGFR 38 mL/min/1.73m² (12-mo eGFR 52 / SCr 1.42 -> 6-mo eGFR 46 / SCr 1.58 -> current eGFR 38 / SCr 1.82 over past year). Approaching Stage 4 threshold (<30). Primary goal: avoid progression to dialysis.", flag: "warn" },
-    { name: "3. Borderline / Mild Hyperkalemia", detail: "Serum K 5.0 mEq/L. Asymptomatic. Maintain MRA and RAAS inhibition with monitoring.", flag: "warn" },
-    { name: "4. Persistent Nonvalvular Atrial Fibrillation (AFib) — Stable Anticoagulation", detail: "CHA2DS2-VASc = 6 (calculated from HF +1, HTN +1, Age 76 +2, Diabetes +1, CAD/Vascular +1). Stable on Apixaban 5 mg BID (meets only 1 of 3 dose reduction criteria).", flag: "normal" },
-    { name: "5. Coronary Artery Disease (CAD) & Secondary ASCVD Prevention — Stable", detail: "s/p NSTEMI 3 years ago and PCI with DES. Stable on Rosuvastatin 40 mg daily.", flag: "normal" },
+    { name: "1. Heart Failure with Reduced Ejection Fraction (HFrEF) — Stable on 4-Pillar GDMT", detail: "Diagnosed 4 years ago. LVEF 32% (30% baseline), NYHA Class II. On 4-pillar GDMT.", flag: "normal" },
+    { name: "2. Chronic Kidney Disease Stage 3b (CKD 3b) — Progressive Longitudinal Decline Over 12 Months", detail: "SCr 1.82 mg/dL, eGFR 38 mL/min/1.73m² (12-mo eGFR 52 / SCr 1.42 -> 6-mo eGFR 46 / SCr 1.58 -> current eGFR 38 / SCr 1.82).", flag: "warn" },
+    { name: "3. Borderline / Mild Hyperkalemia", detail: "Serum K 5.0 mEq/L, asymptomatic.", flag: "warn" },
+    { name: "4. Persistent Nonvalvular Atrial Fibrillation (AFib) — Stable Anticoagulation", detail: "CHA2DS2-VASc = 6 (HF +1, HTN +1, Age 76 +2, DM +1, CAD/Vascular +1). On Apixaban 5 mg BID.", flag: "normal" },
+    { name: "5. CAD, Type 2 Diabetes (T2DM), Hypertension (HTN) & Hyperlipidemia (HLD) — Stable", detail: "s/p NSTEMI 3 years ago and PCI with DES. HbA1c 6.9%, BP 112/68 mmHg, on Rosuvastatin 40 mg daily.", flag: "normal" },
   ],
   MEDICATIONS: [
     { name: "Sacubitril/Valsartan", dose: "97/103 mg", route: "by mouth", freq: "BID", indication: "HFrEF", notes: "ARNI pillar — target maintenance dose" },
@@ -1204,15 +1213,15 @@ const robertTue = makeCase({
     { name: "Tdap", status: "Up to date (received)", flag: "normal" },
   ],
   SUBJECTIVE_DOCUMENTED: [
-    { label: "HPI", value: "76-year-old male presents for a routine follow-up at the ambulatory care cardiology clinic. Patient is highly engaged in his healthcare and routinely reviews recent laboratory results via the patient portal. Noticed that serum creatinine is 1.82 mg/dL (eGFR 38 mL/min/1.73m²) and questions if progressive kidney function decline over the past year is caused by his medications or if his Apixaban dose should be reduced. Patient reports HF symptoms (mild exertional dyspnea, unchanged from prior visits) are stable. Denies chest pain, syncope, significant palpitations, resting dyspnea, orthopnea, paroxysmal nocturnal dyspnea (PND), lower extremity edema, recent hospitalizations, or emergency department visits since last visit." },
-    { label: "Past Medical History", value: "Heart Failure with Reduced Ejection Fraction (HFrEF, diagnosed 4 years ago, LVEF 30% baseline, current LVEF 32%, NYHA Class II, ACC/AHA Stage C), Persistent Nonvalvular Atrial Fibrillation (AFib, CHA2DS2-VASc = 6 [prior EMR export showed 4]), Coronary Artery Disease (CAD, prior NSTEMI 3 years ago s/p PCI with drug-eluting stent [DES]), Chronic Kidney Disease Stage 3b (CKD 3b, SCr 1.82 mg/dL, eGFR 38 mL/min/1.73m², approaching Stage 4 threshold <30 mL/min/1.73m²), Type 2 Diabetes Mellitus (T2DM, HbA1c 6.9%), Hypertension (HTN), Hyperlipidemia (HLD)." },
-    { label: "Social History", value: "Retired engineer. Lives with spouse (wife who assists with health management, medication tracking, and shares kidney concerns). Former smoker (25 pack-year smoking history, quit ~12 years ago). Rarely drinks alcohol (1-2 drinks per month at social gatherings). Denies illicit drug use. Diligent with daily home BP (110–118/64–70 mmHg), HR (68–76 bpm), and weight monitoring." },
-    { label: "Family History", value: "Father: myocardial infarction (MI) at age 58. Mother: ischemic stroke at age 72. Brother: coronary artery disease (CAD). Family history explicitly linked to patient's cardiovascular and stroke risk." },
-    { label: "OTC & Allergies", value: "Daily multivitamin; explicitly avoids OTC NSAIDs and aspirin unless provider approved. No known drug allergies (NKDA)." },
+    { label: "HPI", value: "76-year-old male presents for a routine follow-up at the ambulatory care cardiology clinic. Reviews recent labs on patient portal (SCr 1.82 mg/dL, eGFR 38 mL/min/1.73m²) and questions kidney trend and Apixaban dosing. Reports stable HF symptoms (mild exertional dyspnea). Denies chest pain, syncope, palpitations, resting dyspnea, orthopnea, PND, lower extremity edema, recent hospitalizations, or ED visits." },
+    { label: "Past Medical History", value: "Heart Failure with Reduced Ejection Fraction (HFrEF, diagnosed 4 years ago, LVEF 30% baseline, current LVEF 32%, NYHA Class II, ACC/AHA Stage C), Persistent Nonvalvular Atrial Fibrillation (AFib, CHA2DS2-VASc = 6), Coronary Artery Disease (CAD, prior NSTEMI 3 years ago s/p PCI with drug-eluting stent [DES]), Chronic Kidney Disease Stage 3b (CKD 3b, SCr 1.82 mg/dL, eGFR 38 mL/min/1.73m²), Type 2 Diabetes Mellitus (T2DM, HbA1c 6.9%), Hypertension (HTN), Hyperlipidemia (HLD)." },
+    { label: "Social History", value: "Retired engineer. Lives with spouse. Former smoker (25 pack-year smoking history, quit ~12 years ago). Rarely drinks alcohol (1-2 drinks per month). Denies illicit drug use." },
+    { label: "Family History", value: "Father: myocardial infarction (MI) at age 58. Mother: ischemic stroke at age 72. Brother: coronary artery disease (CAD)." },
+    { label: "OTC & Allergies", value: "No known drug allergies (NKDA). Confirm OTC medications/supplements in interview." },
     { label: "Past Surgical History", value: "PCI with drug-eluting stent (DES) placement 3 years ago following NSTEMI." }
   ],
   OBJECTIVE_EXTRA: [
-    { label: "Objective Trend Analysis & Physical Exam", value: "Physical Exam: Cardiac rhythm is irregularly irregular on exam, clear lungs, no peripheral edema. Vital signs: BP 112/68 mmHg (repeat 110/66 mmHg, goal <130/80 mmHg), HR 72 bpm (controlled on Metoprolol Succinate), RR 16 breaths/min, Temp 98.1°F, SpO2 98% on room air, Wt 82 kg, Ht 5 ft 7 in (67 inches), BMI 28.3 kg/m². Home average BP: 110–118/64–70 mmHg, Home average HR: 68–76 bpm. Laboratory Interpretations: SCr 1.82 mg/dL, eGFR 38 mL/min/1.73m² (CKD Stage 3b; trend 12-month eGFR 52 / SCr 1.42 -> 6-month eGFR 46 / SCr 1.58 -> current eGFR 38 / SCr 1.82 over past year, approaching Stage 4 threshold <30 mL/min/1.73m²). Serum potassium 5.0 mEq/L (borderline/mild hyperkalemia, asymptomatic). Na 138 mEq/L, BUN 34 mg/dL, WBC 6.4 x10³/mm³, Hgb 13.5 g/dL, Plt 228 x10³/mm³, BNP 165 pg/mL (decreased from 210 pg/mL six months ago, indicating therapeutic improvement), HbA1c 6.9% (controlled). Echocardiogram: LVEF 32% (slight improvement / stable compared to 30% baseline). Absent lipid panel flagged as missing expected data in statin-managed patient. Immunizations: Tdap up to date." }
+    { label: "Objective Data & Physical Exam", value: "Physical Exam: Irregularly irregular cardiac rhythm, clear lungs, no peripheral edema. Vital signs: BP 112/68 mmHg (repeat 110/66 mmHg), HR 72 bpm, RR 16 breaths/min, Temp 98.1°F, SpO2 98% on room air, Wt 82 kg, Ht 5 ft 7 in (67 inches), BMI 28.3 kg/m². Home BP log: 110–118/64–70 mmHg; Home HR: 68–76 bpm. Labs: SCr 1.82 mg/dL, eGFR 38 mL/min/1.73m² (12-mo eGFR 52 / SCr 1.42 -> 6-mo eGFR 46 / SCr 1.58 -> current eGFR 38 / SCr 1.82), K 5.0 mEq/L, Na 138 mEq/L, BUN 34 mg/dL, WBC 6.4 x10³/mm³, Hgb 13.5 g/dL, Plt 228 x10³/mm³, BNP 165 pg/mL (prior BNP 210 pg/mL 6 months ago), HbA1c 6.9%. Echocardiogram: LVEF 32% (baseline 30%). No lipid panel documented at this visit." }
   ],
   INTERVIEW_FIELDS: [
     { key: "questions", label: "Patient Questions & Evidence Inquiry", placeholder: "Assess renal concerns and apixaban dosing question" },
@@ -1234,7 +1243,7 @@ const robertTue = makeCase({
     { id: "w4-robert_j4-tue_fh", topic: "Family history", field: "familyHistory", keywords: ["family history", "father", "mother", "parents", "brother", "sister", "sibling"], response: "My father had a heart attack at age 58. My mother had an ischemic stroke at age 72. My brother has coronary artery disease." },
     { id: "w4-robert_j4-tue_social", topic: "Social history", field: "socialHistory", keywords: ["live", "marital", "married", "job", "work", "employ", "living", "spouse", "wife", "engineer", "retired"], response: "I am a retired engineer. I live with my wife, she helps me manage everything and shares my concern about kidney health." },
     { id: "w4-robert_j4-tue_monitor", topic: "Home monitoring", field: "monitoring", keywords: ["monitor", "home", "blood pressure", "bp", "heart rate", "hr", "weight", "scale", "weigh", "daily"], response: "Oh yes, I am very diligent. I check my blood pressure (home average 110-118/64-70), heart rate (68-76), and weight at home every single day." },
-    { id: "w4c_q", topic: "Evidence question", field: "questions", keywords: ["labs", "kidney", "creatinine", "dose", "apixaban", "dialysis", "spironolactone", "sacubitril"], response: "My creatinine is 1.82 and eGFR is 38. Does that affect my Apixaban dose or mean my sacubitril/valsartan or spironolactone are damaging my kidneys? I want to avoid dialysis and I read online about kidney risks. My wife and I request an evidence-based monitoring plan and long-term risk-benefit discussion." },
+    { id: "w4c_q", topic: "Evidence question", field: "questions", keywords: ["labs", "kidney", "creatinine", "dose", "apixaban", "dialysis", "spironolactone", "sacubitril", "looked up", "research", "stop", "stopping"], response: "My creatinine is 1.82 and eGFR is 38. I've been reading online about kidney risks with sacubitril/valsartan and spironolactone, and I even wondered about stopping spironolactone, though I haven't stopped anything on my own. I want to avoid dialysis. Does my creatinine mean I need a lower Apixaban dose or that my heart pills are hurting my kidneys?" },
   ],
   ASSESSMENT_CARDS: [
     { 
@@ -1252,7 +1261,7 @@ const robertTue = makeCase({
     },
     { 
       id: "w4c_a2", 
-      title: "2. Chronic Kidney Disease Stage 3b (CKD 3b) — Stable Longitudinal Trend", 
+      title: "2. Chronic Kidney Disease Stage 3b (CKD 3b) — Progressive Longitudinal Decline", 
       icon: "Activity", 
       color: "d97706", 
       questions: [
@@ -1285,7 +1294,7 @@ const robertTue = makeCase({
         { 
           key: "q4", 
           q: "Does SCr 1.82 mg/dL warrant Apixaban dose reduction in this patient?",
-          defaultAnswer: "Persistent nonvalvular atrial fibrillation is currently stable with elevated thromboembolic risk (CHA2DS2-VASc = 4; Heart Failure +1, HTN +1, Diabetes +1, Vascular disease/CAD +1 = 4). Patient is appropriately anticoagulated on Apixaban 5 mg PO BID with 100% adherence and no bleeding or thromboembolic events. Apixaban dose-reduction criteria (must meet ≥2 of: Age ≥80, Wt ≤60 kg, SCr ≥1.5 mg/dL) are NOT met: Age is 76 [No], Weight is 82 kg [No — >60kg], SCr is 1.82 mg/dL [Yes — ≥1.5 mg/dL]. Meeting only ONE criterion (SCr) mandates continuation of standard full-dose Apixaban 5 mg PO BID, which provides optimal stroke protection per 2026 AHA/ACC VTE guidelines (DOAC preferred over VKAs/Warfarin). Renal function monitoring will continue to be linked to future apixaban dosing considerations."
+          defaultAnswer: "Persistent nonvalvular atrial fibrillation is currently stable with elevated thromboembolic risk (CHA2DS2-VASc = 6; Heart Failure +1, HTN +1, Age 76 +2, Diabetes +1, Vascular disease/CAD +1 = 6). Patient is appropriately anticoagulated on Apixaban 5 mg PO BID with 100% adherence and no bleeding or thromboembolic events. Apixaban dose-reduction criteria (must meet >=2 of: Age >=80, Wt <=60 kg, SCr >=1.5 mg/dL) are NOT met: Age is 76 [No], Weight is 82 kg [No — >60kg], SCr is 1.82 mg/dL [Yes — >=1.5 mg/dL]. Meeting only ONE criterion (SCr) mandates continuation of standard full-dose Apixaban 5 mg PO BID per 2023 ACC/AHA/ACCP/HRS Atrial Fibrillation Guideline (DOAC preferred over VKAs/Warfarin)."
         }
       ] 
     },
@@ -1337,7 +1346,7 @@ const robertTue = makeCase({
       title: "4. Persistent Nonvalvular AFib Anticoagulation Plan", 
       options: [
         { key: "o11", label: "Continue Apixaban 5 mg PO BID (no dose change); confirm standard dose is correct as dose-reduction criteria (must meet ≥2) are not met (meets SCr ≥1.5 only; Wt 82kg > 60kg, Age 76 < 80); link renal monitoring to future apixaban dosing considerations", correct: true },
-        { key: "o12", label: "Acknowledge DOAC (Apixaban) as guideline-preferred anticoagulant for NVAF per 2026 AHA/ACC VTE guidelines (acceptable DOAC alternatives: Rivaroxaban 20mg daily, Dabigatran 150mg BID, Edoxaban 60mg daily); educate patient on stroke prevention benefits of anticoagulation", correct: true }
+        { key: "o12", label: "Acknowledge DOAC (Apixaban) as guideline-preferred anticoagulant for NVAF per 2023 ACC/AHA/ACCP/HRS AFib Guideline (acceptable DOAC alternatives: Rivaroxaban 20mg daily, Dabigatran 150mg BID, Edoxaban 60mg daily); educate patient on stroke prevention benefits of anticoagulation", correct: true }
       ] 
     },
     { 
@@ -1373,7 +1382,7 @@ const robertWed = makeCase({
   PATIENT: { ...robertTue.PATIENT },
   ENCOUNTER: { week: "Week 4", 
     day: "Wednesday", type: "3-Month Follow-Up Ambulatory Care Cardiology Clinic Visit", difficulty: "Advanced", difficultyTone: "7c3aed",
-    chiefConcern: "I have an elective screening colonoscopy scheduled in 3 weeks for ongoing management of persistent nonvalvular AFib and periprocedural planning. My gastroenterologist said I might need to stop my blood thinner, and I want to make sure we have a clear plan.",
+    chiefConcern: "I have an elective screening colonoscopy scheduled in 3 weeks. My gastroenterologist said I might need to stop my blood thinner, and I want to make sure we have a clear plan.",
     snapshotSummary: "Robert presents for pre-procedural anticoagulation planning prior to an elective screening colonoscopy in 3 weeks. Asks about temporary DOAC interruption and whether heparin bridging is required.",
     diseaseStates: ["AFib", "HFrEF", "CKD", "T2DM", "ASCVD"],
     learningObjectives: ["Develop periprocedural DOAC interruption plan based on bleeding risk and eGFR", "Recognize that heparin bridging is NOT recommended for DOACs in NVAF", "Provide clear written procedural instructions"],
@@ -1394,24 +1403,24 @@ const robertWed = makeCase({
     { level: "warn", text: "Pre-procedural planning for elective screening colonoscopy (~3 weeks out). Hold Apixaban 5 mg BID for 48 hours prior to procedure. Do NOT initiate LMWH (heparin) bridging." }
   ],
   PROBLEMS: [
-    { name: "1. Persistent Nonvalvular Atrial Fibrillation (AFib) — Periprocedural Anticoagulation Planning", detail: "CHA2DS2-VASc = 6 (prior EMR export showed 4). Elective colonoscopy (~3 weeks out). Hold Apixaban 48h pre-procedure; NO LMWH bridging.", flag: "warn" },
+    { name: "1. Persistent Nonvalvular Atrial Fibrillation (AFib) — Periprocedural Anticoagulation Planning", detail: "CHA2DS2-VASc = 6. Elective colonoscopy (~3 weeks out). Hold Apixaban 48h pre-procedure; NO LMWH bridging.", flag: "warn" },
     { name: "2. Heart Failure with Reduced Ejection Fraction (HFrEF) — Stable", detail: "Diagnosed 4 years ago, LVEF 30% baseline. Clinically stable on 4-pillar GDMT.", flag: "normal" },
-    { name: "3. Chronic Kidney Disease Stage 3b (CKD 3b) — Stable", detail: "SCr 1.79 mg/dL, eGFR 39 mL/min/1.73m² (stable). Supports Apixaban 5 mg BID continuation.", flag: "warn" },
-    { name: "4. Coronary Artery Disease (CAD), Type 2 Diabetes & Secondary ASCVD Prevention — Stable", detail: "s/p NSTEMI 3 years ago and PCI with DES. HbA1c 6.9%. Stable on Rosuvastatin 40 mg daily.", flag: "normal" },
-    { name: "5. Health Literacy & Shared Decision-Making", detail: "Patient requests evidence-based clarification regarding bridging and procedural timing.", flag: "normal" }
+    { name: "3. Chronic Kidney Disease Stage 3b (CKD 3b) — Stable", detail: "SCr 1.79 mg/dL, eGFR 39 mL/min/1.73m² (stable). Only 1 of 3 Apixaban dose-reduction criteria met (SCr ≥1.5; age 76 <80, wt 82 kg >60 kg); continue 5 mg BID.", flag: "warn" },
+    { name: "4. Coronary Artery Disease (CAD), Type 2 Diabetes (T2DM), Hypertension (HTN) & Hyperlipidemia (HLD) — Stable", detail: "s/p NSTEMI 3 years ago and PCI with DES. HbA1c 6.9%. Stable on Rosuvastatin 40 mg daily and 4-pillar GDMT.", flag: "normal" },
+    { name: "5. Health Literacy & Shared Decision-Making", detail: "Evaluate patient questions and preferences regarding periprocedural management and written instructions.", flag: "normal" }
   ],
   MEDICATIONS: robertTue.MEDICATIONS,
   IMMUNIZATIONS: robertTue.IMMUNIZATIONS,
   SUBJECTIVE_DOCUMENTED: [
-    { label: "HPI", value: "76-year-old male presents for a 3-month follow-up visit at the ambulatory care cardiology clinic for periprocedural anticoagulation planning prior to an elective screening colonoscopy scheduled in approximately 3 weeks. Gastroenterologist advised that temporary interruption of anticoagulation may be necessary and recommended a pre-procedure medication management discussion. Patient reports stable overall health and no evidence of recent HF decompensation since previous visit. Reports excellent medication adherence (100% compliant). Diligent home monitoring: daily BP (114/68 mmHg), HR (70 bpm), and weight (82 kg). Denies chest pain, syncope, significant palpitations, resting dyspnea, orthopnea, paroxysmal nocturnal dyspnea (PND), lower extremity edema, hemoptysis, hematuria, hematochezia, melena, hospitalizations, ED visits, or bleeding events since last visit. Patient expresses concern regarding stroke risk during temporary anticoagulation interruption. Patient specifically asks whether bridging anticoagulation will be required, noting a friend previously received injectable anticoagulation before surgery (which patient assumed would be necessary; provider identifies this friend's experience as a misconception requiring correction). Patient requests specific instructions on when to stop apixaban before procedure, whether bridging is required, when anticoagulation should be resumed after procedure, and prefers clear written instructions. Patient specifically wishes to understand the rationale behind the bridging versus no-bridging recommendation." },
-    { label: "Past Medical History", value: "Heart Failure with Reduced Ejection Fraction (HFrEF, diagnosed 4 years ago, LVEF 30% baseline, current LVEF 32%, NYHA Class II), Persistent Nonvalvular Atrial Fibrillation (AFib, CHA2DS2-VASc = 4), Coronary Artery Disease (CAD, prior NSTEMI 3 years ago s/p PCI with drug-eluting stent [DES]), Chronic Kidney Disease Stage 3b (CKD 3b, SCr 1.79 mg/dL, eGFR 39 mL/min/1.73m²), Type 2 Diabetes Mellitus (T2DM), Hypertension (HTN), Hyperlipidemia (HLD)." },
+    { label: "HPI", value: "76-year-old male presents for a 3-month follow-up visit at the ambulatory care cardiology clinic for periprocedural anticoagulation planning prior to an elective screening colonoscopy scheduled in approximately 3 weeks. Gastroenterologist advised that temporary interruption of anticoagulation may be necessary and recommended a pre-procedure medication management discussion. Patient reports stable overall health and no evidence of recent HF decompensation since previous visit. Reports excellent medication adherence (100% compliant). Diligent home monitoring: daily BP (114/68 mmHg), HR (70 bpm), and weight (82 kg). Denies chest pain, syncope, significant palpitations, resting dyspnea, orthopnea, paroxysmal nocturnal dyspnea (PND), lower extremity edema, hemoptysis, hematuria, hematochezia, melena, hospitalizations, ED visits, or bleeding events since last visit." },
+    { label: "Past Medical History", value: "Heart Failure with Reduced Ejection Fraction (HFrEF, diagnosed 4 years ago, LVEF 30% baseline, current LVEF 32%, NYHA Class II), Persistent Nonvalvular Atrial Fibrillation (AFib, CHA2DS2-VASc = 6), Coronary Artery Disease (CAD, prior NSTEMI 3 years ago s/p PCI with drug-eluting stent [DES]), Chronic Kidney Disease Stage 3b (CKD 3b, SCr 1.79 mg/dL, eGFR 39 mL/min/1.73m²), Type 2 Diabetes Mellitus (T2DM), Hypertension (HTN), Hyperlipidemia (HLD)." },
     { label: "Social History", value: "Retired engineer. Lives with spouse. Former smoker (25 pack-years, quit 12 years ago). Rare alcohol use. Denies illicit drug use. Excellent medication adherence and daily home monitoring." },
     { label: "Family History", value: "Father: MI at age 58. Mother: ischemic stroke at age 72. Brother: CAD." },
     { label: "OTC & Allergies", value: "Daily multivitamin. Avoids OTC NSAIDs and aspirin unless approved. NKDA." },
     { label: "Past Surgical History", value: "Percutaneous coronary intervention (PCI) with drug-eluting stent (DES) placement 3 years ago following NSTEMI." }
   ],
   OBJECTIVE_EXTRA: [
-    { label: "Objective Trend & Procedural Context", value: "Physical Exam: Irregularly irregular rhythm, clear lungs, no peripheral edema. Vital signs: BP 114/68 mmHg (repeat 112/66 mmHg), HR 70 bpm, RR 16 breaths/min, Temp 98.0°F, SpO2 98% on room air, Wt 82 kg, Ht 5 ft 7 in (67 inches), BMI 28.3 kg/m². Laboratory Data: SCr 1.79 mg/dL, eGFR 39 mL/min/1.73m² (stable CKD Stage 3b), Na 138 mEq/L, K 4.8 mEq/L (linked to spironolactone monitoring relevance), BUN 32 mg/dL, WBC 6.5 x10³/mm³, Hgb 13.4 g/dL (acceptable, no significant anemia), Plt 226 x10³/mm³ (adequate, no thrombocytopenia). Absent labs flagged with rationale: No INR/PT documented (apixaban does not require routine INR monitoring); No anti-Xa level documented (apixaban is fixed-dose and does not require routine monitoring); No HbA1c/glucose result at this visit; No lipid panel at this visit; No BNP/NT-proBNP at this visit. eGFR 39 mL/min/1.73m² supports Apixaban 5 mg BID without dose reduction (per 2023 ACC/AHA AFib guidelines)." }
+    { label: "Objective Trend & Procedural Context", value: "Physical Exam: Irregularly irregular rhythm, clear lungs, no peripheral edema. Vital signs: BP 114/68 mmHg (repeat 112/66 mmHg), HR 70 bpm, RR 16 breaths/min, Temp 98.0°F, SpO2 98% on room air, Wt 82 kg, Ht 5 ft 7 in (67 inches), BMI 28.3 kg/m². Laboratory Data: SCr 1.79 mg/dL, eGFR 39 mL/min/1.73m² (stable CKD Stage 3b), Na 138 mEq/L, K 4.8 mEq/L, BUN 32 mg/dL, WBC 6.5 x10³/mm³, Hgb 13.4 g/dL, Plt 226 x10³/mm³. Labs not repeated at this focused visit: INR/PT, anti-Xa level, HbA1c/glucose, lipid panel, BNP/NT-proBNP. Apixaban 5 mg BID remains appropriate without dose reduction (meets only 1 of 3 AFib dose-reduction criteria: SCr ≥1.5 mg/dL; age 76 <80 yrs and weight 82 kg >60 kg; per 2023 ACC/AHA/ACCP/HRS Atrial Fibrillation Guideline)." }
   ],
   INTERVIEW_FIELDS: [
     { key: "procedural_planning", label: "Procedural Planning & Bridging Inquiry", placeholder: "Assess colonoscopy timing and bridging questions" },
@@ -1446,7 +1455,7 @@ const robertWed = makeCase({
         { 
           key: "q1", 
           q: "What is the periprocedural DOAC interruption plan and bridging recommendation?",
-          defaultAnswer: "Persistent Nonvalvular Atrial Fibrillation with elevated stroke risk (CHA2DS2-VASc = 4; Age 76, HF, HTN, DM, Vascular disease/CAD s/p NSTEMI and PCI with DES). No recent thromboembolic events. Elective screening colonoscopy (~3 weeks out) with potential polypectomy carries low-to-moderate procedural bleeding risk. Per 2023 ACC/AHA AFib guidelines and renal function (eGFR 39 mL/min/1.73m²), hold Apixaban 5 mg PO BID for 48 hours prior to procedure (last dose 2 days pre-procedure). Do NOT initiate LMWH (heparin) bridging, as evidence demonstrates bridging DOAC therapy in NVAF significantly increases bleeding risk without reducing thromboembolic risk. Friend's experience with LMWH bridging identified as a misconception requiring correction; addressing misconceptions will ensure patient adherence to the anticoagulation plan. Patient prefers evidence-based recommendations. Pharmacy-GI interprofessional coordination established. Resume Apixaban 5 mg BID post-procedure once hemostasis is confirmed by gastroenterology team."
+          defaultAnswer: "Persistent Nonvalvular Atrial Fibrillation with elevated stroke risk (CHA2DS2-VASc = 6; Heart Failure +1, Age 76 +2, HTN +1, Diabetes +1, Vascular disease/CAD +1). No recent thromboembolic events. Elective screening colonoscopy (~3 weeks out) with potential polypectomy carries low-to-moderate procedural bleeding risk. Per 2023 ACC/AHA/ACCP/HRS Atrial Fibrillation Guideline and stable renal function (eGFR 39 mL/min/1.73m²), hold Apixaban 5 mg PO BID for 48 hours prior to procedure (last dose 2 days pre-procedure); Apixaban 5 mg BID remains appropriate without dose reduction (meets only 1 of 3 AFib dose-reduction criteria: SCr ≥1.5 mg/dL; age 76 <80 yrs and weight 82 kg >60 kg). Do NOT initiate LMWH (heparin) bridging, as evidence demonstrates bridging DOAC therapy in NVAF significantly increases bleeding risk without reducing thromboembolic risk. Friend's experience with LMWH bridging identified as a misconception requiring correction; addressing misconceptions will ensure patient adherence to the anticoagulation plan. Patient prefers evidence-based recommendations. Pharmacy-GI interprofessional coordination established. Resume Apixaban 5 mg BID post-procedure once hemostasis is confirmed by gastroenterology team."
         }
       ] 
     },
@@ -1472,20 +1481,7 @@ const robertWed = makeCase({
         { 
           key: "q3", 
           q: "How does renal function influence procedural planning and therapy continuation?",
-          defaultAnswer: "Chronic Kidney Disease Stage 3b (SCr 1.79 mg/dL, eGFR 39 mL/min/1.73m²) is stable compared to prior measurements. eGFR 39 supports Apixaban 5 mg BID continuation without dose reduction and supports continuation of foundational HFrEF therapies. Blood pressure optimization should continue for renal protection. CKD monitoring informs safety of ongoing anticoagulation and HFrEF therapy. Renal function informs the 48-hour pre-procedure DOAC hold timing. Continue routine monitoring of SCr, eGFR, and K; avoid NSAIDs."
-        }
-      ] 
-    },
-    { 
-      id: "w4c2_a5", 
-      title: "5. Post-Procedural Follow-Up & Continuity Plan", 
-      icon: "Calendar", 
-      color: "6366f1", 
-      questions: [
-        { 
-          key: "q5", 
-          q: "What post-procedural follow-up care is required?",
-          defaultAnswer: "Post-procedural follow-up scheduled for ~10 days post-procedure to review procedural outcomes, resumption status, bleeding/thromboembolic complications, and ongoing medication management."
+          defaultAnswer: "Chronic Kidney Disease Stage 3b (SCr 1.79 mg/dL, eGFR 39 mL/min/1.73m²) is stable compared to prior measurements. Per FDA labeling and the 2023 ACC/AHA/ACCP/HRS AFib Guideline, Robert meets only 1 of 3 Apixaban dose-reduction criteria (SCr ≥1.5 mg/dL; age 76 <80 yrs, weight 82 kg >60 kg), supporting continuation of Apixaban 5 mg BID without dose reduction, alongside continuation of foundational HFrEF therapies. Blood pressure optimization should continue for renal protection. CKD monitoring informs safety of ongoing anticoagulation and HFrEF therapy. Renal function informs the 48-hour pre-procedure DOAC hold timing. Continue routine monitoring of SCr, eGFR, and K; avoid NSAIDs."
         }
       ] 
     },
@@ -1499,6 +1495,19 @@ const robertWed = makeCase({
           key: "q4", 
           q: "How are patient inquiries and bridging misconceptions addressed?",
           defaultAnswer: "Patient demonstrates high health literacy, prefers evidence-based recommendations, and actively participates in shared decision-making. Addressed patient question regarding heparin bridging, providing evidence-based explanation for why bridging is omitted in DOAC therapy. Addressing the friend\'s bridging misconception itself directly improves patient confidence in the periprocedural plan and long-term anticoagulation adherence. Clear written instructions detailing pre-procedure hold timing, procedure day management, and post-procedure resumption will ensure high procedural safety and patient confidence."
+        }
+      ] 
+    },
+    { 
+      id: "w4c2_a5", 
+      title: "5. Post-Procedural Follow-Up & Continuity Plan", 
+      icon: "Calendar", 
+      color: "6366f1", 
+      questions: [
+        { 
+          key: "q5", 
+          q: "What post-procedural follow-up care is required?",
+          defaultAnswer: "Post-procedural follow-up scheduled for ~10 days post-procedure to review procedural outcomes, resumption status, bleeding/thromboembolic complications, and ongoing medication management."
         }
       ] 
     }
@@ -1527,7 +1536,7 @@ const robertWed = makeCase({
       title: "3. CKD & Cardiorenal Monitoring Plan", 
       options: [
         { key: "o7", label: "Continue routine monitoring of serum creatinine, eGFR, and potassium; avoid OTC NSAIDs and nephrotoxic agents; continue blood pressure optimization for renal protection", correct: true },
-        { key: "o8", label: "Confirm eGFR 39 mL/min/1.73m² supports Apixaban 5 mg BID continuation without dose adjustment per guidelines; CKD monitoring informs safety of ongoing anticoagulation and HFrEF therapy", correct: true }
+        { key: "o8", label: "Confirm Apixaban 5 mg BID continuation without dose reduction per 2023 ACC/AHA/ACCP/HRS AFib Guideline (meets only 1 of 3 dose-reduction criteria: SCr ≥1.5 mg/dL; age 76 <80 yrs, weight 82 kg >60 kg); stable CKD Stage 3b monitoring informs safety of ongoing anticoagulation and HFrEF therapy", correct: true }
       ] 
     },
     { 
@@ -1573,33 +1582,33 @@ const robertThu = makeCase({
   ],
   ALERTS: [],
   PROBLEMS: [
-    { name: "1. Persistent Nonvalvular Atrial Fibrillation (AFib) — Long-Term Anticoagulation Reassessment", detail: "CHA2DS2-VASc = 6 (prior EMR export showed 4). Post-colonoscopy follow-up. Successful polyp removal does NOT alter stroke risk. Continue Apixaban 5 mg BID lifelong.", flag: "normal" },
+    { name: "1. Persistent Nonvalvular Atrial Fibrillation (AFib) — Long-Term Anticoagulation Reassessment", detail: "CHA2DS2-VASc = 6 (HF +1, HTN +1, Age 76 +2, DM +1, CAD/Vascular +1). Post-colonoscopy follow-up; on Apixaban 5 mg BID.", flag: "normal" },
     { name: "2. Heart Failure with Reduced Ejection Fraction (HFrEF) — Stable", detail: "Diagnosed 4 years ago, LVEF 30% baseline, 32% current. NYHA Class II. Clinically stable on 4-pillar GDMT.", flag: "normal" },
-    { name: "3. Chronic Kidney Disease Stage 3b (CKD 3b) — Stable", detail: "SCr 1.76 mg/dL, eGFR 40 mL/min/1.73m² (stable). Supports continued Apixaban and GDMT.", flag: "warn" },
-    { name: "4. Coronary Artery Disease (CAD), Diabetes, HTN & Secondary ASCVD Prevention — Stable", detail: "s/p NSTEMI 3 years ago and PCI with DES. Stable on Rosuvastatin 40 mg daily. HbA1c 6.9%, BP 112/66 mmHg.", flag: "normal" },
-    { name: "5. Health Literacy & Patient Engagement", detail: "Patient and spouse ask thoughtful questions regarding long-term management.", flag: "normal" }
+    { name: "3. Chronic Kidney Disease Stage 3b (CKD 3b) — Stable", detail: "SCr 1.76 mg/dL, eGFR 40 mL/min/1.73m² (stable). Meets 1 of 3 Apixaban dose-reduction criteria (SCr >=1.5; Age 76, Wt 81.5 kg).", flag: "warn" },
+    { name: "4. CAD, Type 2 Diabetes, HTN, Hyperlipidemia (HLD) & Secondary ASCVD Prevention — Stable", detail: "s/p NSTEMI 3 years ago and PCI with DES. On Rosuvastatin 40 mg daily. HbA1c 6.9%, BP 112/66 mmHg.", flag: "normal" },
+    { name: "5. Health Literacy & Patient Engagement", detail: "Patient and spouse ask questions regarding long-term management.", flag: "normal" }
   ],
   MEDICATIONS: robertTue.MEDICATIONS,
   IMMUNIZATIONS: robertTue.IMMUNIZATIONS,
   SUBJECTIVE_DOCUMENTED: [
-    { label: "HPI", value: "76-year-old male presents for routine 6-month follow-up and post-procedural review approximately 10 days following an elective screening colonoscopy. Gastroenterology report confirms two small tubular adenomas were successfully removed without procedural or post-procedural complications. Patient reports following all periprocedural anticoagulation instructions exactly as directed: held Apixaban 5 mg BID for 48 hours prior to procedure and resumed following confirmation of hemostasis by the procedural team. Reports no bleeding or thromboembolic complications associated with interruption or resumption. Denies hematochezia, melena, hematuria, epistaxis, excessive bruising, or neurologic symptoms. Reports HF symptoms (mild exertional dyspnea) and exercise tolerance are stable. Denies chest pain, syncope, significant palpitations, resting dyspnea, orthopnea, paroxysmal nocturnal dyspnea (PND), lower extremity edema, ED visits, or hospitalizations. Patient expresses relief at the successful completion of the periprocedural plan. Patient expresses direct interest in ongoing kidney function monitoring and explicitly wishes to actively participate in all treatment decisions. Patient and spouse ask if Apixaban can be discontinued now that the polyps have been removed." },
-    { label: "Past Medical History", value: "Heart Failure with Reduced Ejection Fraction (HFrEF, diagnosed 4 years ago, LVEF 30% baseline, current LVEF 32%), Persistent Nonvalvular Atrial Fibrillation (AFib, CHA2DS2-VASc = 4), Coronary Artery Disease (CAD, prior NSTEMI 3 years ago s/p PCI with drug-eluting stent [DES]), Chronic Kidney Disease Stage 3b (CKD 3b, SCr 1.76 mg/dL, eGFR 40 mL/min/1.73m²), Type 2 Diabetes Mellitus (T2DM), Hypertension (HTN), Hyperlipidemia (HLD)." },
-    { label: "Social History", value: "Retired engineer. Lives with spouse. Former smoker (25 pack-years, quit 12 years ago). Rare alcohol use. Denies illicit drug use. Excellent medication adherence and daily home monitoring." },
-    { label: "Family History", value: "Father: MI at age 58. Mother: ischemic stroke at age 72. Brother: CAD. Family history explicitly linked to ongoing stroke and cardiovascular risk." },
-    { label: "OTC & Allergies", value: "Daily multivitamin. Avoids OTC NSAIDs and aspirin unless approved. NKDA." },
+    { label: "HPI", value: "76-year-old male presents for routine 6-month follow-up and post-procedural review ~10 days following an elective screening colonoscopy (2 small tubular adenomas removed, no bleeding or complications). Held Apixaban 48 hours pre-procedure and resumed post-hemostasis. Reports stable HF symptoms (mild exertional dyspnea) and exercise tolerance. Denies chest pain, syncope, palpitations, resting dyspnea, orthopnea, PND, lower extremity edema, ED visits, or hospitalizations. Asks if Apixaban can be discontinued now that polyps have been removed." },
+    { label: "Past Medical History", value: "Heart Failure with Reduced Ejection Fraction (HFrEF, diagnosed 4 years ago, LVEF 30% baseline, current LVEF 32%), Persistent Nonvalvular Atrial Fibrillation (AFib, CHA2DS2-VASc = 6), Coronary Artery Disease (CAD, prior NSTEMI 3 years ago s/p PCI with drug-eluting stent [DES]), Chronic Kidney Disease Stage 3b (CKD 3b, SCr 1.76 mg/dL, eGFR 40 mL/min/1.73m²), Type 2 Diabetes Mellitus (T2DM), Hypertension (HTN), Hyperlipidemia (HLD)." },
+    { label: "Social History", value: "Retired engineer. Lives with spouse. Former smoker (25 pack-years, quit 12 years ago). Rare alcohol use. Denies illicit drug use." },
+    { label: "Family History", value: "Father: MI at age 58. Mother: ischemic stroke at age 72. Brother: CAD." },
+    { label: "OTC & Allergies", value: "NKDA. Confirm OTC medications/supplements in interview." },
     { label: "Past Surgical History", value: "PCI with drug-eluting stent (DES) placement 3 years ago following NSTEMI. Elective screening colonoscopy ~10 days ago (2 small tubular adenomas removed)." }
   ],
   OBJECTIVE_EXTRA: [
-    { label: "Gastroenterology Report & Objective Data", value: "Gastroenterology Report (10 days ago): Elective screening colonoscopy performed with successful endoscopic mucosal resection of two small tubular adenomas. No procedural complications, no immediate bleeding, no post-procedural bleeding. Routine endoscopic surveillance recommended by gastroenterology. Physical Exam: Irregularly irregular cardiac rhythm, clear lungs, no peripheral edema. Vital signs: BP 112/66 mmHg (repeat 110/64 mmHg, goal <130/80 mmHg), HR 72 bpm, RR 16 breaths/min, Temp 98.0°F, SpO2 98% on room air, Wt 81.5 kg, Ht 5 ft 7 in (67 inches), BMI 28.1 kg/m². BP 112/66 mmHg is clinically acceptable for continued GDMT (no hypotension concern, supports continuation without dose reduction). Laboratory Interpretations: SCr 1.76 mg/dL, eGFR 40 mL/min/1.73m² (CKD Stage 3b, supports continued DOAC and GDMT use). Na 139 mEq/L, K 4.8 mEq/L (acceptable range despite concurrent spironolactone and RAAS inhibition), BUN 31 mg/dL, WBC 6.3 x10³/mm³, Hgb 13.3 g/dL (current, stable vs previous 13.4 g/dL — no significant decline, well above clinical bleeding threshold), Plt 229 x10³/mm³. Coagulation monitoring labs (INR/anti-Xa) not ordered — appropriate for DOAC (Apixaban) use." }
+    { label: "Gastroenterology Report & Objective Data", value: "Gastroenterology Report (10 days ago): Elective screening colonoscopy with endoscopic mucosal resection of two small tubular adenomas; no procedural or post-procedural bleeding. Routine endoscopic surveillance recommended. Physical Exam: Irregularly irregular cardiac rhythm, clear lungs, no peripheral edema. Vital signs: BP 112/66 mmHg (repeat 110/64 mmHg), HR 72 bpm, RR 16 breaths/min, Temp 98.0°F, SpO2 98% on room air, Wt 81.5 kg, Ht 5 ft 7 in (67 inches), BMI 28.1 kg/m². Labs: SCr 1.76 mg/dL, eGFR 40 mL/min/1.73m², Na 139 mEq/L, K 4.8 mEq/L, BUN 31 mg/dL, WBC 6.3 x10³/mm³, Hgb 13.3 g/dL (prior 13.4 g/dL), Plt 229 x10³/mm³. INR/anti-Xa not ordered." }
   ],
   INTERVIEW_FIELDS: [
     { key: "colonoscopy", label: "Post-Procedural Review & Anticoagulation Duration Query", placeholder: "Assess post-colonoscopy recovery and duration questions" },
   ],
-  COUNSELING: [{ id: "c1", title: "Long-Term Anticoagulation Rationale Post-Colonoscopy", body: ["It is wonderful news that your colonoscopy went smoothly and the polyps were removed. However, removing the polyps eliminates a local spot that could bleed, but does NOT remove the underlying stroke risk from your atrial fibrillation. Because of your age, heart failure, high blood pressure, and diabetes, your stroke risk remains elevated (CHA2DS2-VASc = 4). Therefore, continuing Apixaban 5 mg twice daily is strongly indicated for lifelong stroke prevention."] }],
+  COUNSELING: [{ id: "c1", title: "Long-Term Anticoagulation Rationale Post-Colonoscopy", body: ["It is wonderful news that your colonoscopy went smoothly and the polyps were removed. However, removing the polyps eliminates a local spot that could bleed, but does NOT remove the underlying stroke risk from your atrial fibrillation. Because of your age, heart failure, high blood pressure, and diabetes, your stroke risk remains elevated (CHA2DS2-VASc = 6). Therefore, continuing Apixaban 5 mg twice daily is strongly indicated for lifelong stroke prevention."] }],
   GUIDING_QUESTIONS: [
     "Why does successful colonoscopy not eliminate the indication for long-term anticoagulation?",
-    "How do stroke risk factors (age 76, HF, HTN, DM, vascular disease) contribute to CHA2DS2-VASc = 4?",
-    "Why is Apixaban preferred over VKAs (Warfarin) per 2026 AHA/ACC VTE guidelines?",
+    "How do stroke risk factors (age 76, HF, HTN, DM, vascular disease) contribute to CHA2DS2-VASc = 6?",
+    "Why is Apixaban preferred over VKAs (Warfarin) per 2023 ACC/AHA/ACCP/HRS AFib guidelines?",
     "Why is LVEF 30% baseline stable and supportive of GDMT continuation?",
     "What long-term monitoring parameters should be evaluated at follow-up?"
   ],
@@ -1611,7 +1620,7 @@ const robertThu = makeCase({
     { id: "w4-robert_j4-thu_fh", topic: "Family history", field: "familyHistory", keywords: ["family history", "father", "mother", "parents", "brother", "sister", "sibling"], response: "My father had a heart attack at age 58. My mother had an ischemic stroke at age 72. My brother has coronary artery disease." },
     { id: "w4-robert_j4-thu_social", topic: "Social history", field: "socialHistory", keywords: ["live", "marital", "married", "job", "work", "employ", "living", "spouse", "wife", "engineer", "retired"], response: "I am a retired engineer. I live with my wife, she helps me manage everything." },
     { id: "w4-robert_j4-thu_monitor", topic: "Home monitoring", field: "monitoring", keywords: ["monitor", "home", "blood pressure", "bp", "heart rate", "hr", "weight", "scale", "weigh", "daily"], response: "Oh yes, I am very diligent. I check my blood pressure, heart rate, and weight at home every single day." },
-    { id: "w4c3_polyp", topic: "Colonoscopy follow-up", field: "colonoscopy", keywords: ["colonoscopy", "polyp", "adenoma", "stop", "apixaban", "blood thinner", "discontinue"], response: "I had my colonoscopy 10 days ago. They removed two small polyps and there was no bleeding. Since the polyps are gone, do I really still need to take Apixaban?" },
+    { id: "w4c3_polyp", topic: "Colonoscopy follow-up", field: "colonoscopy", keywords: ["colonoscopy", "polyp", "adenoma", "stop", "apixaban", "blood thinner", "discontinue", "stroke", "risk"], response: "I had my colonoscopy 10 days ago. They removed two small polyps and there was no bleeding. Since the polyps are gone and I was able to pause my Apixaban for the procedure, does that mean my AFib or stroke risk is lower and I don't really need to take Apixaban anymore?" },
   ],
   ASSESSMENT_CARDS: [
     { 
@@ -1623,7 +1632,7 @@ const robertThu = makeCase({
         { 
           key: "q1", 
           q: "Does polyp removal or periprocedural interruption alter the long-term indication for Apixaban?",
-          defaultAnswer: "Persistent Nonvalvular Atrial Fibrillation with elevated thromboembolic risk (CHA2DS2-VASc = 4; Heart Failure +1, Age 76 [2], HTN [1], Diabetes [1], Vascular disease/CAD s/p NSTEMI 3 years ago and PCI with DES [1]). Patient successfully completed 48-hour periprocedural Apixaban interruption for elective colonoscopy (two tubular adenomas removed, no complications, no bleeding). Apixaban 5 mg PO BID was resumed following hemostasis confirmation. Patient asks if polyp removal or temporary interruption alters anticoagulation need. Rationale reinforced: polyp removal removes a local mucosal bleeding source but does NOT alter systemic stroke risk (CHA2DS2-VASc = 4); furthermore, temporary periprocedural interruption does not imply that long-term anticoagulation is unnecessary. Ongoing discussion of future procedural anticoagulation planning and management strategy is required for any subsequent procedures. Long-term anticoagulation with Apixaban 5 mg BID remains indicated indefinitely. No routine coagulation monitoring (INR/anti-Xa) needed for DOAC."
+          defaultAnswer: "Persistent Nonvalvular Atrial Fibrillation with elevated thromboembolic risk (CHA2DS2-VASc = 6; Heart Failure +1, Age 76 [+2], HTN [+1], Diabetes [+1], Vascular disease/CAD [+1]). Patient successfully completed 48-hour periprocedural Apixaban interruption for elective colonoscopy (two tubular adenomas removed, no complications, no bleeding). Apixaban 5 mg PO BID was resumed following hemostasis confirmation. Patient asks if polyp removal or temporary interruption alters anticoagulation need. Rationale reinforced: polyp removal removes a local mucosal bleeding source but does NOT alter systemic stroke risk (CHA2DS2-VASc = 6); furthermore, temporary periprocedural interruption does not imply that long-term anticoagulation is unnecessary. Ongoing discussion of future procedural anticoagulation planning and management strategy is required for any subsequent procedures. Long-term anticoagulation with Apixaban 5 mg BID remains indicated indefinitely per 2023 ACC/AHA/ACCP/HRS AFib guidelines. No routine coagulation monitoring (INR/anti-Xa) needed for DOAC."
         }
       ] 
     },
@@ -1649,7 +1658,7 @@ const robertThu = makeCase({
         { 
           key: "q3", 
           q: "What is the status of CKD Stage 3b and cardiorenal safety?",
-          defaultAnswer: "Chronic Kidney Disease Stage 3b (SCr 1.76 mg/dL, eGFR 40 mL/min/1.73m²) is stable compared to prior measurements (eGFR 38 2 days ago, eGFR 39 3 months ago). Current laboratory values demonstrate no acute worsening of renal function. eGFR 40 mL/min/1.73m² is consistent with Stage 3b and supports continued DOAC and GDMT use. Patient demonstrates active engagement and understanding of the critical importance of ongoing renal surveillance. Potassium 4.8 mEq/L is within acceptable range despite concurrent spironolactone and RAAS inhibition. Avoid nephrotoxic agents. Continue longitudinal CKD surveillance."
+          defaultAnswer: "Chronic Kidney Disease Stage 3b (SCr 1.76 mg/dL, eGFR 40 mL/min/1.73m²) is stable compared to prior measurements (eGFR 38 baseline, eGFR 39 at 3 months). Apixaban 5 mg BID remains appropriate because only 1 of 3 AF dose-reduction criteria is met (SCr >=1.5 mg/dL; Age 76 <80 and Wt 81.5 kg >60 kg). eGFR 40 mL/min/1.73m² is consistent with Stage 3b and supports continued GDMT use with longitudinal CKD surveillance. Potassium 4.8 mEq/L is within acceptable range despite concurrent spironolactone and RAAS inhibition. Avoid nephrotoxic agents."
         }
       ] 
     },
@@ -1686,7 +1695,7 @@ const robertThu = makeCase({
       title: "1. Persistent Nonvalvular AFib Anticoagulation Strategy", 
       options: [
         { key: "o1", label: "Continue Apixaban 5 mg PO BID (acceptable DOAC alternatives per guidelines: rivaroxaban 20 mg daily, dabigatran 150 mg BID, edoxaban 60 mg daily); confirm long-term anticoagulation remains indicated despite successful colonoscopy and polyp removal", correct: true },
-        { key: "o2", label: "Reinforce that polyp removal eliminates a mucosal bleeding source but does not reduce systemic stroke risk (CHA2DS2-VASc = 4); educate patient on stroke prevention benefits", correct: true },
+        { key: "o2", label: "Reinforce that polyp removal eliminates a mucosal bleeding source but does not reduce systemic stroke risk (CHA2DS2-VASc = 6); educate patient on stroke prevention benefits", correct: true },,
         { key: "o3", label: "Address patient and spouse questions regarding long-term anticoagulation; review signs and symptoms of bleeding requiring evaluation; maintain shared decision-making regarding future procedures and anticoagulation management, including patient/spouse education on future procedural planning", correct: true }
       ] 
     },

@@ -12,7 +12,7 @@ const formatSpo2 = (v = {}) => v.spo2Qualifier ? `${v.spo2} ${v.spo2Qualifier}` 
 
 export function SnapshotTab({ c }) {
   const v = c.VITALS
-  const KEY_LAB_ORDER = ['A1C', 'eGFR', 'SCr', 'LDL-C', 'UACR', 'FEV1', 'FVC', 'FEV1/FVC', 'Eosinophils', 'Absolute Eosinophils', 'NT-proBNP', 'BNP']
+  const KEY_LAB_ORDER = ['A1C', 'HbA1c', 'eGFR', 'SCr', 'K', 'LDL-C', 'UACR', 'FEV1', 'FVC', 'FEV1/FVC', 'Eosinophils', 'Absolute Eosinophils', 'NT-proBNP', 'BNP']
   const keyLabs = c.LABS
     .filter(l => KEY_LAB_ORDER.includes(l.label))
     .sort((a, b) => KEY_LAB_ORDER.indexOf(a.label) - KEY_LAB_ORDER.indexOf(b.label))
@@ -311,11 +311,11 @@ export function VitalsTab({ c }) {
                 </td>
                 <td className="py-3.5 px-4">
                   {vItem.icon ? (
-                      <span className={`inline-flex items-center justify-center rounded-full border px-2 py-0.5 text-[11px] font-bold ${vItem.icon === 'H' ? 'border-red-200 bg-red-50 text-red-600' : 'border-amber-200 bg-amber-50 text-amber-700'}`}>
-                        <span className={`w-1.5 h-1.5 rounded-full mr-1.5 ${vItem.icon === 'H' ? 'bg-red-500' : 'bg-amber-500'}`} />{vItem.icon}
-                      </span>
+                    <span className={`inline-flex items-center justify-center rounded-full border px-2 py-0.5 text-[11px] font-bold ${vItem.icon === 'H' ? 'border-red-200 bg-red-50 text-red-600' : 'border-amber-200 bg-amber-50 text-amber-700'}`}>
+                      <span className={`w-1.5 h-1.5 rounded-full mr-1.5 ${vItem.icon === 'H' ? 'bg-red-500' : 'bg-amber-500'}`} />{vItem.icon}
+                    </span>
                   ) : null}
-                    </td>
+                </td>
               </tr>
             ))}
           </tbody>
@@ -330,13 +330,13 @@ export function VitalsTab({ c }) {
 // must open, rather than one flat table. A lab can appear in more than one panel
 // (e.g., SCr in both CMP and Renal), exactly as in a real chart.
 const LAB_GROUPS = [
-  { key: 'diabetes', label: 'Diabetes / Glycemic Control', members: ['A1C', 'Glucose'] },
+  { key: 'diabetes', label: 'Diabetes / Glycemic Control', members: ['A1C', 'HbA1c', 'Glucose'] },
   { key: 'cmp', label: 'Comprehensive Metabolic Panel (CMP)', members: ['Glucose', 'Na', 'K', 'Cl', 'CO2', 'BUN', 'SCr', 'eGFR', 'AST', 'ALT'] },
   { key: 'renal', label: 'Renal / Kidney Function', members: ['BUN', 'SCr', 'eGFR', 'K', 'UACR'] },
-  { key: 'lipid', label: 'Lipid Panel', members: ['Total cholesterol', 'LDL-C', 'HDL-C', 'Triglycerides'] },
+  { key: 'lipid', label: 'Lipid Panel', members: ['Total cholesterol', 'Total Chol', 'LDL-C', 'HDL-C', 'Triglycerides', 'TG'] },
   { key: 'cardiac', label: 'Cardiac Biomarkers', members: ['NT-proBNP', 'BNP', 'Troponin I', 'hs-cTnI'] },
   { key: 'pulmonary', label: 'Pulmonary Studies', members: ['FEV1', 'FVC', 'FEV1/FVC', 'FeNO'] },
-  { key: 'cbc', label: 'Complete Blood Count & Immunology', members: ['WBC', 'Hemoglobin', 'Hematocrit', 'Platelets', 'Eosinophils', 'Absolute Eosinophils', 'IgE'] },
+  { key: 'cbc', label: 'Complete Blood Count & Immunology', members: ['WBC', 'Hemoglobin', 'Hgb', 'Hematocrit', 'Platelets', 'Plt', 'Eosinophils', 'Absolute Eosinophils', 'IgE'] },
   { key: 'urine', label: 'Urine Studies', members: ['UACR'] },
 ]
 
@@ -853,15 +853,20 @@ export function ObjectiveTab({ c }) {
   ]
 
   const labPanels = [
-    { name: 'DIABETES', collected: c.ENCOUNTER?.labsTime || '06/09/2026 07:50', members: ['A1C', 'Glucose'] },
+    { name: 'DIABETES', collected: c.ENCOUNTER?.labsTime || '06/09/2026 07:50', members: ['A1C', 'HbA1c', 'Glucose'] },
     { name: 'BASIC METABOLIC PANEL', collected: c.ENCOUNTER?.labsTime || '06/09/2026 07:50', members: ['Na', 'K', 'Cl', 'CO2', 'BUN', 'SCr', 'eGFR'] },
     { name: 'HEPATIC FUNCTION', collected: c.ENCOUNTER?.labsTime || '06/09/2026 07:50', members: ['AST', 'ALT'] },
-    { name: 'LIPID PANEL', collected: c.ENCOUNTER?.labsTime || '06/09/2026 07:50', members: ['Total cholesterol', 'LDL-C', 'HDL-C', 'Triglycerides'] },
+    { name: 'LIPID PANEL', collected: c.ENCOUNTER?.labsTime || '06/09/2026 07:50', members: ['Total cholesterol', 'Total Chol', 'LDL-C', 'HDL-C', 'Triglycerides', 'TG'] },
     { name: 'CARDIAC BIOMARKERS', collected: c.ENCOUNTER?.labsTime || '06/09/2026 07:50', members: ['NT-proBNP', 'BNP', 'Troponin I', 'hs-cTnI'] },
     { name: 'PULMONARY STUDIES', collected: c.ENCOUNTER?.labsTime || '06/09/2026 07:50', members: ['FEV1', 'FVC', 'FEV1/FVC', 'FeNO'] },
-    { name: 'COMPLETE BLOOD COUNT', collected: c.ENCOUNTER?.labsTime || '06/09/2026 07:50', members: ['WBC', 'Hemoglobin', 'Hematocrit', 'Platelets', 'Eosinophils', 'Absolute Eosinophils', 'IgE'] },
+    { name: 'COMPLETE BLOOD COUNT', collected: c.ENCOUNTER?.labsTime || '06/09/2026 07:50', members: ['WBC', 'Hemoglobin', 'Hgb', 'Hematocrit', 'Platelets', 'Plt', 'Eosinophils', 'Absolute Eosinophils', 'IgE'] },
     { name: 'URINE STUDIES', collected: c.ENCOUNTER?.labsTime || '06/09/2026 07:50', members: ['UACR'] },
   ]
+  const coveredLabels = new Set(labPanels.flatMap(p => p.members))
+  const otherLabLabels = (c.LABS || []).filter(l => !coveredLabels.has(l.label)).map(l => l.label)
+  if (otherLabLabels.length > 0) {
+    labPanels.push({ name: 'OTHER LABS', collected: c.ENCOUNTER?.labsTime || '06/09/2026 07:50', members: otherLabLabels })
+  }
 
   const getLab = (name) => c.LABS?.find(l => l.label === name)
 
