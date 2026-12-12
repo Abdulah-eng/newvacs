@@ -75,7 +75,6 @@ export function SimliAvatar({ patientName, isSpeaking, onReady, onError, onMount
   const [hasConnected, setHasConnected] = useState(false)
 
   const faceId = getFaceId(patientName)
-  const apiKey = process.env.NEXT_PUBLIC_SIMLI_API_KEY
 
   // ── Expose api to parent ──
   useEffect(() => {
@@ -113,11 +112,6 @@ export function SimliAvatar({ patientName, isSpeaking, onReady, onError, onMount
   // ── Initialize Simli ──
   useEffect(() => {
     if (!videoRef.current || !audioRef.current) return
-    if (!apiKey) {
-      setStatus('error')
-      setErrorMsg('Simli API key not set')
-      return
-    }
 
     let client = null
     let stopped = false
@@ -125,33 +119,31 @@ export function SimliAvatar({ patientName, isSpeaking, onReady, onError, onMount
     async function init() {
       setStatus('connecting')
       try {
-        // Dynamic import to avoid SSR crash
-        const { SimliClient, generateSimliSessionToken, generateIceServers } = await import('simli-client')
-        if (stopped) return
-
-        // 1. Get a session token from Simli
-        const tokenResponse = await generateSimliSessionToken({
-          apiKey,
-          config: {
-            faceId,
-            handleSilence: true,
-            maxSessionLength: 3600,
-            maxIdleTime: 600,
-            model: 'fasttalk',
-          },
+        // 1. Fetch short-lived session token & ICE servers from private server route
+        const tokenRes = await fetch('/api/simli-token', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ faceId }),
         })
+        const tokenData = await tokenRes.json().catch(() => ({}))
+        if (!tokenRes.ok || !tokenData?.session_token) {
+          if (stopped) return
+          setStatus('error')
+          setErrorMsg(tokenData?.error || 'Failed to connect avatar')
+          return
+        }
         if (stopped) return
 
-        // 2. Get ICE servers (required for P2P mode)
-        const iceServers = await generateIceServers(apiKey)
+        // 2. Dynamic import client in browser only to avoid SSR issues
+        const { SimliClient } = await import('simli-client')
         if (stopped) return
 
         // 3. Create client — pass actual DOM elements (not refs)
         client = new SimliClient(
-          tokenResponse.session_token,
+          tokenData.session_token,
           videoRef.current,
           audioRef.current,
-          iceServers
+          tokenData.iceServers || null
         )
         clientRef.current = client
 
@@ -211,7 +203,7 @@ export function SimliAvatar({ patientName, isSpeaking, onReady, onError, onMount
       clientRef.current = null
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [faceId, apiKey, retryKey])
+  }, [faceId, retryKey])
 
   return (
     <div className="flex flex-col items-center justify-center p-6">
