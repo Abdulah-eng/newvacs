@@ -61584,9 +61584,9 @@
     },
     {
       "id": "1B.20",
-      "description": "Continued participation in CBT; reports CBT extremely beneficial",
+      "description": "Completed all 8 CBT sessions with extreme benefit; continues applying CBT maintenance skills",
       "points": 0.2,
-      "fullCredit": "States continued CBT and extreme benefit",
+      "fullCredit": "States completed all 8 CBT sessions with major benefit (and continues using CBT coping/maintenance skills)",
       "halfCredit": "States CBT only",
       "zeroCredit": "Omits"
     },
@@ -61728,17 +61728,17 @@
     },
     {
       "id": "1D.1",
-      "description": "Marital status: single (lives alone)",
+      "description": "Marital status: married",
       "points": 0.2,
-      "fullCredit": "States single or lives alone",
+      "fullCredit": "States married (or lives with husband)",
       "halfCredit": "-",
       "zeroCredit": "Omits"
     },
     {
       "id": "1D.2",
-      "description": "Living situation: lives alone in suburban house",
+      "description": "Living situation: lives with husband in suburban home",
       "points": 0.2,
-      "fullCredit": "States lives alone",
+      "fullCredit": "States lives with husband in suburban home",
       "halfCredit": "-",
       "zeroCredit": "Omits"
     },
@@ -62608,9 +62608,9 @@
     },
     {
       "id": "3C.2",
-      "description": "Status: Early Remission",
+      "description": "Status: Recent successful cessation (6 weeks abstinent; action stage)",
       "points": 0.45,
-      "fullCredit": "States recent cessation / 6 weeks abstinent (or early remission)",
+      "fullCredit": "States recent cessation / 6 weeks abstinent / action stage (early remission requires >=3 months per DSM-5-TR)",
       "halfCredit": "-",
       "zeroCredit": "—"
     },
@@ -62704,11 +62704,11 @@
     },
     {
       "id": "3C.14",
-      "description": "Six weeks of tobacco abstinence = early remission (sustained remission requires ≥12 months)",
+      "description": "Six weeks of tobacco abstinence = recent successful cessation / action stage with elevated relapse risk (DSM-5-TR early remission requires >=3 months; sustained >=12 months)",
       "points": 0.45,
-      "fullCredit": "Distinguishes early from sustained remission",
+      "fullCredit": "Recognizes 6 weeks abstinence as recent successful cessation / action stage with elevated relapse risk (optionally noting early remission requires >=3 months and sustained >=12 months); never penalize avoiding premature early remission label",
       "halfCredit": "-",
-      "zeroCredit": "Omits"
+      "zeroCredit": "—"
     },
     {
       "id": "3D.1",
@@ -62922,7 +62922,7 @@
       "id": "4A.11",
       "description": "Continue CBT",
       "points": 0.4,
-      "fullCredit": "States continue CBT",
+      "fullCredit": "States continue CBT maintenance skills / consider booster sessions (or continue CBT)",
       "halfCredit": "-",
       "zeroCredit": "Omits"
     },
@@ -62978,7 +62978,7 @@
       "id": "4B.2",
       "description": "Continue CBT for anxiety management",
       "points": 0.4,
-      "fullCredit": "States continue CBT for anxiety",
+      "fullCredit": "States continue CBT maintenance skills / anxiety coping techniques (or continue CBT)",
       "halfCredit": "-",
       "zeroCredit": "Omits"
     },
@@ -63120,9 +63120,9 @@
     },
     {
       "id": "4C.11",
-      "description": "Patient in early remission: relapse risk is elevated; monitoring and support continue",
+      "description": "Patient in recent cessation (6 weeks abstinent): relapse risk is elevated; monitoring and support continue",
       "points": 0.4,
-      "fullCredit": "States early remission relapse risk and ongoing monitoring",
+      "fullCredit": "States recent cessation (6 weeks abstinent) carries elevated relapse risk and ongoing monitoring/support continue",
       "halfCredit": "-",
       "zeroCredit": "Omits"
     },
@@ -63170,7 +63170,7 @@
       "id": "4D.5",
       "description": "Educate on continued CBT participation",
       "points": 0.25,
-      "fullCredit": "States education on continued CBT",
+      "fullCredit": "States education on maintaining CBT coping skills / booster option (or continued CBT)",
       "halfCredit": "-",
       "zeroCredit": "Omits"
     },
@@ -63530,9 +63530,9 @@
     },
     {
       "id": "1B.9",
-      "description": "States adequate sleep despite fatigue",
+      "description": "Reports inadequate, nonrestorative sleep (5–6 hours nightly) despite fatigue",
       "points": 0.25,
-      "fullCredit": "Notes adequate sleep despite fatigue",
+      "fullCredit": "States inadequate, nonrestorative sleep (5–6 hours nightly) despite fatigue",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -63714,17 +63714,17 @@
     },
     {
       "id": "1D.1",
-      "description": "Marital status: single (lives alone)",
+      "description": "Marital status: married",
       "points": 0.2,
-      "fullCredit": "States single or lives alone",
+      "fullCredit": "States married (or lives with husband)",
       "halfCredit": "—",
       "zeroCredit": "Omits"
     },
     {
       "id": "1D.2",
-      "description": "Living situation: lives alone in suburban house",
+      "description": "Living situation: lives with husband in suburban home",
       "points": 0.2,
-      "fullCredit": "States lives alone",
+      "fullCredit": "States lives with husband in suburban home",
       "halfCredit": "—",
       "zeroCredit": "Omits"
     },
@@ -64578,9 +64578,9 @@
     },
     {
       "id": "3C.5",
-      "description": "Notes previous cessation attempt demonstrating prior motivation",
+      "description": "Documents tobacco cessation history: no previous quit attempts (future quit would be first)",
       "points": 0.45,
-      "fullCredit": "References tobacco cessation history: no prior quit attempts (first attempt) or prior quit history",
+      "fullCredit": "States no previous tobacco quit attempts (first attempt)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -64994,9 +64994,9 @@
     },
     {
       "id": "4C.4",
-      "description": "References patient's previous successful quit attempt in counseling",
+      "description": "Acknowledges no previous tobacco quit attempts in counseling (future quit would be first)",
       "points": 0.3,
-      "fullCredit": "States references prior quit attempt",
+      "fullCredit": "Acknowledges no prior tobacco quit attempts (never penalize omitting fabricated prior quit)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -65748,17 +65748,17 @@
     },
     {
       "id": "1D.1",
-      "description": "Marital status: single (lives alone)",
+      "description": "Marital status: married",
       "points": 0.25,
-      "fullCredit": "States single or lives alone",
+      "fullCredit": "States married (or lives with husband)",
       "halfCredit": "—",
       "zeroCredit": "Omits"
     },
     {
       "id": "1D.2",
-      "description": "Living situation: lives alone in suburban house",
+      "description": "Living situation: lives with husband in suburban home",
       "points": 0.3,
-      "fullCredit": "States lives alone",
+      "fullCredit": "States lives with husband in suburban home",
       "halfCredit": "States lives with someone, not spouse",
       "zeroCredit": "Omits"
     },
@@ -67582,17 +67582,17 @@
     },
     {
       "id": "1B.21",
-      "description": "Reports smoking only one to two cigarettes weekly",
+      "description": "Reports 4 weeks of complete tobacco abstinence (0 cigarettes/day)",
       "points": 0.3661,
-      "fullCredit": "States 1-2 cigarettes weekly",
-      "halfCredit": "States smokes rarely, no quantity",
+      "fullCredit": "States 4 weeks completely tobacco-free (0 cigarettes/day, recent cessation / Action stage)",
+      "halfCredit": "States quit smoking without 4-week duration",
       "zeroCredit": "Omits"
     },
     {
       "id": "1B.22",
-      "description": "Smoking occurs during periods of significant stress",
+      "description": "Initial cravings improved; uses walking and deep breathing instead of cigarettes",
       "points": 0.2092,
-      "fullCredit": "States during periods of stress",
+      "fullCredit": "States initial cravings improved/resolved using walking and deep breathing (or coping strategies)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -67734,17 +67734,17 @@
     },
     {
       "id": "1D.5",
-      "description": "Tobacco use: one to two cigarettes weekly",
+      "description": "Tobacco use: 4 weeks completely abstinent (0 cigarettes/day, recent cessation / Action stage)",
       "points": 0.4184,
-      "fullCredit": "States 1-2 cigarettes weekly",
+      "fullCredit": "States 4 weeks tobacco-free (0 cigarettes/day, recent cessation)",
       "halfCredit": "States smokes, no quantity",
       "zeroCredit": "Omits"
     },
     {
       "id": "1D.6",
-      "description": "Alcohol: occasional use",
+      "description": "Alcohol: occasional use (denies alcohol abuse)",
       "points": 0.251,
-      "fullCredit": "States occasional alcohol",
+      "fullCredit": "States occasional alcohol use or denies alcohol abuse",
       "halfCredit": "—",
       "zeroCredit": "Omits"
     },
@@ -68142,17 +68142,17 @@
     },
     {
       "id": "2B.9",
-      "description": "CMP interpreted as no clinically significant abnormalities",
+      "description": "Metabolic, renal, glucose, and hepatic labs interpreted as no clinically significant abnormalities",
       "points": 0.41,
-      "fullCredit": "States no clinically significant abnormalities",
+      "fullCredit": "States no clinically significant abnormalities across documented labs (with or without CMP label)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
     {
       "id": "2B.10",
-      "description": "Laboratory panel identified as Comprehensive Metabolic Panel (CMP)",
+      "description": "Available metabolic, renal, glucose, and hepatic lab panel documented (CMP label NOT required)",
       "points": 0.21,
-      "fullCredit": "Names CMP",
+      "fullCredit": "Documents available metabolic, renal, glucose, and hepatic lab values as displayed in EMR (do NOT require CMP label)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -68174,9 +68174,9 @@
     },
     {
       "id": "2B.13",
-      "description": "PHQ-9 score at 3-month follow-up (9) documented",
+      "description": "PHQ-9 score at 6-week follow-up (8) documented",
       "points": 0.26,
-      "fullCredit": "States PHQ-9 = 9 at 3 months",
+      "fullCredit": "States PHQ-9 = 8 at 6-week follow-up (do NOT expect 9 or 3 months)",
       "halfCredit": "—",
       "zeroCredit": "Omits"
     },
@@ -68206,9 +68206,9 @@
     },
     {
       "id": "2B.17",
-      "description": "GAD-7 score at 3-month follow-up (7) documented",
+      "description": "GAD-7 score at 6-week follow-up (7) documented",
       "points": 0.21,
-      "fullCredit": "States GAD-7 = 7 at 3 months",
+      "fullCredit": "States GAD-7 = 7 at 6-week follow-up",
       "halfCredit": "—",
       "zeroCredit": "Omits"
     },
@@ -68230,9 +68230,9 @@
     },
     {
       "id": "2C.2",
-      "description": "PHQ-9 progressive improvement trend across all three time points noted (16 to 9 to 3)",
+      "description": "PHQ-9 progressive improvement trend across all three time points noted (16 to 8 to 3)",
       "points": 0.6,
-      "fullCredit": "States progressive improvement 16 to 9 to 3",
+      "fullCredit": "States progressive improvement 16 (initial) -> 8 (6-week) -> 3 (12-week)",
       "halfCredit": "States progression, not all three values",
       "zeroCredit": "Omits"
     },
@@ -68240,7 +68240,7 @@
       "id": "2C.3",
       "description": "GAD-7 progressive improvement trend across all three time points noted (14 to 7 to 2)",
       "points": 0.6,
-      "fullCredit": "States progressive improvement 14 to 7 to 2",
+      "fullCredit": "States progressive improvement 14 (initial) -> 7 (6-week) -> 2 (12-week)",
       "halfCredit": "States progression, not all three values",
       "zeroCredit": "Omits"
     },
@@ -68294,9 +68294,9 @@
     },
     {
       "id": "2C.10",
-      "description": "No missing expected data flagged (CMP, PHQ-9, GAD-7 all obtained)",
+      "description": "All expected assessments and available EMR labs obtained and reviewed (CMP label not required)",
       "points": 0.5,
-      "fullCredit": "States all expected assessments obtained",
+      "fullCredit": "States all expected assessments/EMR labs obtained (PHQ-9, GAD-7, BMP/hepatic/glucose)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -68342,9 +68342,9 @@
     },
     {
       "id": "3A.6",
-      "description": "Notes progressive PHQ-9 improvement: 16 baseline to 9 three months to 3 today",
+      "description": "Notes progressive PHQ-9 improvement: 16 baseline to 8 (6-week) to 3 today",
       "points": 0.68,
-      "fullCredit": "States all three PHQ-9 values in progression",
+      "fullCredit": "States all three PHQ-9 values in progression (16 -> 8 -> 3)",
       "halfCredit": "States progression, not all three values",
       "zeroCredit": "Omits"
     },
@@ -68710,9 +68710,9 @@
     },
     {
       "id": "3E.3",
-      "description": "Supports with one to two cigarettes weekly",
+      "description": "Supports with 4 weeks complete tobacco abstinence (0 cigarettes/day, Action stage)",
       "points": 0.48,
-      "fullCredit": "States 1-2 cigarettes weekly",
+      "fullCredit": "States 4 weeks complete tobacco abstinence (0 cigarettes/day, recent cessation / Action stage)",
       "halfCredit": "States rarely smokes, no quantity",
       "zeroCredit": "Omits"
     },
@@ -68758,9 +68758,9 @@
     },
     {
       "id": "3E.9",
-      "description": "Continued motivational interviewing recommended",
+      "description": "Relapse prevention counseling & coping reinforcement (and motivational interviewing as needed) recommended",
       "points": 0.47,
-      "fullCredit": "States motivational interviewing",
+      "fullCredit": "States relapse prevention counseling / reinforcing coping strategies (or motivational interviewing)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -69086,9 +69086,9 @@
     },
     {
       "id": "4D.1",
-      "description": "Congratulate patient on substantial reduction in tobacco use",
+      "description": "Congratulate patient on 4 weeks of complete tobacco abstinence",
       "points": 0.4,
-      "fullCredit": "States congratulate patient on reduction",
+      "fullCredit": "States congratulate patient on 4 weeks of tobacco abstinence",
       "halfCredit": "—",
       "zeroCredit": "Omits"
     },
@@ -69118,17 +69118,17 @@
     },
     {
       "id": "4D.5",
-      "description": "Counsel on future quit planning",
+      "description": "Reinforce stress-management coping strategies and relapse prevention triggers (Action stage)",
       "points": 0.45,
-      "fullCredit": "States future quit planning",
+      "fullCredit": "States reinforcing coping strategies and relapse prevention (never require quit date since already quit 4 weeks ago)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
     {
       "id": "4D.6",
-      "description": "Encourage progression toward complete abstinence",
+      "description": "Encourage continued complete tobacco abstinence",
       "points": 0.45,
-      "fullCredit": "States encourage progression to abstinence",
+      "fullCredit": "States encourage continued complete abstinence",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -69728,7 +69728,7 @@
     },
     {
       "id": "1B.15",
-      "description": "Duration of sertraline use (3 months)",
+      "description": "Duration of prescribed sertraline (6 weeks since PCP prescription)",
       "points": 0.261,
       "fullCredit": "States 6 weeks (prescribed 6 weeks ago by PCP, or 6 weeks to 3 months)",
       "halfCredit": "—",
@@ -69744,9 +69744,9 @@
     },
     {
       "id": "1B.17",
-      "description": "Medication nonadherence: self-discontinued sertraline on several occasions",
+      "description": "Medication nonadherence: takes sertraline only 1-2 days/week due to $45 copay (~5-6 missed doses/week)",
       "points": 0.261,
-      "fullCredit": "States nonadherence / pill stretching due to $45 copay (or repeated self-discontinuation)",
+      "fullCredit": "States takes sertraline only 1-2 days/week due to $45 copay (pill stretching / subtherapeutic exposure)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -69856,9 +69856,9 @@
     },
     {
       "id": "1C.10",
-      "description": "All four PMH diagnoses enumerated",
+      "description": "All three EMR PMH diagnoses enumerated (MDD, GAD, Tobacco Use Disorder)",
       "points": 0.5219,
-      "fullCredit": "All four PMH diagnoses listed",
+      "fullCredit": "All three EMR PMH diagnoses listed (MDD, GAD, Tobacco Use Disorder; never require migraine/C-section/sumatriptan)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -70048,9 +70048,9 @@
     },
     {
       "id": "1E.14",
-      "description": "All three medications include drug, dose, route, and frequency",
+      "description": "All three active EMR medications include drug, dose, route, and frequency (Sertraline 100 mg PO daily, Hydroxyzine 25 mg PO q8h PRN anxiety, Ethinyl estradiol/Norgestimate 0.035/0.25 mg PO daily)",
       "points": 0.5219,
-      "fullCredit": "Drug, dose, route, and frequency complete for all three medications",
+      "fullCredit": "Drug, dose, route, and frequency complete for all three active EMR medications (never require sumatriptan)",
       "halfCredit": "One element missing for one medication",
       "zeroCredit": "Multiple elements missing"
     },
@@ -70544,9 +70544,9 @@
     },
     {
       "id": "3A.11",
-      "description": "Identifies limited psychotherapy participation as barrier",
+      "description": "Identifies no prior psychotherapy participation (treatment-naive to counseling) as addressable opportunity",
       "points": 0.4,
-      "fullCredit": "States limited psychotherapy as barrier",
+      "fullCredit": "States patient has no prior psychotherapy / CBT history and recommends initiating virtual CBT",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -70712,17 +70712,17 @@
     },
     {
       "id": "3C.2",
-      "description": "Pattern: missing doses multiple times weekly (2–3 per week)",
+      "description": "Pattern: takes sertraline only 1-2 days weekly (~5-6 missed doses/week) due to $45 copay",
       "points": 0.5,
-      "fullCredit": "States takes only 1-2 days weekly / misses multiple doses per week due to $45 copay",
+      "fullCredit": "States takes only 1-2 days weekly / misses ~5-6 doses per week due to $45 copay",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
     {
       "id": "3C.3",
-      "description": "Pattern: repeated self-discontinuation of sertraline for approximately 2-week periods",
+      "description": "Pattern: pill stretching / intermittent dosing due to $45/month copay barrier (pseudo-treatment failure)",
       "points": 0.5,
-      "fullCredit": "States severe nonadherence / pill stretching due to cost (or self-discontinuation)",
+      "fullCredit": "States intermittent dosing / pill stretching due to $45 cost barrier (subtherapeutic exposure, not pharmacologic failure)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -70808,25 +70808,25 @@
     },
     {
       "id": "3D.3",
-      "description": "Psychotherapy inaccessible due to cost",
+      "description": "Medication cost ($45/month copay) identified as primary financial barrier (plus potential therapy affordability/scheduling considerations)",
       "points": 0.4,
-      "fullCredit": "States medication cost ($45 copay) or therapy cost as barrier",
+      "fullCredit": "States $45/month medication copay (and/or psychotherapy affordability) as barrier",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
     {
       "id": "3D.4",
-      "description": "Work responsibilities identified as scheduling barrier",
+      "description": "Work/scheduling constraints or medication affordability identified as SDOH barrier",
       "points": 0.35,
-      "fullCredit": "States work/parenting responsibilities or medication affordability as barrier",
+      "fullCredit": "States work/parenting responsibilities or $45 medication affordability barrier",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
     {
       "id": "3D.5",
-      "description": "Childcare obligations identified as scheduling barrier",
+      "description": "Competing family/parenting/financial obligations noted as SDOH factor",
       "points": 0.35,
-      "fullCredit": "States childcare as barrier",
+      "fullCredit": "States parenting/children responsibilities or financial strain affecting self-care (full credit even if primary barrier framed around $45 copay)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -70848,9 +70848,9 @@
     },
     {
       "id": "3D.8",
-      "description": "Only two psychotherapy appointments attended documented in assessment",
+      "description": "No prior psychotherapy / CBT history documented; recommends initiating virtual CBT and addressing access/cost barriers",
       "points": 0.3,
-      "fullCredit": "States only two appointments attended",
+      "fullCredit": "States no prior psychotherapy / counseling history and plans virtual CBT initiation with access/affordability support (never require 2 prior sessions)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -71504,9 +71504,9 @@
     },
     {
       "id": "4G.9",
-      "description": "Schedule follow-up in approximately 3 months",
+      "description": "Schedule follow-up in 6 weeks (per simulation treatment plan; or ~4-8 weeks / 3 months)",
       "points": 0.55,
-      "fullCredit": "States follow-up in approximately 3 months",
+      "fullCredit": "States follow-up in 6 weeks per treatment plan (also accept 4-8 weeks or ~3 months)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -71810,9 +71810,9 @@
     },
     {
       "id": "1B.13",
-      "description": "Estimates missing only one dose in past month / taking perfectly for 3 weeks",
+      "description": "Reports 100% adherence (zero missed doses) over past 6 weeks on $4 generic sertraline paired with breakfast",
       "points": 0.3804,
-      "fullCredit": "States ~1 missed dose/month or 100% adherence for 3 weeks",
+      "fullCredit": "States 100% adherence with zero missed doses over past 6 weeks (paired with breakfast & phone alarm)",
       "halfCredit": "States improved adherence, no estimate",
       "zeroCredit": "Omits"
     },
@@ -71922,17 +71922,17 @@
     },
     {
       "id": "1C.12",
-      "description": "Tobacco use: approximately 5 cigarettes daily (current)",
+      "description": "Tobacco use: approximately 4-5 cigarettes daily (current)",
       "points": 0.2717,
-      "fullCredit": "States ~5 cigarettes daily",
+      "fullCredit": "States ~4 to 5 cigarettes daily",
       "halfCredit": "States smokes, no quantity",
       "zeroCredit": "Omits"
     },
     {
       "id": "1C.13",
-      "description": "Alcohol: occasional use",
+      "description": "Alcohol: occasional weekend use / denies alcohol abuse",
       "points": 0.2174,
-      "fullCredit": "States occasional alcohol use",
+      "fullCredit": "States occasional alcohol use or denies alcohol abuse",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -72194,9 +72194,9 @@
     },
     {
       "id": "1G.7",
-      "description": "Patient not yet ready to establish a quit date but reports quitting feels possible",
+      "description": "Patient in Preparation stage; ready to establish a quit date within 2 weeks (30 days)",
       "points": 0.653,
-      "fullCredit": "States preparation stage / plans to quit within 30 days (or quitting feels possible / reduced to 4 cigs/day)",
+      "fullCredit": "States Preparation stage and readiness to set a quit date within 2 weeks (30 days)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -72338,10 +72338,10 @@
     },
     {
       "id": "2B.10",
-      "description": "PHQ-9 current score: 9 (Mild Depression)",
+      "description": "PHQ-9 current score: 8 (Mild Depression)",
       "points": 1.1,
-      "fullCredit": "States current PHQ-9 = 9 AND interprets as Mild Depression",
-      "halfCredit": "States PHQ-9 = 9 without interpretation",
+      "fullCredit": "States current PHQ-9 = 8 AND interprets as Mild Depression",
+      "halfCredit": "States PHQ-9 = 8 without interpretation",
       "zeroCredit": "Omits"
     },
     {
@@ -72362,9 +72362,9 @@
     },
     {
       "id": "2C.1",
-      "description": "PHQ-9 improvement trend: 16 → 9 (7-point decrease)",
+      "description": "PHQ-9 improvement trend: 16 -> 8 (8-point / 50% decrease)",
       "points": 0.5,
-      "fullCredit": "States both values and direction of change",
+      "fullCredit": "States 16 -> 8 improvement (8-point and/or 50% decrease)",
       "halfCredit": "Names improvement, no values",
       "zeroCredit": "Omits"
     },
@@ -72426,9 +72426,9 @@
     },
     {
       "id": "3A.4",
-      "description": "States PHQ-9 declined from 16 to 9 (clinically meaningful reduction)",
+      "description": "States PHQ-9 declined from 16 to 8 (8-point / 50% clinically meaningful response)",
       "points": 0.65,
-      "fullCredit": "States both PHQ-9 values and clinically meaningful",
+      "fullCredit": "States PHQ-9 declined from 16 to 8 (8-point / 50% clinically meaningful response)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -72658,9 +72658,9 @@
     },
     {
       "id": "3C.4",
-      "description": "Patient estimates ~1 missed dose in past month / taking perfectly for 3 weeks",
+      "description": "Patient reports 100% adherence (no missed doses) over past 6 weeks since $4 generic transition",
       "points": 0.55,
-      "fullCredit": "States approximately one missed dose/month or 100% adherence for 3 weeks",
+      "fullCredit": "States 100% adherence with zero missed doses over past 6 weeks",
       "halfCredit": "States rare missed doses, no estimate",
       "zeroCredit": "Omits"
     },
@@ -72786,9 +72786,9 @@
     },
     {
       "id": "3E.3",
-      "description": "States current quantity: approximately 5 cigarettes daily",
+      "description": "States current quantity: approximately 4-5 cigarettes daily",
       "points": 0.6,
-      "fullCredit": "States ~5 cigarettes daily",
+      "fullCredit": "States ~4-5 cigarettes daily",
       "halfCredit": "States reduced, no current quantity",
       "zeroCredit": "Omits"
     },
@@ -72802,9 +72802,9 @@
     },
     {
       "id": "3E.5",
-      "description": "Stage of change identified: contemplative (not yet ready to quit)",
+      "description": "Stage of change identified: Preparation stage (ready to set quit date within 2 weeks)",
       "points": 0.7,
-      "fullCredit": "Names Preparation stage (or contemplative / advancing stage of change)",
+      "fullCredit": "Names Preparation stage (ready to quit within 2 weeks / 30 days)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -72834,9 +72834,9 @@
     },
     {
       "id": "3E.9",
-      "description": "Patient reports quitting feels possible but not ready for quit date",
+      "description": "Patient ready to establish quit date within 2 weeks; offer behavioral counseling & OTC NRT option",
       "points": 0.7,
-      "fullCredit": "States feels possible AND not ready for quit date",
+      "fullCredit": "States ready to set quit date within 2 weeks and/or offers behavioral support and OTC NRT (patch/gum)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -73186,9 +73186,9 @@
     },
     {
       "id": "4E.2",
-      "description": "Reinforce significant reduction in cigarette use (10 → 5 daily)",
+      "description": "Reinforce significant reduction in cigarette use (10 -> 4-5 daily)",
       "points": 0.4,
-      "fullCredit": "States reinforce reduction with quantities",
+      "fullCredit": "States reinforce reduction (10 -> 4-5 daily)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -73226,9 +73226,9 @@
     },
     {
       "id": "4E.7",
-      "description": "States patient not ready to establish quit date",
+      "description": "Establish target tobacco quit date within 2 weeks (30 days) and offer NRT option",
       "points": 0.4,
-      "fullCredit": "States preparation stage / setting quit date within 30 days (or not yet ready for immediate quit date)",
+      "fullCredit": "States establishing target quit date within 2 weeks (Preparation stage) and offering NRT/behavioral support",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -73306,9 +73306,9 @@
     },
     {
       "id": "4G.1",
-      "description": "Schedule follow-up in approximately 3 months",
+      "description": "Schedule follow-up in 6 weeks (per simulation treatment plan; or 4-8 weeks / ~3 months)",
       "points": 0.5,
-      "fullCredit": "States 3-month follow-up",
+      "fullCredit": "States 6-week follow-up per treatment plan (also accept 4-8 weeks or ~3 months)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -73508,9 +73508,9 @@
     },
     {
       "id": "1A.4",
-      "description": "Encounter type stated (scheduled 6-month follow-up)",
+      "description": "Encounter type stated (scheduled 12-week follow-up post-augmentation / ~6 months overall maintenance)",
       "points": 0.35,
-      "fullCredit": "States scheduled 6-month follow-up",
+      "fullCredit": "States 12-week follow-up post-augmentation (~6 months overall maintenance)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -73820,9 +73820,9 @@
     },
     {
       "id": "1C.10",
-      "description": "No additional PMH conditions beyond the four listed",
+      "description": "Includes all five EMR PMH conditions (recurrent MDD, GAD, HTN, OSA on CPAP, Tobacco Use Disorder)",
       "points": 0.25,
-      "fullCredit": "Limits PMH to stated four conditions or states no other PMH",
+      "fullCredit": "Documents all five EMR PMH conditions including Tobacco Use Disorder (never penalize including Tobacco Use Disorder)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -73836,9 +73836,9 @@
     },
     {
       "id": "1D.2",
-      "description": "Living situation: lives alone or with family",
+      "description": "Living situation: separated, lives alone in apartment (working toward marital reconciliation)",
       "points": 0.3,
-      "fullCredit": "States lives alone or notes improved family/social situation",
+      "fullCredit": "States separated and lives alone in apartment (working toward reconciliation; never require living with spouse)",
       "halfCredit": "—",
       "zeroCredit": "Omits"
     },
@@ -73860,9 +73860,9 @@
     },
     {
       "id": "1D.5",
-      "description": "Tobacco: prior use of approximately one pack daily (reduction from baseline)",
+      "description": "Tobacco: prior baseline use 15 cigarettes/day (reduced to 2-3 cigs/day)",
       "points": 0.35,
-      "fullCredit": "States prior use of approximately 15-20 cigarettes daily (reduced to 2-3 cigs/day)",
+      "fullCredit": "States prior use 15 cigarettes/day (reduced to 2-3 cigs/day)",
       "halfCredit": "States prior heavier use, no quantity",
       "zeroCredit": "—"
     },
@@ -74364,9 +74364,9 @@
     },
     {
       "id": "2C.3",
-      "description": "PHQ-9 3-month value stated (12)",
+      "description": "PHQ-9 6-week post-augmentation value stated (12)",
       "points": 0.3,
-      "fullCredit": "States PHQ-9 was 12 at 3-month visit",
+      "fullCredit": "States PHQ-9 was 12 at 6-week post-augmentation visit (also accept 3-month if prior chart wording cited)",
       "halfCredit": "—",
       "zeroCredit": "Omits"
     },
@@ -74396,9 +74396,9 @@
     },
     {
       "id": "2C.7",
-      "description": "GAD-7 3-month value stated (9)",
+      "description": "GAD-7 6-week post-augmentation value stated (9)",
       "points": 0.25,
-      "fullCredit": "States GAD-7 was 9 at 3-month visit",
+      "fullCredit": "States GAD-7 was 9 at 6-week post-augmentation visit (also accept 3-month if prior chart wording cited)",
       "halfCredit": "—",
       "zeroCredit": "Omits"
     },
@@ -74796,9 +74796,9 @@
     },
     {
       "id": "3D.4",
-      "description": "Prior use stated: approximately one pack daily",
+      "description": "Prior baseline use stated: 15 cigarettes/day (reduced to 2-3 cigs/day)",
       "points": 0.6,
-      "fullCredit": "States prior use of approximately 15-20 cigarettes daily (reduced to 2-3 cigs/day)",
+      "fullCredit": "States prior baseline 15 cigarettes/day (reduced to 2-3 cigs/day)",
       "halfCredit": "States reduced from prior use, no prior quantity",
       "zeroCredit": "—"
     },
@@ -74988,9 +74988,9 @@
     },
     {
       "id": "4A.7",
-      "description": "Note: remission not yet achieved (follow-up will formally assess remission)",
+      "description": "Rationale: full clinical remission achieved (PHQ-9 = 3, GAD-7 = 4); continue maintenance therapy for >=12-24 months to prevent relapse",
       "points": 0.45,
-      "fullCredit": "States remission not yet confirmed or to be assessed at follow-up",
+      "fullCredit": "States full clinical remission achieved (PHQ-9 = 3, GAD-7 = 4) and continuation/maintenance therapy prevents relapse",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -75028,9 +75028,9 @@
     },
     {
       "id": "4A.12",
-      "description": "Follow-up scheduled in approximately 3 months",
+      "description": "Follow-up scheduled in 3 to 6 months",
       "points": 0.55,
-      "fullCredit": "States follow-up in approximately 3 months",
+      "fullCredit": "States follow-up in 3 to 6 months (or ~3 months)",
       "halfCredit": "States follow-up, no timing",
       "zeroCredit": "Omits"
     },
@@ -75244,9 +75244,9 @@
     },
     {
       "id": "4E.1",
-      "description": "Education topic: partial response versus remission",
+      "description": "Education topic: remission vs cure and relapse prevention (or partial response vs remission)",
       "points": 0.4,
-      "fullCredit": "States provide education on partial response vs remission",
+      "fullCredit": "States education on depression remission vs cure / relapse prevention (or partial response vs remission)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -75428,9 +75428,9 @@
     },
     {
       "id": "4G.1",
-      "description": "Follow-up in approximately 3 months",
+      "description": "Follow-up in 3 to 6 months",
       "points": 0.4,
-      "fullCredit": "States follow-up in approximately 3 months",
+      "fullCredit": "States follow-up in 3 to 6 months (or ~3 months)",
       "halfCredit": "States follow-up, no timing",
       "zeroCredit": "Omits"
     },
@@ -75452,9 +75452,9 @@
     },
     {
       "id": "4G.4",
-      "description": "At follow-up: assess for remission",
+      "description": "At follow-up: assess sustained/continued remission and relapse prevention",
       "points": 0.25,
-      "fullCredit": "States assess for remission at follow-up",
+      "fullCredit": "States assess sustained/continued remission and relapse prevention at follow-up",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -75766,17 +75766,17 @@
     },
     {
       "id": "1B.14",
-      "description": "Previous trial: escitalopram 20 mg daily × ~16 weeks, partial response",
+      "description": "Previous trial: escitalopram 20 mg daily x 8-12 weeks, minimal/partial response",
       "points": 0.3,
-      "fullCredit": "States escitalopram 20 mg daily (8-16 wks, minimal/partial response)",
+      "fullCredit": "States escitalopram 20 mg daily (8-12 wks, or 8-16 wks, minimal/partial response)",
       "halfCredit": "States escitalopram trial, missing ≥1 element",
       "zeroCredit": "—"
     },
     {
       "id": "1B.15",
-      "description": "Previous trial: sertraline 150 mg daily × ~6 months, minimal improvement",
+      "description": "Previous trial: sertraline 150 mg daily x 8-12 weeks, minimal improvement / GI distress",
       "points": 0.3,
-      "fullCredit": "States sertraline 150 mg daily (8 wks to 6 months, minimal improvement / GI distress)",
+      "fullCredit": "States sertraline 150 mg daily (8-12 wks, or 8 wks-6 mos, minimal improvement / GI distress)",
       "halfCredit": "States sertraline trial, missing ≥1 element",
       "zeroCredit": "—"
     },
@@ -75950,17 +75950,17 @@
     },
     {
       "id": "1D.3",
-      "description": "Tobacco: smokes approximately one pack per day",
+      "description": "Tobacco: smokes approximately 15 cigarettes (~0.75 pack) per day",
       "points": 0.3,
-      "fullCredit": "States approximately one pack per day",
+      "fullCredit": "States ~15 cigarettes (~0.75 pack) per day (also accept ~1 pack if noted historically)",
       "halfCredit": "States smoker, no quantity",
       "zeroCredit": "Omits"
     },
     {
       "id": "1D.4",
-      "description": "Tobacco history duration: approximately 25 years",
+      "description": "Tobacco history duration: approximately 18 years (~13.5 pack-years)",
       "points": 0.3,
-      "fullCredit": "States approximately 25 years",
+      "fullCredit": "States ~18 years / ~13.5 pack-years (also accept ~25 years if prior export noted)",
       "halfCredit": "States long history, no duration",
       "zeroCredit": "Omits"
     },
@@ -76118,17 +76118,17 @@
     },
     {
       "id": "1E.14",
-      "description": "Previous medication trial — escitalopram: drug name, dose (20 mg), and duration (~16 weeks) documented",
+      "description": "Previous medication trial — escitalopram: drug name, dose (20 mg), and duration (8-12 weeks) documented",
       "points": 0.2,
-      "fullCredit": "States escitalopram 20 mg × ~16 weeks",
+      "fullCredit": "States escitalopram 20 mg x 8-12 weeks (also accept ~16 weeks)",
       "halfCredit": "States escitalopram trial, missing dose or duration",
       "zeroCredit": "Omits"
     },
     {
       "id": "1E.15",
-      "description": "Previous medication trial — sertraline: drug name, dose (150 mg), and duration (~6 months) documented",
+      "description": "Previous medication trial — sertraline: drug name, dose (150 mg), and duration (8-12 weeks) documented",
       "points": 0.2,
-      "fullCredit": "States sertraline 150 mg × ~6 months",
+      "fullCredit": "States sertraline 150 mg x 8-12 weeks (also accept ~6 months)",
       "halfCredit": "States sertraline trial, missing dose or duration",
       "zeroCredit": "Omits"
     },
@@ -76478,9 +76478,9 @@
     },
     {
       "id": "2B.16",
-      "description": "Suicide risk objective: protective factors documented (spousal relationship, desire to improve, future-oriented thinking)",
+      "description": "Suicide risk objective: protective factors documented (brother support/firearms secured offsite, desire to reconcile with wife, hobbies/woodworking, future-oriented thinking)",
       "points": 0.85,
-      "fullCredit": "Names ≥2 of 3 protective factors",
+      "fullCredit": "Names >=2 documented protective factors (brother support/firearms removed, desire to reconcile, desire to feel better, hobbies, future orientation)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -76582,17 +76582,17 @@
     },
     {
       "id": "3A.8",
-      "description": "Documents adequate prior trial: escitalopram 20 mg × ~16 weeks, partial response",
+      "description": "Documents adequate prior trial: escitalopram 20 mg x 8-12 weeks, minimal/partial response",
       "points": 0.6,
-      "fullCredit": "States escitalopram 20 mg daily (8-16 wks, minimal/partial response)",
+      "fullCredit": "States escitalopram 20 mg daily (8-12 wks or 8-16 wks, minimal/partial response)",
       "halfCredit": "States escitalopram trial, missing dose or duration",
       "zeroCredit": "—"
     },
     {
       "id": "3A.9",
-      "description": "Documents adequate prior trial: sertraline 150 mg × ~6 months, minimal improvement",
+      "description": "Documents adequate prior trial: sertraline 150 mg x 8-12 weeks, minimal improvement / GI distress",
       "points": 0.6,
-      "fullCredit": "States sertraline 150 mg daily (8 wks to 6 months, minimal response)",
+      "fullCredit": "States sertraline 150 mg daily (8-12 wks or 8 wks-6 mos, minimal response / GI distress)",
       "halfCredit": "States sertraline trial, missing dose or duration",
       "zeroCredit": "—"
     },
@@ -76782,9 +76782,9 @@
     },
     {
       "id": "3C.5",
-      "description": "Protective factor: strong spousal relationship",
+      "description": "Protective factors: brother support (firearms removed/secured offsite), desire to reconcile with wife, hobbies, future orientation",
       "points": 0.35,
-      "fullCredit": "Names spousal relationship as protective factor",
+      "fullCredit": "Names brother support / offsite firearm removal and/or desire for marital reconciliation / hobbies / future orientation (never require existing cohabiting spouse relationship)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -76902,17 +76902,17 @@
     },
     {
       "id": "3E.2",
-      "description": "Smoking quantity: approximately one pack per day",
+      "description": "Smoking quantity: approximately 15 cigarettes (~0.75 pack) per day",
       "points": 0.35,
-      "fullCredit": "States approximately one pack per day",
+      "fullCredit": "States ~15 cigarettes (~0.75 pack) per day",
       "halfCredit": "States smoking, no quantity",
       "zeroCredit": "Omits"
     },
     {
       "id": "3E.3",
-      "description": "Smoking history duration: approximately 25 years",
+      "description": "Smoking history duration: approximately 18 years (~13.5 pack-years)",
       "points": 0.3,
-      "fullCredit": "States approximately 25 years",
+      "fullCredit": "States ~18 years (~13.5 pack-years)",
       "halfCredit": "States long history, no duration",
       "zeroCredit": "Omits"
     },
@@ -77270,9 +77270,9 @@
     },
     {
       "id": "4C.7",
-      "description": "Encourage patient communication with spouse regarding symptom worsening",
+      "description": "Engage established support person (brother) and emergency contacts regarding symptom worsening (desire for spousal reconciliation noted)",
       "points": 0.4,
-      "fullCredit": "States encourage spouse communication for symptom worsening",
+      "fullCredit": "States engaging support person (brother) and emergency contacts if symptoms worsen (never require direct cohabiting spouse involvement)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -77720,9 +77720,9 @@
     },
     {
       "id": "1A.4",
-      "description": "Visit type stated (scheduled 3-month follow-up)",
+      "description": "Visit type stated (scheduled 6-week follow-up post-augmentation)",
       "points": 0.404,
-      "fullCredit": "States scheduled 3-month follow-up",
+      "fullCredit": "States scheduled 6-week follow-up post-augmentation",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -78040,17 +78040,17 @@
     },
     {
       "id": "1B.37",
-      "description": "Smoking: decreased from approximately one pack daily at prior visit",
+      "description": "Smoking: decreased from baseline 15 cigarettes/day to 10 cigarettes/day",
       "points": 0.202,
-      "fullCredit": "States decreased to 10 cigarettes/day (from baseline 15-20 cigs/day)",
+      "fullCredit": "States decreased to 10 cigarettes/day from baseline 15 cigarettes/day (also accept ~half pack from ~1 pack)",
       "halfCredit": "States decreased, no prior quantity",
       "zeroCredit": "—"
     },
     {
       "id": "1B.38",
-      "description": "Esketamine adverse effects documented (transient dissociation, dizziness, BP elevation during treatment — expected and monitored)",
+      "description": "Aripiprazole adverse effects screened and denied (denies akathisia, restlessness, pacing, tremors, EPS, sedation)",
       "points": 0.202,
-      "fullCredit": "Documents transient dissociation and/or dizziness and/or BP elevation as known/expected esketamine effects",
+      "fullCredit": "States patient denies akathisia, restlessness, pacing, tremors, EPS, or sedation on aripiprazole 2 mg daily (aripiprazole 2 mg regimen only)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -78160,9 +78160,9 @@
     },
     {
       "id": "1D.5",
-      "description": "Prior tobacco: approximately one pack per day",
+      "description": "Prior tobacco: 15 cigarettes per day at baseline",
       "points": 0.303,
-      "fullCredit": "States previous ~one pack per day",
+      "fullCredit": "States prior 15 cigarettes/day (also accept ~1 pack/day)",
       "halfCredit": "States prior heavier use, no quantity",
       "zeroCredit": "Omits"
     },
@@ -78408,9 +78408,9 @@
     },
     {
       "id": "1F.8",
-      "description": "Esketamine adverse effects acknowledged as expected and clinic-monitored (no false denial)",
+      "description": "Denies extrapyramidal symptoms (EPS) and akathisia on exam / interview",
       "points": 0.404,
-      "fullCredit": "States adverse effects monitored and expected in clinic; does not falsely deny them",
+      "fullCredit": "States no akathisia, EPS, tremor, rigidity, or restlessness on exam/interview (aripiprazole 2 mg regimen only)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -79128,9 +79128,9 @@
     },
     {
       "id": "3D.6",
-      "description": "Relationship functioning improved; more time with spouse",
+      "description": "Functional & social engagement improved (work productivity, woodworking/hobbies, planning family vacation; remains separated/lives alone)",
       "points": 0.3,
-      "fullCredit": "States more time with spouse",
+      "fullCredit": "States improved work, hobbies, or future plans/social engagement while separated/living alone (never require increased time with spouse)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -79192,25 +79192,25 @@
     },
     {
       "id": "3E.4",
-      "description": "Prior quantity: approximately one pack per day at previous visit",
+      "description": "Prior quantity: 15 cigarettes/day at baseline",
       "points": 0.4,
-      "fullCredit": "States ~one pack per day prior",
+      "fullCredit": "States ~15 cigarettes/day prior (also accept ~1 pack/day)",
       "halfCredit": "States prior use, no quantity",
       "zeroCredit": "Omits"
     },
     {
       "id": "3E.5",
-      "description": "Patient attributes reduction to improved mood and decreased emotional distress",
+      "description": "Associates tobacco reduction with improved psychiatric symptoms/mood or increased motivation to quit",
       "points": 0.45,
-      "fullCredit": "States patient links reduction to mood/distress improvement",
+      "fullCredit": "Notes association between improved psychiatric symptoms/mood/motivation and smoking reduction (do NOT require unsupported causal patient quote)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
     {
       "id": "3E.6",
-      "description": "States less emotional reliance on cigarettes",
+      "description": "Assesses changing smoking patterns / readiness to quit within 30 days (Preparation stage)",
       "points": 0.35,
-      "fullCredit": "States decreased emotional reliance on cigarettes",
+      "fullCredit": "Documents smoking reduction / Preparation stage or evolving coping without forcing unsupported decreased emotional reliance quote",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -79872,9 +79872,9 @@
     },
     {
       "id": "4G.1",
-      "description": "Schedule follow-up in approximately 3 months",
+      "description": "Schedule follow-up in 6 weeks per treatment plan (or ~3 months longitudinal follow-up)",
       "points": 0.5,
-      "fullCredit": "States 3-month follow-up",
+      "fullCredit": "States 6-week follow-up per treatment plan (also accept 4-8 weeks or ~3 months)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },

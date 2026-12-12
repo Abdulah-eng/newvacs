@@ -371,7 +371,7 @@ export const W5_CASES = [
           "house",
           "alone"
         ],
-        "response": "I'm a full-time elementary school teacher. Marital status: single (lives alone in a suburban house; maintains supportive relationship with my husband who encouraged me to come to clinic today)."
+        "response": "I'm a full-time elementary school teacher. I'm married and live with my husband in our suburban home—he noticed how exhausted and distant I've been lately and encouraged me to come to clinic today."
       },
       {
         "id": "w5-sarah_m-tue_safety",
@@ -1025,7 +1025,7 @@ export const W5_CASES = [
           },
           {
             "key": "o2",
-            "label": "Document dose escalation rationale: significant partial improvement achieved, residual fatigue/motivation symptoms persist, remission (PHQ-9 <=4 / <5) has not yet been achieved, medication is well tolerated, and 100% adherence (missed only 1 dose) is demonstrated",
+            "label": "Document dose escalation rationale: significant partial improvement achieved, residual fatigue/motivation symptoms persist, remission (PHQ-9 <=4 / <5) has not yet been achieved, medication is well tolerated, and excellent medication adherence, with only one missed dose in the past month (~97% adherence), is demonstrated",
             "correct": true
           },
           {
@@ -1495,7 +1495,7 @@ export const W5_CASES = [
           "necessary",
           "therapy"
         ],
-        "response": "I feel fantastic and my mood is completely back to normal. Do I really need to keep taking Sertraline 100 mg every day and going to ongoing therapy/CBT now that I feel well? What if my depression comes back in the future?"
+        "response": "I feel fantastic and my mood is completely back to normal. I finished all 8 CBT sessions, so do I really need to keep taking Sertraline 100 mg every day or keep doing ongoing therapy now that I feel well? What if my depression comes back in the future?"
       }
     ],
     "ASSESSMENT_CARDS": [
@@ -1952,15 +1952,15 @@ export const W5_CASES = [
     "SUBJECTIVE_DOCUMENTED": [
       {
         "label": "HPI",
-        "value": "42-year-old female medical receptionist (divorced, living with 2 teenage children) presenting for initial evaluation in behavioral health clinic upon PCP referral for ongoing MDD and GAD symptoms (~2 years duration, gradual course) despite sertraline 100 mg daily prescribed 6 weeks ago. Reports persistent low mood, anhedonia, fatigue, poor motivation, irritability, difficulty concentrating, difficulty relaxing, and persistent worry. States symptoms impair work focus and engagement with children. Reveals she only takes Sertraline 100 mg 1-2 times per week because the monthly copay was $45, which she could not afford, and she expected rapid results. Denies side effects when taking medication. Denies prior history of mania, hypomania, psychosis, or panic attacks."
+        "value": "42-year-old female medical receptionist (divorced, living with 2 teenage children) presenting for initial evaluation in behavioral health clinic upon PCP referral for ongoing MDD and GAD symptoms (~2 years duration, gradual course) despite sertraline 100 mg daily prescribed 6 weeks ago. Reports persistent low mood, anhedonia, fatigue, poor motivation, irritability, difficulty concentrating, difficulty relaxing, and persistent worry. States symptoms impair work focus and engagement with children. Reveals she only takes Sertraline 100 mg 1-2 times per week because the monthly copay was $45, which she could not afford, and she expected rapid results. Denies side effects when taking medication. Denies prior history of mania, hypomania, psychosis, or panic attacks. Denies any prior counseling, psychotherapy, or CBT participation; this evaluation is her first step toward behavioral health support."
       },
       {
         "label": "Past Medical History & Surgeries",
-        "value": "PMH: MDD, GAD, Tobacco Use Disorder. PSH: Denies prior surgeries."
+        "value": "PMH: MDD, GAD, Tobacco Use Disorder. PSH: Denies prior surgeries. Prior Psychotherapy: Denies previous counseling or psychotherapy."
       },
       {
         "label": "Social History",
-        "value": "Works full-time as a medical receptionist. Divorced, lives with 2 teenage children. Smokes ~10 cigarettes/day for 6 years (3 pack-years). Contemplative stage of change regarding tobacco cessation (desires to quit but overwhelmed). Drinks 1 glass of wine on weekends. Minimal exercise (walks occasionally). Denies illicit drug use. Immunizations up to date (Influenza, COVID-19, Tdap). NKDA."
+        "value": "Works full-time as a medical receptionist. Divorced, lives with 2 teenage children. Smokes ~10 cigarettes/day for 6 years (3 pack-years). Contemplative stage of change regarding tobacco cessation (desires to quit but overwhelmed). Occasional alcohol use (1 glass of wine on weekends); denies alcohol abuse. Minimal exercise (walks occasionally). Denies illicit drug use. Immunizations up to date (Influenza, COVID-19, Tdap). NKDA."
       },
       {
         "label": "Family History",
@@ -2079,6 +2079,34 @@ export const W5_CASES = [
           "abstinence"
         ],
         "response": "I smoke about 10 cigarettes a day, about half a pack. I know I should quit, especially with my budget, but it helps when I feel stressed."
+      },
+      {
+        "id": "w5-jessica_r-tue_ik_psychotherapy",
+        "topic": "Psychotherapy history",
+        "field": "psychotherapy",
+        "keywords": [
+          "cbt",
+          "therapy",
+          "counseling",
+          "psychotherapy",
+          "therapist",
+          "psychologist",
+          "counselor"
+        ],
+        "response": "No, I've never been to counseling or therapy before. Coming in today is really my first step toward getting help."
+      },
+      {
+        "id": "w5-jessica_r-tue_ik_alcohol",
+        "topic": "Alcohol use",
+        "field": "alcohol",
+        "keywords": [
+          "alcohol",
+          "drink",
+          "wine",
+          "beer",
+          "liquor"
+        ],
+        "response": "I drink occasionally—maybe 1 glass of wine on weekends. Never heavy drinking."
       }
     ],
     "ASSESSMENT_CARDS": [
@@ -2229,7 +2257,7 @@ export const W5_CASES = [
       "week": "Week 5",
       "type": "6-Week Follow-Up Visit (Post-Adherence Optimization)",
       "chiefConcern": "I've been taking the $4 generic Sertraline 100 mg every single day with breakfast and my phone alarm! I definitely feel less anxious and my mood is better, though I still have mild residual fatigue.",
-      "snapshotSummary": "Jessica returns for 6-week follow-up after switching to $4 generic sertraline 100 mg daily. Reports 100% adherence paired with breakfast. Partial response: PHQ-9 reduced from 16 to 9 (mild), GAD-7 reduced from 14 to 7 (mild). Tolerating well. Hydroxyzine 25 mg PRN used occasionally. Plan: Continue Sertraline 100 mg daily for target remission per ACP/VA-DoD guidelines; continue virtual CBT; advance tobacco cessation (preparation stage, set quit date).",
+      "snapshotSummary": "Jessica returns for 6-week follow-up after switching to $4 generic sertraline 100 mg daily. Reports 100% adherence paired with breakfast. Partial response: PHQ-9 reduced from 16 to 8 (50% reduction, mild; clinically meaningful response), GAD-7 reduced from 14 to 7 (mild). Tolerating well. Hydroxyzine 25 mg PRN used occasionally. Plan: Continue Sertraline 100 mg daily for target remission per ACP/VA-DoD guidelines; continue virtual CBT; advance tobacco cessation (preparation stage, set quit date).",
       "difficulty": "Intermediate",
       "difficultyTone": "blue",
       "diseaseStates": [
@@ -2346,8 +2374,8 @@ export const W5_CASES = [
     ],
     "PROBLEMS": [
       {
-        "name": "1. Major Depressive Disorder (MDD) — Partial Response",
-        "detail": "PHQ-9 decreased from 16 to 8 (50% reduction, partial response). Continue generic Sertraline 100 mg PO daily to target full remission.",
+        "name": "1. Major Depressive Disorder (MDD) — Clinically Meaningful Response (Not in Remission)",
+        "detail": "PHQ-9 decreased from 16 to 8 (8-point / 50% reduction, mild severity; clinically meaningful treatment response without full remission as mild fatigue/low motivation persist). Continue generic Sertraline 100 mg PO daily to target full remission.",
         "flag": "warn"
       },
       {
@@ -2357,7 +2385,7 @@ export const W5_CASES = [
       },
       {
         "name": "3. Tobacco Use Disorder — Preparation Stage",
-        "detail": "Reduced smoking from 10 to 4 cigarettes/day. Preparation stage; planning to set a quit date within 30 days.",
+        "detail": "Reduced smoking from ~10 to ~4–5 cigarettes/day. Preparation stage; ready to set a quit date within 2 weeks (30 days).",
         "flag": "info"
       }
     ],
@@ -2413,7 +2441,7 @@ export const W5_CASES = [
     "SUBJECTIVE_DOCUMENTED": [
       {
         "label": "HPI",
-        "value": "42-year-old female medical receptionist (divorced, 2 children) presenting for 6-week follow-up after switching to generic Sertraline 100 mg daily ($4 program). Confirms 100% daily adherence taking medication with breakfast and phone alarm. Reports significant reduction in worry, improved sleep, improved patience with children, and better work focus. Residual symptoms include mild fatigue and occasional low motivation. Hydroxyzine 25 mg PRN helps with occasional anxiety. Participates in virtual CBT sessions. Tolerating medication well with no side effects."
+        "value": "42-year-old female medical receptionist (divorced, 2 children) presenting for 6-week follow-up after switching to generic Sertraline 100 mg daily ($4 program). Confirms 100% daily adherence taking medication with breakfast and phone alarm. Reports significant reduction in worry, improved sleep, improved patience with children, and better work focus. Residual symptoms include mild fatigue and occasional low motivation. Hydroxyzine 25 mg PRN helps with occasional anxiety. Participates in virtual CBT sessions. Tolerating medication well with no side effects. Confirms occasional weekend wine (denies alcohol abuse)."
       },
       {
         "label": "Past Medical History & Surgeries",
@@ -2421,7 +2449,7 @@ export const W5_CASES = [
       },
       {
         "label": "Social History",
-        "value": "Works full-time as medical receptionist. Divorced, lives with 2 children. Smokes ~5 cigarettes/day (down from ~10). Expresses readiness to set a quit date within the next 30 days (Preparation stage). Walks several times weekly. Denies alcohol abuse and illicit drug use. Telehealth improves appointment attendance. Immunizations up to date. NKDA."
+        "value": "Works full-time as medical receptionist. Divorced, lives with 2 children. Smokes ~4 to 5 cigarettes/day (down from ~10). Expresses readiness to set a quit date in 2 weeks (within 30 days, Preparation stage). Walks several times weekly. Occasional alcohol use (1 glass of wine on weekends); denies alcohol abuse and illicit drug use. Telehealth improves appointment attendance. Immunizations up to date. NKDA."
       },
       {
         "label": "Family History",
@@ -2431,7 +2459,7 @@ export const W5_CASES = [
     "OBJECTIVE_EXTRA": [
       {
         "label": "Scores & Screening Tools",
-        "value": "PHQ-9 score: 8 (Mild Depression, down from 16, 50% reduction / partial response). GAD-7 score: 7 (Mild Anxiety, down from 14)."
+        "value": "PHQ-9 score: 8 (Mild Depression, down from 16 — 8-point / 50% reduction, clinically meaningful treatment response; remission <=4 not yet achieved). GAD-7 score: 7 (Mild Anxiety, down from 14 — 7-point / 50% reduction)."
       },
       {
         "label": "Mental Status Exam (MSE)",
@@ -2518,20 +2546,33 @@ export const W5_CASES = [
           "craving",
           "abstinence"
         ],
-        "response": "I'm ready to quit smoking! I want to set a quit date for 2 weeks from today."
+        "response": "I'm down to about 4 or 5 cigarettes a day, and I feel ready to quit! I want to set a quit date for 2 weeks from today."
+      },
+      {
+        "id": "w5-jessica_r-wed_ik_alcohol",
+        "topic": "Alcohol use",
+        "field": "alcohol",
+        "keywords": [
+          "alcohol",
+          "drink",
+          "wine",
+          "beer",
+          "liquor"
+        ],
+        "response": "I still drink only occasionally—about a glass of wine on weekends, no heavy drinking."
       }
     ],
     "ASSESSMENT_CARDS": [
       {
         "id": "w5b_wed_a1",
-        "title": "1. MDD & GAD Partial Response Evaluation",
+        "title": "1. MDD & GAD Clinically Meaningful Treatment Response (Not Yet in Remission)",
         "icon": "Brain",
         "color": "13314f",
         "questions": [
           {
             "key": "q1",
             "q": "What is the assessment of treatment response and titration strategy?",
-            "defaultAnswer": "Major Depressive Disorder (PHQ-9 = 9, mild, down from 16) and Generalized Anxiety Disorder (GAD-7 = 7, mild, down from 14) demonstrate clinically meaningful partial response to 6 weeks of 100% adherent generic Sertraline 100 mg daily ($4 generic program paired with breakfast routine). Per ACP and VA/DoD clinical practice guidelines, when meaningful improvement is achieved and tolerability is excellent, continue generic Sertraline 100 mg daily to allow adequate exposure toward full remission (target PHQ-9 <5, GAD-7 <5). Current evidence does not support antidepressant failure or medication changes. Continue virtual CBT (USPSTF/ACP evidence for combined therapy), continue Hydroxyzine 25 mg PRN for anxiety, and advance tobacco cessation counseling (Preparation stage, set quit date within 2–4 weeks)."
+            "defaultAnswer": "Major Depressive Disorder (PHQ-9 = 8, mild, down from 16 — 8-point / 50% reduction, clinically meaningful treatment response) and Generalized Anxiety Disorder (GAD-7 = 7, mild, down from 14 — 50% reduction) demonstrate strong progress after 6 weeks of 100% adherent generic Sertraline 100 mg daily ($4 generic program paired with breakfast routine). Remission (PHQ-9 <=4, GAD-7 <5) has not yet been reached as mild fatigue persists. Per ACP and VA/DoD clinical practice guidelines, continue generic Sertraline 100 mg daily to target full remission. Current evidence does not support antidepressant failure or medication changes. Continue virtual CBT (5 sessions completed, ongoing attendance), continue Hydroxyzine 25 mg PRN for anxiety, and advance tobacco cessation counseling (Preparation stage, set quit date within 2 weeks)."
           }
         ]
       },
@@ -2544,7 +2585,7 @@ export const W5_CASES = [
           {
             "key": "q2",
             "q": "What is the tobacco status and intervention plan?",
-            "defaultAnswer": "Active Tobacco Use Disorder (4 cigs/day), now in Preparation stage of change. Patient is motivated and ready to set a target quit date within 2 weeks."
+            "defaultAnswer": "Active Tobacco Use Disorder (~4 to 5 cigs/day, down from ~10/day), now in Preparation stage of change. Patient is motivated and ready to set a target quit date within 2 weeks."
           }
         ]
       }
@@ -2661,8 +2702,8 @@ export const W5_CASES = [
       "day": "Thursday",
       "week": "Week 5",
       "type": "12-Week Follow-Up Visit (Remission & Maintenance)",
-      "chiefConcern": "I feel fantastic! Sertraline 100 mg daily has brought me back to my normal self, virtual CBT helped me reframe stress, and I've reduced smoking to only 1-2 cigarettes a week!",
-      "snapshotSummary": "Jessica presents for 12-week follow-up (6 weeks post prior visit on Sertraline 100 mg daily). Full remission achieved: PHQ-9 = 3 (minimal symptoms), GAD-7 = 2 (minimal symptoms). Tobacco use near abstinence (1-2 cigarettes/week). Plan: Continue Sertraline 100 mg daily for maintenance (minimum 6-12 months per ACP/VA-DoD guidelines), continue hydroxyzine PRN, continue virtual CBT, reinforce tobacco abstinence coping, follow-up in 3-6 months with repeat scales.",
+      "chiefConcern": "I feel fantastic! Sertraline 100 mg daily has brought me back to my normal self, virtual CBT helped me reframe stress, and I haven't smoked a single cigarette in 4 weeks!",
+      "snapshotSummary": "Jessica presents for 12-week follow-up (6 weeks post prior 6-week visit on Sertraline 100 mg daily). Full remission achieved: PHQ-9 = 3 (minimal symptoms), GAD-7 = 2 (minimal symptoms). Completely tobacco-free for 4 weeks (0 cigarettes/day, recent cessation / Action stage). Plan: Continue Sertraline 100 mg daily for maintenance (minimum 6-12 months per ACP/VA-DoD guidelines), continue hydroxyzine PRN, continue virtual CBT, reinforce 4-week tobacco abstinence and relapse prevention coping, follow-up in 3-6 months with repeat scales.",
       "difficulty": "Intermediate",
       "difficultyTone": "blue",
       "diseaseStates": [
@@ -2845,7 +2886,7 @@ export const W5_CASES = [
     "SUBJECTIVE_DOCUMENTED": [
       {
         "label": "HPI",
-        "value": "42-year-old female medical receptionist (divorced, 2 children) presenting for 12-week follow-up (6 weeks on established Sertraline 100 mg daily). Reports sustained resolution of depressive and anxiety symptoms. Energy, concentration, motivation, sleep, and work performance returned to baseline. Denies any medication side effects. Attends virtual CBT regularly. Reduced tobacco to 1-2 cigarettes/week, using deep breathing and walking during stress."
+        "value": "42-year-old female medical receptionist (divorced, 2 children) presenting for 12-week follow-up (6 weeks post prior 6-week visit on established Sertraline 100 mg daily). Reports sustained resolution of depressive and anxiety symptoms. Energy, concentration, motivation, sleep, and work performance returned to baseline. Denies any medication side effects. Attends virtual CBT regularly. Completely abstinent from tobacco for 4 weeks (0 cigarettes/day; initial cravings managed using deep breathing and walking; Action stage)."
       },
       {
         "label": "Past Medical History & Surgeries",
@@ -2853,7 +2894,7 @@ export const W5_CASES = [
       },
       {
         "label": "Social History",
-        "value": "Full-time medical receptionist. Divorced, lives with 2 children. Smokes 1-2 cigarettes/week (down from ~10). Uses deep breathing, walking, and active engagement with children for stress management. Occasional alcohol use. Denies illicit drugs. Telehealth improves access. Immunizations up to date. NKDA."
+        "value": "Full-time medical receptionist. Divorced, lives with 2 children. Tobacco Use Disorder — Recent Cessation: completely tobacco-free for 4 weeks (0 cigarettes/day, down from ~10 at baseline; Action stage). Uses deep breathing, walking, and active engagement with children for stress management and relapse prevention. Occasional alcohol use (1 glass of wine on weekends); denies alcohol abuse. Denies illicit drugs. Telehealth improves access. Immunizations up to date. NKDA."
       },
       {
         "label": "Family History",
@@ -2863,7 +2904,7 @@ export const W5_CASES = [
     "OBJECTIVE_EXTRA": [
       {
         "label": "Scores & Screening Tools",
-        "value": "PHQ-9 score: 3 (Minimal depressive symptoms / Remission, down from 16 initial and 9 at 3-mo). GAD-7 score: 2 (Minimal anxiety symptoms / Remission, down from 14 initial and 7 at 3-mo)."
+        "value": "PHQ-9 score: 3 (Minimal depressive symptoms / Remission, down from 16 initial and 8 at 6-wk follow-up). GAD-7 score: 2 (Minimal anxiety symptoms / Remission, down from 14 initial and 7 at 6-wk follow-up)."
       },
       {
         "label": "Mental Status Exam (MSE)",
@@ -2949,6 +2990,19 @@ export const W5_CASES = [
           "keep taking"
         ],
         "response": "How long should I stay on Sertraline 100 mg daily now that I'm feeling better?"
+      },
+      {
+        "id": "w5-jessica_r-thu_ik_alcohol",
+        "topic": "Alcohol use",
+        "field": "alcohol",
+        "keywords": [
+          "alcohol",
+          "drink",
+          "wine",
+          "beer",
+          "liquor"
+        ],
+        "response": "I just have an occasional glass of wine on weekends."
       }
     ],
     "ASSESSMENT_CARDS": [
@@ -2961,7 +3015,7 @@ export const W5_CASES = [
           {
             "key": "q1",
             "q": "What is the assessment of remission and duration of maintenance therapy?",
-            "defaultAnswer": "MDD (PHQ-9 = 3) and GAD (GAD-7 = 3) are in full clinical remission on Sertraline 100 mg daily. Per ACP and VA/DoD clinical practice guidelines, maintenance antidepressant pharmacotherapy must be continued at the effective therapeutic dose (100 mg daily) for a minimum of 6 to 12 months following initial remission to prevent relapse."
+            "defaultAnswer": "MDD (PHQ-9 = 3; trend 16 -> 8 -> 3) and GAD (GAD-7 = 2; trend 14 -> 7 -> 2) are in full clinical remission on Sertraline 100 mg daily. Per ACP and VA/DoD clinical practice guidelines, maintenance antidepressant pharmacotherapy must be continued at the effective therapeutic dose (100 mg daily) for a minimum of 6 to 12 months following initial remission to prevent relapse."
           }
         ]
       },
@@ -3237,7 +3291,7 @@ export const W5_CASES = [
     "PROBLEMS": [
       {
         "name": "1. Major Depressive Disorder (MDD) — Severe, Treatment-Resistant",
-        "detail": "Failed prior adequate trials of Escitalopram 20 mg PO daily (8-12 weeks) and Sertraline 150 mg PO daily (8-12 weeks). Currently on Venlafaxine XR 150 mg PO daily for 12 weeks with inadequate response (PHQ-9 = 19). Meets criteria for Treatment-Resistant Depression (TRD).",
+        "detail": "Failed prior adequate trials of Escitalopram 20 mg PO daily (8-12 weeks) and Sertraline 150 mg PO daily (8-12 weeks). Currently on Venlafaxine XR 150 mg PO daily for 12 weeks with inadequate response (PHQ-9 = 21). Meets criteria for Treatment-Resistant Depression (TRD).",
         "flag": "high"
       },
       {
@@ -3321,7 +3375,7 @@ export const W5_CASES = [
       },
       {
         "label": "Social History",
-        "value": "Full-time IT Manager. Separated from wife, lives alone. Smokes ~1 pack/day (20 cigarettes/day) for 25 years (25 pack-years). Uses cigarettes as coping mechanism for emotional distress. Not ready for quit attempt due to depression severity. Drinks 1-2 beers on weekends. Minimal exercise (walks occasionally). Denies illicit drug use. Immunizations up to date (Influenza, COVID-19, Tdap). NKDA."
+        "value": "Full-time IT Manager. Separated from wife, lives alone. Smokes ~15 cigarettes/day (~0.75 pack/day) for 18 years (~13.5 pack-years). Uses cigarettes as coping mechanism for emotional distress. Not ready for quit attempt due to depression severity. Drinks 1-2 beers on weekends (occasional alcohol use). Minimal exercise (walks occasionally). Denies illicit drug use. Immunizations up to date (Influenza, COVID-19, Tdap). NKDA."
       },
       {
         "label": "Family History",
@@ -3417,10 +3471,11 @@ export const W5_CASES = [
           "past",
           "failed",
           "sertraline",
-          "cymbalta",
+          "escitalopram",
+          "lexapro",
           "effexor"
         ],
-        "response": "I took Sertraline 150 mg for 3 months (didn't help and gave me stomach issues) and Cymbalta 60 mg for 2.5 months (no change at all)."
+        "response": "I tried Escitalopram 20 mg for about 8 to 12 weeks with barely any improvement, and Sertraline 150 mg for about 8 to 12 weeks which didn't help much either and gave me stomach upset."
       },
       {
         "id": "w5-david_c-tue_ik_current_adherence",
@@ -3441,7 +3496,24 @@ export const W5_CASES = [
           "dose",
           "regularly"
         ],
-        "response": "I've been taking Venlafaxine XR 150 mg every single day for about 12 weeks. Before that I tried escitalopram 20 mg and sertraline 150 mg for months, but none of them gave me more than a tiny lift."
+        "response": "I have been taking Venlafaxine XR 150 mg every single day for about 12 weeks. Before that I tried Escitalopram 20 mg for 8 to 12 weeks and Sertraline 150 mg for 8 to 12 weeks, but neither gave me meaningful relief."
+      },
+      {
+        "id": "w5-david_c-tue_ik_social",
+        "topic": "Marital status, living situation, and support",
+        "field": "socialHistory",
+        "keywords": [
+          "live",
+          "living",
+          "alone",
+          "married",
+          "separated",
+          "wife",
+          "spouse",
+          "support",
+          "brother"
+        ],
+        "response": "I'm separated from my wife and living alone right now, so I don't have much day-to-day support at home. My brother checks in on me and took all my hunting rifles and guns to lock in his safe at his house. I really want to feel better and reconcile with my wife."
       }
     ],
     "ASSESSMENT_CARDS": [
@@ -3526,7 +3598,7 @@ export const W5_CASES = [
         "options": [
           {
             "key": "o4",
-            "label": "Implement comprehensive suicide safety plan: confirm lethal means safety with all firearms removed from home and secured by family/brother; provide 988 Suicide & Crisis Lifeline (call/text 24/7); identify internal coping strategies, social distractions, and professional emergency contacts",
+            "label": "Implement comprehensive suicide safety plan: confirm lethal means safety with all firearms removed from home and secured in locked offsite safe by brother; identify brother as primary support person; provide 988 Suicide & Crisis Lifeline (call/text 24/7); identify internal coping strategies, social distractions, and professional emergency contacts",
             "correct": true
           },
           {
@@ -3651,7 +3723,7 @@ export const W5_CASES = [
       "week": "Week 5",
       "type": "Collaborative Practice Management / 6-Week Follow-Up (Post-TRD Augmentation)",
       "chiefConcern": "The combination of Venlafaxine XR 150 mg and Aripiprazole 2 mg is working remarkably well! My mood and energy are so much better, suicidal thoughts are completely gone, and I feel hopeful for the first time in years.",
-      "snapshotSummary": "David returns for 6-week follow-up post Aripiprazole 2 mg daily augmentation to Venlafaxine XR 150 mg daily. Demonstrates clinically meaningful improvement: PHQ-9 reduced from 21 to 12 (moderate), GAD-7 reduced from 18 to 9 (mild-moderate), SI completely resolved (Item 9 = 0). Tolerating well with no akathisia or sedation. Smokes ~half pack/day (10 cigarettes/day, down from 20). Plan: CONTINUE Venlafaxine XR 150 mg + Aripiprazole 2 mg daily per APA/VA-DoD/CANMAT guidelines; continue CBT; reinforce tobacco reduction.",
+      "snapshotSummary": "David returns for 6-week follow-up post Aripiprazole 2 mg daily augmentation to Venlafaxine XR 150 mg daily. Demonstrates clinically meaningful improvement: PHQ-9 reduced from 21 to 12 (moderate), GAD-7 reduced from 18 to 9 (mild-moderate), SI completely resolved (Item 9 = 0). Tolerating well with no akathisia or sedation. Smokes ~half pack/day (10 cigarettes/day, down from 15). Plan: CONTINUE Venlafaxine XR 150 mg + Aripiprazole 2 mg daily per APA/VA-DoD/CANMAT guidelines; continue CBT; reinforce tobacco reduction.",
       "difficulty": "Advanced",
       "difficultyTone": "purple",
       "diseaseStates": [
@@ -3785,12 +3857,12 @@ export const W5_CASES = [
     "PROBLEMS": [
       {
         "name": "1. Major Depressive Disorder (MDD) — Treatment Response",
-        "detail": "PHQ-9 decreased from 19 to 9 (treatment response). Well tolerated on Venlafaxine XR 150 mg PO daily + Aripiprazole 2 mg PO daily.",
+        "detail": "PHQ-9 decreased from 21 to 12 (clinically meaningful treatment response; remission not yet achieved). Well tolerated on Venlafaxine XR 150 mg PO daily + Aripiprazole 2 mg PO daily.",
         "flag": "warn"
       },
       {
         "name": "2. Generalized Anxiety Disorder (GAD) — Treatment Response",
-        "detail": "GAD-7 decreased from 15 to 9 (mild / mild-to-moderate anxiety, treatment response).",
+        "detail": "GAD-7 decreased from 18 to 9 (mild / mild-to-moderate anxiety, clinically meaningful response).",
         "flag": "warn"
       },
       {
@@ -3872,7 +3944,7 @@ export const W5_CASES = [
       },
       {
         "label": "Social History",
-        "value": "Full-time IT Manager. Separated, lives alone. Smokes ~10 cigarettes/day (down from ~20). Interested in further smoking reduction. Attends CBT sessions. Walks regularly. Immunizations up to date. NKDA."
+        "value": "Full-time IT Manager. Separated, lives alone. Smokes ~10 cigarettes/day (down from 15/day). Interested in further smoking reduction. Attends biweekly CBT sessions. Walks regularly. Immunizations up to date. NKDA."
       },
       {
         "label": "Family History",
@@ -3966,6 +4038,55 @@ export const W5_CASES = [
           "feet"
         ],
         "response": "No restlessness or feeling like I need to pace around. I feel physically fine."
+      },
+      {
+        "id": "w5-david_c-wed_ik_social",
+        "topic": "Living situation and support",
+        "field": "socialHistory",
+        "keywords": [
+          "live",
+          "living",
+          "alone",
+          "married",
+          "separated",
+          "wife",
+          "spouse",
+          "support",
+          "brother",
+          "family"
+        ],
+        "response": "I'm still separated from my wife and living alone. My CBT sessions and the clinic team have been my main support, and I'm back to woodworking, fixing my truck, and planning a family vacation."
+      },
+      {
+        "id": "w5-david_c-wed_ik_cbt",
+        "topic": "Biweekly CBT participation",
+        "field": "cbt",
+        "keywords": [
+          "cbt",
+          "therapy",
+          "counseling",
+          "psychotherapy",
+          "therapist",
+          "sessions"
+        ],
+        "response": "I've been attending CBT therapy every other week—about 6 sessions so far—and it's really helping me challenge negative thoughts and manage stress."
+      },
+      {
+        "id": "w5-david_c-wed_ik_tobacco",
+        "topic": "Tobacco reduction and motivation",
+        "field": "tobacco",
+        "keywords": [
+          "tobacco",
+          "smoke",
+          "smoking",
+          "cigarette",
+          "cigar",
+          "quit",
+          "pack",
+          "cut down",
+          "why"
+        ],
+        "response": "I've cut down from 15 cigarettes a day to about 10 a day now. Feeling better overall with treatment has made me feel much more motivated, and I want to quit within the next month."
       }
     ],
     "ASSESSMENT_CARDS": [
@@ -4004,7 +4125,7 @@ export const W5_CASES = [
           {
             "key": "q3",
             "q": "What is the updated suicide safety status?",
-            "defaultAnswer": "Complete remission of suicidal ideation (denies active and passive SI, denies plan, denies intent, denies preparatory behaviors). Protective factors strongly reinforced by restored emotional presence, hope, marital communication, and resumed hobbies. Firearms remain securely removed from home. Maintain 988 Lifeline and crisis contacts."
+            "defaultAnswer": "Complete remission of suicidal ideation (denies active and passive SI, denies plan, denies intent, denies preparatory behaviors). Protective factors strongly reinforced by restored emotional presence, hope, hobbies (woodworking, truck restoration), desire to reconcile with wife, and family vacation plans (still separated, lives alone). Firearms remain securely removed from home by brother. Maintain 988 Lifeline and crisis contacts."
           }
         ]
       },
@@ -4017,7 +4138,7 @@ export const W5_CASES = [
           {
             "key": "q4",
             "q": "What is the tobacco status and counseling plan?",
-            "defaultAnswer": "Tobacco Use Disorder in active reduction (cut down from 15 to 8 cigarettes/day). Patient expresses growing confidence in eventual complete cessation. Reinforce progress using motivational interviewing and offer NRT options when ready to set a definitive quit date."
+            "defaultAnswer": "Tobacco Use Disorder in active reduction (cut down from 15 to 10 cigarettes/day, Preparation stage). Patient feels more motivated to quit as overall psychiatric symptoms improve, though not attributing reduction to a single isolated factor. Reinforce progress using motivational interviewing and offer NRT options when ready to set a definitive quit date within 30 days."
           }
         ]
       }
@@ -4134,7 +4255,7 @@ export const W5_CASES = [
       "week": "Week 5",
       "type": "Collaborative Practice Management / 12-Week Follow-Up (TRD Remission & Maintenance)",
       "chiefConcern": "I haven't felt this good in years. My PHQ-9 score is 3, I'm fully back at work, enjoying fishing, working on my truck, and watching sports, and I'm down to only 3 cigarettes a day!",
-      "snapshotSummary": "David presents for 12-week follow-up (6 weeks post stable combo therapy). Full remission achieved: PHQ-9 = 3 (minimal symptoms), GAD-7 = 4 (minimal symptoms), SI absent (Item 9 = 0). Smokes ~3 cigarettes/day (near abstinence / preparation stage). Plan: CONTINUE Venlafaxine XR 150 mg + Aripiprazole 2 mg daily for long-term TRD maintenance (minimum 12-24 months per APA/VA-DoD/CANMAT guidelines), continue CBT, reinforce tobacco cessation, annual metabolic monitoring.",
+      "snapshotSummary": "David presents for 12-week follow-up post-augmentation (~6 months overall maintenance, 6 weeks after prior 6-week visit). Full clinical remission achieved: PHQ-9 = 3 (minimal symptoms), GAD-7 = 4 (minimal symptoms), SI absent (Item 9 = 0). Continues biweekly CBT. Smokes ~2-3 cigarettes/day (down from 15/day, preparation stage). Plan: CONTINUE Venlafaxine XR 150 mg + Aripiprazole 2 mg daily for long-term TRD maintenance (minimum 12-24 months per APA/VA-DoD/CANMAT guidelines), continue CBT, reinforce tobacco cessation, annual metabolic monitoring.",
       "difficulty": "Advanced",
       "difficultyTone": "purple",
       "diseaseStates": [
@@ -4360,7 +4481,7 @@ export const W5_CASES = [
     "SUBJECTIVE_DOCUMENTED": [
       {
         "label": "HPI",
-        "value": "51-year-old male presenting for scheduled 12-week follow-up evaluation at behavioral health clinic on stable maintenance therapy (Venlafaxine XR 150 mg daily + Aripiprazole 2 mg daily, ~6 months overall maintenance). Full clinical remission achieved for both MDD (PHQ-9 = 3 today, down from 21 baseline) and GAD (GAD-7 = 4 today, down from 18 baseline). Symptoms no longer cause distress or impairment. Restored mood, energy, motivation, concentration, and emotional presence. High work productivity, marital reconciliation in progress (communicating effectively and eating dinners together; currently living separated in apartment), and fully active in woodworking, fishing, and weekend hiking. Suicidal ideation completely absent with maintained safety. Excellent medication tolerability; metabolic parameters stable. Tobacco use reduced to 2-3 cigarettes/day with plan for complete cessation."
+        "value": "51-year-old male presenting for scheduled 12-week follow-up evaluation post-augmentation at behavioral health clinic on stable maintenance therapy (Venlafaxine XR 150 mg daily + Aripiprazole 2 mg daily, ~6 months overall maintenance). Full clinical remission achieved for both MDD (PHQ-9 = 3 today, down from 21 baseline and 12 at 6-week post-augmentation) and GAD (GAD-7 = 4 today, down from 18 baseline and 9 at 6-week post-augmentation). Symptoms no longer cause distress or impairment. Restored mood, energy, motivation, concentration, and emotional presence. Continues attending biweekly CBT sessions with strong benefit, applying cognitive restructuring and stress-management skills. High work productivity, marital reconciliation in progress (communicating effectively and eating dinners together; currently living separated in an apartment), and fully active in woodworking, fishing, working on his truck, and weekend hiking. Suicidal ideation completely absent with maintained safety. Excellent medication tolerability; metabolic parameters stable. Tobacco use reduced to 2-3 cigarettes/day (from baseline 15/day) with plan for complete cessation next week."
       },
       {
         "label": "Past Medical History & Surgeries",
@@ -4368,7 +4489,7 @@ export const W5_CASES = [
       },
       {
         "label": "Social History",
-        "value": "Full-time IT manager. Separated, lives alone. Smokes ~3 cigarettes/day (down from ~20). Preparing to set quit date next week. Enjoys fishing, working on his truck, and watching sports. Walks regularly. Denies illicit drugs. Immunizations up to date. NKDA."
+        "value": "Full-time IT manager. Separated from wife (communicating better and having dinners together, working toward reconciliation), lives alone in an apartment. Smokes ~2-3 cigarettes/day (down from baseline 15/day). Preparing to set quit date next week. Enjoys fishing, working on his truck, woodworking, and watching sports. Walks regularly. Occasional alcohol use. Denies illicit drugs. Immunizations up to date. NKDA."
       },
       {
         "label": "Family History",
@@ -4378,7 +4499,7 @@ export const W5_CASES = [
     "OBJECTIVE_EXTRA": [
       {
         "label": "Scores & Screening Tools",
-        "value": "PHQ-9 score: 3 (Minimal depressive symptoms / Remission, down from 21 initial and 12 at 3-mo). GAD-7 score: 4 (Minimal anxiety symptoms / Remission, down from 18 initial and 9 at 3-mo). Item 9 (SI): 0."
+        "value": "PHQ-9 score: 3 (Minimal depressive symptoms / Remission, down from 21 initial and 12 at 6-wk post-augmentation). GAD-7 score: 4 (Minimal anxiety symptoms / Remission, down from 18 initial and 9 at 6-wk post-augmentation). Item 9 (SI): 0."
       },
       {
         "label": "Mental Status Exam (MSE)",
@@ -4465,6 +4586,38 @@ export const W5_CASES = [
           "abstinence"
         ],
         "response": "I'm down to 2 cigarettes a day and ready to quit completely next week."
+      },
+      {
+        "id": "w5-david_c-thu_ik_cbt",
+        "topic": "Continued biweekly CBT participation",
+        "field": "cbt",
+        "keywords": [
+          "cbt",
+          "therapy",
+          "counseling",
+          "psychotherapy",
+          "therapist",
+          "sessions"
+        ],
+        "response": "Yes, I am still going to my CBT therapy sessions every other week. Practicing those coping skills alongside taking Effexor and Abilify has been huge for staying well."
+      },
+      {
+        "id": "w5-david_c-thu_ik_social",
+        "topic": "Living situation and marital reconciliation",
+        "field": "socialHistory",
+        "keywords": [
+          "live",
+          "living",
+          "alone",
+          "married",
+          "separated",
+          "wife",
+          "spouse",
+          "apartment",
+          "relationship",
+          "support"
+        ],
+        "response": "I'm still separated and living alone in my apartment, though my wife and I are talking much better and having dinners together as we work toward reconciling."
       }
     ],
     "ASSESSMENT_CARDS": [
@@ -4477,7 +4630,7 @@ export const W5_CASES = [
           {
             "key": "q1",
             "q": "What is the assessment of remission and maintenance therapy duration?",
-            "defaultAnswer": "Severe Treatment-Resistant Depression in complete clinical remission (PHQ-9 = 3 today; trajectory: 21 baseline → 12 at 6 weeks → 3 today). Maintained on Venlafaxine XR 150 mg daily + Aripiprazole 2 mg daily combination maintenance therapy for at least 12-24 months per TRD guidelines."
+            "defaultAnswer": "Severe Treatment-Resistant Depression in complete clinical remission (PHQ-9 = 3 today; trajectory: 21 baseline -> 12 at 6-week post-augmentation -> 3 at 12-week follow-up). Maintained on Venlafaxine XR 150 mg daily + Aripiprazole 2 mg daily combination maintenance therapy for at least 12-24 months per TRD guidelines."
           }
         ]
       },
@@ -4490,7 +4643,7 @@ export const W5_CASES = [
           {
             "key": "q2",
             "q": "What is the anxiety remission status and coping maintenance?",
-            "defaultAnswer": "Generalized Anxiety Disorder in complete clinical remission (GAD-7 = 2 today; trajectory: 18 baseline → 9 at 3 months → 2 today). Residual occasional situational stress related to work and family is normal and well-managed with healthy coping mechanisms developed in CBT. No need for scheduled or PRN anxiolytics; continue current maintenance combination."
+            "defaultAnswer": "Generalized Anxiety Disorder in complete clinical remission (GAD-7 = 4 today; trajectory: 18 baseline -> 9 at 6-week post-augmentation -> 4 at 12-week follow-up). Residual occasional situational stress related to work and family is normal and well-managed with healthy coping mechanisms developed in ongoing biweekly CBT. Continue current maintenance combination pharmacotherapy and CBT."
           }
         ]
       },
@@ -4503,7 +4656,7 @@ export const W5_CASES = [
           {
             "key": "q3",
             "q": "What is the safety and relapse prevention plan?",
-            "defaultAnswer": "Sustained complete remission of suicidal ideation (denies all suicidal ideation, plan, intent, desire to die, or self-harm). Robust protective factors: restored marital partnership, fulfillment in woodworking and outdoor activities, and high occupational satisfaction. Relapse prevention plan reviewed: educate on early warning signs of recurrence (insomnia, fatigue, social withdrawal) and maintain 988 Lifeline access."
+            "defaultAnswer": "Sustained complete remission of suicidal ideation (denies all suicidal ideation, plan, intent, desire to die, or self-harm). Protective factors: marital reconciliation in progress (improved communication and dinners together; separated, lives alone in apartment), brother support (firearms remain secured offsite), fulfillment in woodworking and outdoor activities, and high occupational satisfaction. Relapse prevention plan reviewed: educate on early warning signs of recurrence (insomnia, fatigue, social withdrawal) and maintain 988 Lifeline access."
           }
         ]
       },
@@ -4550,6 +4703,11 @@ export const W5_CASES = [
           {
             "key": "o4",
             "label": "Support final tobacco quit date transition (currently 2 cigs/day); provide encouragement and NRT options if needed",
+            "correct": true
+          },
+          {
+            "key": "o5",
+            "label": "Continue biweekly CBT participation and reinforce cognitive coping strategies for sustained remission and relapse prevention",
             "correct": true
           }
         ]

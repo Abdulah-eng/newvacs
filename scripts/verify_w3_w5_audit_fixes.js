@@ -348,6 +348,72 @@ test('prompts.js buildSoapGradingPrompt contains Rule 32 enhancements, Rule 33, 
   assert(soapSection.includes('$4 generic prescription program'));
 });
 
+// 6. Week 5 Issue Report Regression Checks
+test('Week 5 Sarah Mitchell: married/husband across rubrics+IK, nonrestorative sleep 1B.9, no prior quit 4C.4, Wed ~97% adherence, Thu CBT completed & DSM-5-TR recent cessation', () => {
+  const w5Cases = JSON.parse(patientsW5Str.substring(patientsW5Str.indexOf('['), patientsW5Str.lastIndexOf(']') + 1));
+  const rub = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/data/granular_rubrics.json'), 'utf8'));
+  assert(!w5Cases[0].INTERVIEW_KNOWLEDGE.some(k => /single\s*\(/i.test(k.response)));
+  assert(w5Cases[0].INTERVIEW_KNOWLEDGE.some(k => k.id === 'w5-sarah_m-tue_social' && k.response.includes('married and live with my husband')));
+  assert(!JSON.stringify(w5Cases[1].PLAN_SECTIONS).includes('100% adherence (missed only 1 dose)'));
+  assert(JSON.stringify(w5Cases[1].PLAN_SECTIONS).includes('97% adherence'));
+  for (const dk of ['Week5_Patient_A_Tuesday', 'Week5_Patient_A_Wednesday', 'Week5_Patient_A_Thursday']) {
+    const d1 = rub[dk].find(x => x.id === '1D.1');
+    const d2 = rub[dk].find(x => x.id === '1D.2');
+    assert(!d1.description.toLowerCase().includes('single') && d2.description.toLowerCase().includes('husband'));
+  }
+  assert(rub['Week5_Patient_A_Tuesday'].find(x => x.id === '1B.9').description.includes('inadequate, nonrestorative sleep'));
+  assert(rub['Week5_Patient_A_Tuesday'].find(x => x.id === '4C.4').fullCredit.includes('no prior tobacco quit attempts'));
+  assert(rub['Week5_Patient_A_Thursday'].find(x => x.id === '1B.20').description.includes('Completed all 8 CBT sessions'));
+  assert(rub['Week5_Patient_A_Thursday'].find(x => x.id === '3C.14').fullCredit.includes('>=3 months'));
+});
+
+test('Week 5 Jessica Ramirez: no prior therapy, 3 PMH/meds, 6-wk follow-ups, Wed PHQ-9=8 & 100% adherence & quit date, Thu 4-wk abstinence & 16->8->3 trend & no CMP label trap', () => {
+  const w5Cases = JSON.parse(patientsW5Str.substring(patientsW5Str.indexOf('['), patientsW5Str.lastIndexOf(']') + 1));
+  const rub = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/data/granular_rubrics.json'), 'utf8'));
+  const jTue = w5Cases[3], jWed = w5Cases[4], jThu = w5Cases[5];
+  assert(jTue.INTERVIEW_KNOWLEDGE.some(k => k.id === 'w5-jessica_r-tue_ik_psychotherapy'));
+  [jTue, jWed, jThu].forEach(c => assert(c.INTERVIEW_KNOWLEDGE.some(k => k.field === 'alcohol')));
+  assert(!JSON.stringify(jWed).includes('16 to 9'));
+  assert(!JSON.stringify(jWed.ASSESSMENT_CARDS).includes('PHQ-9 = 9'));
+  assert(!JSON.stringify(jThu).includes('1-2 cigarettes'));
+  assert(!JSON.stringify(jThu).includes('9 at 3-mo'));
+  assert(JSON.stringify(jThu.OBJECTIVE_EXTRA).includes('8 at 6-wk follow-up'));
+  assert(JSON.stringify(jThu.ASSESSMENT_CARDS).includes('GAD-7 = 2'));
+  assert(rub['Week5_Patient_B_Tuesday'].find(x => x.id === '1C.10').description.includes('three EMR PMH diagnoses'));
+  assert(rub['Week5_Patient_B_Tuesday'].find(x => x.id === '3D.8').fullCredit.includes('no prior psychotherapy'));
+  assert(rub['Week5_Patient_B_Tuesday'].find(x => x.id === '4G.9').fullCredit.includes('6 weeks'));
+  assert(rub['Week5_Patient_B_Wednesday'].find(x => x.id === '2B.10').description.includes('score: 8'));
+  assert(rub['Week5_Patient_B_Wednesday'].find(x => x.id === '1B.13').fullCredit.includes('100% adherence'));
+  assert(rub['Week5_Patient_B_Wednesday'].find(x => x.id === '3E.9').description.includes('within 2 weeks'));
+  assert(rub['Week5_Patient_B_Wednesday'].find(x => x.id === '4G.1').fullCredit.includes('6-week follow-up'));
+  assert(rub['Week5_Patient_B_Thursday'].find(x => x.id === '2B.10').fullCredit.includes('do NOT require CMP label'));
+  assert(rub['Week5_Patient_B_Thursday'].find(x => x.id === '2B.13').description.includes('6-week follow-up (8)'));
+  assert(rub['Week5_Patient_B_Thursday'].find(x => x.id === '1B.21').fullCredit.includes('4 weeks completely tobacco-free'));
+});
+
+test('Week 5 David Carter: zero cymbalta/esketamine, 8-12w trials, separated/brother support, Wed aripiprazole+6w+15/day, Thu CBT+remission+5 PMH+6w trend+GAD4', () => {
+  const w5Cases = JSON.parse(patientsW5Str.substring(patientsW5Str.indexOf('['), patientsW5Str.lastIndexOf(']') + 1));
+  const rub = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/data/granular_rubrics.json'), 'utf8'));
+  const dTue = w5Cases[6], dWed = w5Cases[7], dThu = w5Cases[8];
+  assert(!/cymbalta|esketamine/i.test(patientsW5Str));
+  assert(!JSON.stringify(dTue).includes('PHQ-9 = 19'));
+  assert(!JSON.stringify(dWed).includes('19 to 9'));
+  assert(!JSON.stringify(dWed).includes('to 8 cigarettes'));
+  assert(!JSON.stringify([dTue, dWed, dThu]).includes('down from 20') && !JSON.stringify([dTue, dWed, dThu]).includes('down from ~20'));
+  assert(dWed.INTERVIEW_KNOWLEDGE.some(k => k.id === 'w5-david_c-wed_ik_cbt'));
+  assert(dThu.INTERVIEW_KNOWLEDGE.some(k => k.id === 'w5-david_c-thu_ik_cbt'));
+  assert(!JSON.stringify(dThu.OBJECTIVE_EXTRA).includes('3-mo'));
+  assert(JSON.stringify(dThu.ASSESSMENT_CARDS).includes('GAD-7 = 4 today'));
+  const wedRubStr = JSON.stringify(rub['Week5_Patient_C_Wednesday']);
+  assert(!/esketamine/i.test(wedRubStr));
+  assert(rub['Week5_Patient_C_Wednesday'].find(x => x.id === '1B.38').description.includes('Aripiprazole'));
+  assert(rub['Week5_Patient_C_Wednesday'].find(x => x.id === '3D.6').fullCredit.includes('separated/living alone'));
+  assert(rub['Week5_Patient_C_Wednesday'].find(x => x.id === '4G.1').fullCredit.includes('6-week follow-up'));
+  assert(rub['Week5_Patient_C_Thursday'].find(x => x.id === '1C.10').fullCredit.includes('Tobacco Use Disorder'));
+  assert(rub['Week5_Patient_C_Thursday'].find(x => x.id === '4A.7').fullCredit.includes('full clinical remission achieved'));
+  assert(rub['Week5_Patient_C_Thursday'].find(x => x.id === '2C.3').description.includes('6-week'));
+});
+
 console.log(`\n=== SUMMARY: ${passCount} / ${totalTests} TESTS PASSED ===\n`);
 if (passCount !== totalTests) {
   process.exit(1);
