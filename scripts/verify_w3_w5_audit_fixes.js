@@ -1,4 +1,4 @@
-// scripts/verify_w3_w5_audit_fixes.js
+// scripts/verify_w3_w5_audit_fixes.js hillo
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
