@@ -28,7 +28,7 @@ export default function QuizEngine({ items, passThreshold, onRecord, onExit, onP
 
   let cleanRationale = item?.rationale || ''
   cleanRationale = cleanRationale.replace(/^Correct\s+Answers?:\s*/i, '')
-  cleanRationale = cleanRationale.replace(/^([A-Z](?:,\s*[A-Z])*(?:,?\s+and\s+[A-Z])?|[IVX]+(?:,\s*[IVX]+)*(?:,?\s+and\s+[IVX]+)?)\.\s*/i, '').trim()
+  cleanRationale = cleanRationale.replace(/^([A-F](?:\s*,\s*[A-F])*(?:\s*,?\s*and\s+[A-F])?|[IVX]+(?:\s*,\s*[IVX]+)*(?:\s*,?\s*and\s+[IVX]+)?)(?:[.:]\s*|\s*\n+)/i, '').trim()
 
   function toggleCross(e, key) {
     e.stopPropagation()

@@ -527,6 +527,7 @@ export function PatientInterviewTab({ c, chat, interview, discovered, onAsk, onF
                     onMount={api => { simliRef.current = api }}
                     isSpeaking={voiceState === VS.PATIENT}
                     patientName={c.PATIENT.name}
+                    patient={c.PATIENT}
                     onReady={() => {}}
                     onError={msg => setSpeechError(msg)}
                   />

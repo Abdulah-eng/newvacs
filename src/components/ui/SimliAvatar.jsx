@@ -2,59 +2,99 @@
 
 import React, { useEffect, useRef, useState } from 'react'
 
-// ─── Face IDs from https://docs.simli.com (Trinity-2 Standard Presets) ───────
-// Legacy Trinity-1 face IDs (e.g. 6ebf0aa7..., 0c2b8b04...) return HTTP 410 Gone.
-// Active fallback defaults ('14c60d62...' Anna / 'cace3ef7...') are tried on /api/simli-token if any preset expires.
+// ─── Face IDs from https://docs.simli.com/api-reference/preset-faces (Trinity-2 Standard) ─
+// Visually matched to each patient's documented age, sex, and ethnicity.
+// Active fallback defaults ('14c60d62...' Anna / 'cace3ef7...') are used only if a preset fails.
 
-const FACE_OLD_LADY    = '1d032d8b-0cff-4156-9f0d-f001f0738d9c'  // Margaret
-const FACE_OLD_MAN     = 'c1cf7312-5b70-454b-a3c2-a0b0b7e32caf'  // Fred
-const FACE_MID_MAN     = '9fcd5739-bf66-49a5-b525-d02d7f0bc2fc'  // Hank
-const FACE_ASIAN_MAN   = '03ce3ee8-db97-4150-a333-8f643d48fee9'  // Daniel
-const FACE_WHITE_WOMAN = '14c60d62-6ebf-424d-b626-1f4f91c33b04'  // Anna (Simli default)
-const FACE_HISP_WOMAN  = '80459b57-2d66-4ca7-8682-59e1c649bc53'  // Elena
-const FACE_BLACK_WOMAN = '66d1f5af-9b9b-49e2-a97f-6f5f3d59a2d5'  // Tina
-const FACE_DEFAULT     = 'cace3ef7-a4c4-425d-a8cf-a5358eb0c427'  // verified fallback
+const FACE_OLDER_WHITE_MAN   = '3bad681f-1b4a-4507-bc54-fbc675c191b7'  // Victor — gray hair & beard, ~60s–70s M
+const FACE_MID_WHITE_MAN     = '9fcd5739-bf66-49a5-b525-d02d7f0bc2fc'  // Hank — glasses, ~50s M
+const FACE_YOUNG_WHITE_MAN   = 'a36d66df-a23d-4569-996b-d0e990019857'  // Lukas — ~30s–40s White M
+const FACE_HISP_MAN          = '99767950-9d68-4783-a305-9118006d3363'  // Mateo — ~30s–40s Hispanic M
+const FACE_BLACK_MAN         = 'c1cf7312-5b70-454b-a3c2-a0b0b7e32caf'  // Fred — Black M
+const FACE_ASIAN_MAN         = '03ce3ee8-db97-4150-a333-8f643d48fee9'  // Daniel — East Asian M
+
+const FACE_OLDER_WOMAN       = '1d032d8b-0cff-4156-9f0d-f001f0738d9c'  // Margaret — silver hair & glasses, ~65–70s F
+const FACE_MID_WHITE_WOMAN   = '99126e69-c224-404c-9aed-80805c1c9a94'  // Sophie — blonde, ~50s White F
+const FACE_YOUNG_WHITE_WOMAN = 'c060fe44-9b14-43e8-b92c-83a0e230db11'  // Kate — brunette, ~30s White F
+const FACE_MID_HISP_WOMAN    = '5a83913c-411b-4afd-8432-b7d685e2aee6'  // Claire — ~45–55 Hispanic/brunette F
+const FACE_ADULT_HISP_WOMAN  = 'a6d08e06-038a-4b32-84ae-b02e0f0f1140'  // Zahra — ~35–42 Hispanic/olive F
+const FACE_BLACK_WOMAN       = 'f735e62c-dce7-4c0b-8e85-1c7e21774c45'  // Sara — Black F
+const FACE_ASIAN_WOMAN       = '084479bf-de7c-4df0-8d9c-5484193ecd27'  // Mei — East Asian F
+const FACE_ANNA_DEFAULT      = '14c60d62-6ebf-424d-b626-1f4f91c33b04'  // Anna — Trinity-2 default F
+const FACE_DEFAULT           = 'cace3ef7-a4c4-425d-a8cf-a5358eb0c427'  // verified legacy fallback
 
 const FACE_MAP = {
   // Week 1
-  'maria gonzalez':       FACE_DEFAULT,      // 60s F Hispanic (verified active)
-  'james wilson':         FACE_OLD_MAN,      // 62 M White
-  'linda martinez':       FACE_OLD_LADY,     // 68 F Hispanic/Latina
+  'maria gonzalez':       FACE_MID_HISP_WOMAN,     // 54 F Hispanic / Latina
+  'james wilson':         FACE_OLDER_WHITE_MAN,    // 62 M White
+  'linda martinez':       FACE_OLDER_WOMAN,        // 68 F Hispanic / Latina
 
   // Week 2
-  'michael turner':       FACE_MID_MAN,      // 58 M White
-  'angela rodriguez':     FACE_OLD_LADY,     // 66 F Hispanic
-  'david chen':           FACE_ASIAN_MAN,    // 62 M Asian
+  'michael turner':       FACE_MID_WHITE_MAN,      // 58 M Non-Hispanic White
+  'angela rodriguez':     FACE_OLDER_WOMAN,        // 66 F Hispanic / Latina
+  'david chen':           FACE_ASIAN_MAN,          // 62 M East Asian
 
   // Week 3
-  'sarah thompson':       FACE_WHITE_WOMAN,  // 34 F White
-  'robert "bob" jenkins': FACE_OLD_MAN,      // 67 M White
-  'bob jenkins':          FACE_OLD_MAN,      // 67 M White
-  'robert jenkins':       FACE_OLD_MAN,      // 76 M White (W4)
-  'maria thompson':       FACE_OLD_LADY,     // 69 F Hispanic
+  'sarah thompson':       FACE_YOUNG_WHITE_WOMAN,  // 34 F White
+  'robert "bob" jenkins': FACE_OLDER_WHITE_MAN,    // 67 M White
+  'bob jenkins':          FACE_OLDER_WHITE_MAN,    // 67 M White
+  'robert jenkins':       FACE_OLDER_WHITE_MAN,    // 76 M White (W4)
+  'maria thompson':       FACE_OLDER_WOMAN,        // 69 F Hispanic
 
   // Week 4
-  'michael thompson':     FACE_MID_MAN,      // 58 M White
-  'angela brooks':        FACE_BLACK_WOMAN,  // 64 F Black
+  'michael thompson':     FACE_MID_WHITE_MAN,      // 58 M White
+  'angela brooks':        FACE_BLACK_WOMAN,        // 64 F Black
 
   // Week 5
-  'sarah mitchell':       FACE_WHITE_WOMAN,  // 54 F White
-  'jessica ramirez':      FACE_HISP_WOMAN,   // 42 F Hispanic
-  'david carter':         FACE_MID_MAN,      // 51 M White
+  'sarah mitchell':       FACE_MID_WHITE_WOMAN,    // 54 F White
+  'jessica ramirez':      FACE_ADULT_HISP_WOMAN,   // 42 F Hispanic / Latina
+  'david carter':         FACE_MID_WHITE_MAN,      // 51 M White
 }
 const DEFAULT_FACE = FACE_DEFAULT
 
-function getFaceId(patientName) {
-  if (!patientName) return DEFAULT_FACE
-  return FACE_MAP[patientName.toLowerCase()] ?? DEFAULT_FACE
+function resolveByDemographics(patient) {
+  const age = Number(patient?.age) || 50
+  const sex = (patient?.sex || '').toLowerCase()
+  const eth = (patient?.ethnicity || '').toLowerCase()
+  const isMale = sex === 'male' || sex === 'm'
+  const isAsian = /asian/.test(eth)
+  const isBlack = /black|african/.test(eth)
+  const isHisp = /hispanic|latina|latino/.test(eth)
+
+  if (isMale) {
+    if (isAsian) return FACE_ASIAN_MAN
+    if (isBlack) return FACE_BLACK_MAN
+    if (age >= 62) return FACE_OLDER_WHITE_MAN
+    if (isHisp) return FACE_HISP_MAN
+    if (age < 42) return FACE_YOUNG_WHITE_MAN
+    return FACE_MID_WHITE_MAN
+  }
+
+  if (isBlack) return FACE_BLACK_WOMAN
+  if (isAsian) return FACE_ASIAN_WOMAN
+  if (age >= 65) return FACE_OLDER_WOMAN
+  if (isHisp) return age >= 48 ? FACE_MID_HISP_WOMAN : FACE_ADULT_HISP_WOMAN
+  if (age >= 45) return FACE_MID_WHITE_WOMAN
+  return FACE_YOUNG_WHITE_WOMAN
 }
 
-function getFallbackFaceIds(patientName, faceId) {
-  const isMale = [FACE_OLD_MAN, FACE_MID_MAN, FACE_ASIAN_MAN].includes(faceId) ||
+function getFaceId(patientName, patient) {
+  if (patientName) {
+    const mapped = FACE_MAP[patientName.toLowerCase()]
+    if (mapped) return mapped
+  }
+  if (patient) return resolveByDemographics(patient)
+  return DEFAULT_FACE
+}
+
+function getFallbackFaceIds(patientName, faceId, patient) {
+  const sex = (patient?.sex || '').toLowerCase()
+  const isMale = sex === 'male' || sex === 'm' ||
+    [FACE_OLDER_WHITE_MAN, FACE_MID_WHITE_MAN, FACE_YOUNG_WHITE_MAN, FACE_HISP_MAN, FACE_BLACK_MAN, FACE_ASIAN_MAN].includes(faceId) ||
     /james|michael|david|robert|bob/i.test(patientName || '')
   return isMale
-    ? [FACE_MID_MAN, FACE_OLD_MAN, FACE_DEFAULT, FACE_WHITE_WOMAN]
-    : [FACE_WHITE_WOMAN, FACE_OLD_LADY, FACE_DEFAULT]
+    ? [FACE_MID_WHITE_MAN, FACE_OLDER_WHITE_MAN, FACE_YOUNG_WHITE_MAN, FACE_DEFAULT, FACE_ANNA_DEFAULT]
+    : [FACE_MID_WHITE_WOMAN, FACE_OLDER_WOMAN, FACE_ANNA_DEFAULT, FACE_DEFAULT]
 }
 
 // ─── Decode MP3 ArrayBuffer → mono Uint8Array of Int16 PCM at 16 kHz ─────────
@@ -75,7 +115,7 @@ async function mp3ToPcm16(mp3ArrayBuffer) {
 // ─── SimliAvatar ──────────────────────────────────────────────────────────────
 // Uses onMount(api) callback to expose { speakText, stop } to the parent.
 // This avoids forwardRef issues with next/dynamic.
-export function SimliAvatar({ patientName, isSpeaking, onReady, onError, onMount }) {
+export function SimliAvatar({ patientName, patient, isSpeaking, onReady, onError, onMount }) {
   const videoRef = useRef(null)
   const audioRef = useRef(null)
   const clientRef = useRef(null)
@@ -84,7 +124,7 @@ export function SimliAvatar({ patientName, isSpeaking, onReady, onError, onMount
   const [retryKey, setRetryKey] = useState(0)
   const [hasConnected, setHasConnected] = useState(false)
 
-  const faceId = getFaceId(patientName)
+  const faceId = getFaceId(patientName, patient)
 
   // ── Expose api to parent ──
   useEffect(() => {
@@ -135,7 +175,7 @@ export function SimliAvatar({ patientName, isSpeaking, onReady, onError, onMount
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             faceId,
-            fallbackFaceIds: getFallbackFaceIds(patientName, faceId),
+            fallbackFaceIds: getFallbackFaceIds(patientName, faceId, patient),
           }),
         })
         const tokenData = await tokenRes.json().catch(() => ({}))

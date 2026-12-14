@@ -9,7 +9,22 @@ export function shuffle(arr) {
 }
 
 export function buildAttempt(items) {
-  return shuffle(items).map(it => ({ ...it }))
+  return shuffle(items).map(it => {
+    const shuffledOptions = shuffle(it.options || [])
+    const keyMap = {}
+    const options = shuffledOptions.map((o, idx) => {
+      const newKey = String.fromCharCode(97 + idx) // 'a', 'b', 'c', ...
+      keyMap[o.key] = newKey
+      return { ...o, key: newKey }
+    })
+
+    const rawCorrect = (it.type === 'sba' || it.type === 'ktype')
+      ? [it.correct?.[0]]
+      : (it.correct || [])
+    const correct = rawCorrect.map(k => keyMap[k]).filter(Boolean)
+
+    return { ...it, options, correct }
+  })
 }
 
 export function isCorrect(item, selectedKeys) {
