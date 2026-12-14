@@ -2,49 +2,59 @@
 
 import React, { useEffect, useRef, useState } from 'react'
 
-// ─── Face IDs from https://app.simli.com → Faces ─────────────────────────────
-// Assign each patient a face that matches their age/sex/ethnicity.
-// Add new Simli face IDs here as they are created.
+// ─── Face IDs from https://docs.simli.com (Trinity-2 Standard Presets) ───────
+// Legacy Trinity-1 face IDs (e.g. 6ebf0aa7..., 0c2b8b04...) return HTTP 410 Gone.
+// Active fallback defaults ('14c60d62...' Anna / 'cace3ef7...') are tried on /api/simli-token if any preset expires.
 
-const FACE_OLD_LADY    = '0c2b8b04-5274-41f1-a21c-d5c98322efa9'
-const FACE_OLD_MAN     = '6ebf0aa7-6fed-443d-a4c6-fd1e3080b215'
-const FACE_MID_MAN     = 'dd10cb5a-d31d-4f12-b69f-6db3383c006e'  // middle-aged white man
-const FACE_ASIAN_MAN   = '7e74d6e7-d559-4394-bd56-4923a3ab75ad'  // older Asian man
-const FACE_WHITE_WOMAN = '5fc23ea5-8175-4a82-aaaf-cdd8c88543dc'  // white woman
-const FACE_HISP_WOMAN  = 'd2a5c7c6-fed9-4f55-bcb3-062f7cd20103'  // Hispanic woman
-const FACE_BLACK_WOMAN = 'b9e5fba3-071a-4e35-896e-211c4d6eaa7b'  // older Black woman
-const FACE_DEFAULT     = 'cace3ef7-a4c4-425d-a8cf-a5358eb0c427'  // fallback
+const FACE_OLD_LADY    = '1d032d8b-0cff-4156-9f0d-f001f0738d9c'  // Margaret
+const FACE_OLD_MAN     = 'c1cf7312-5b70-454b-a3c2-a0b0b7e32caf'  // Fred
+const FACE_MID_MAN     = '9fcd5739-bf66-49a5-b525-d02d7f0bc2fc'  // Hank
+const FACE_ASIAN_MAN   = '03ce3ee8-db97-4150-a333-8f643d48fee9'  // Daniel
+const FACE_WHITE_WOMAN = '14c60d62-6ebf-424d-b626-1f4f91c33b04'  // Anna (Simli default)
+const FACE_HISP_WOMAN  = '80459b57-2d66-4ca7-8682-59e1c649bc53'  // Elena
+const FACE_BLACK_WOMAN = '66d1f5af-9b9b-49e2-a97f-6f5f3d59a2d5'  // Tina
+const FACE_DEFAULT     = 'cace3ef7-a4c4-425d-a8cf-a5358eb0c427'  // verified fallback
 
 const FACE_MAP = {
   // Week 1
-  'james wilson':       FACE_OLD_MAN,       // 62 M White
-  'linda martinez':     FACE_OLD_LADY,       // 68 F Hispanic/Latina
+  'maria gonzalez':       FACE_DEFAULT,      // 60s F Hispanic (verified active)
+  'james wilson':         FACE_OLD_MAN,      // 62 M White
+  'linda martinez':       FACE_OLD_LADY,     // 68 F Hispanic/Latina
 
   // Week 2
-  'michael turner':     FACE_MID_MAN,        // 58 M White
-  'angela rodriguez':   FACE_OLD_LADY,       // 66 F Hispanic
-  'david chen':         FACE_ASIAN_MAN,      // 62 M Asian
+  'michael turner':       FACE_MID_MAN,      // 58 M White
+  'angela rodriguez':     FACE_OLD_LADY,     // 66 F Hispanic
+  'david chen':           FACE_ASIAN_MAN,    // 62 M Asian
 
   // Week 3
-  'sarah thompson':     FACE_WHITE_WOMAN,    // 34 F White
+  'sarah thompson':       FACE_WHITE_WOMAN,  // 34 F White
   'robert "bob" jenkins': FACE_OLD_MAN,      // 67 M White
-  'robert jenkins':     FACE_OLD_MAN,        // 76 M White (W4)
-  'maria thompson':     FACE_OLD_LADY,       // 69 F Hispanic
+  'bob jenkins':          FACE_OLD_MAN,      // 67 M White
+  'robert jenkins':       FACE_OLD_MAN,      // 76 M White (W4)
+  'maria thompson':       FACE_OLD_LADY,     // 69 F Hispanic
 
   // Week 4
-  'michael thompson':   FACE_MID_MAN,        // 58 M White
-  'angela brooks':      FACE_BLACK_WOMAN,    // 64 F Black
+  'michael thompson':     FACE_MID_MAN,      // 58 M White
+  'angela brooks':        FACE_BLACK_WOMAN,  // 64 F Black
 
   // Week 5
-  'sarah mitchell':     FACE_WHITE_WOMAN,    // 29 F White
-  'jessica ramirez':    FACE_HISP_WOMAN,     // 42 F Hispanic
-  'david carter':       FACE_MID_MAN,        // 51 M White
+  'sarah mitchell':       FACE_WHITE_WOMAN,  // 54 F White
+  'jessica ramirez':      FACE_HISP_WOMAN,   // 42 F Hispanic
+  'david carter':         FACE_MID_MAN,      // 51 M White
 }
 const DEFAULT_FACE = FACE_DEFAULT
 
 function getFaceId(patientName) {
   if (!patientName) return DEFAULT_FACE
   return FACE_MAP[patientName.toLowerCase()] ?? DEFAULT_FACE
+}
+
+function getFallbackFaceIds(patientName, faceId) {
+  const isMale = [FACE_OLD_MAN, FACE_MID_MAN, FACE_ASIAN_MAN].includes(faceId) ||
+    /james|michael|david|robert|bob/i.test(patientName || '')
+  return isMale
+    ? [FACE_MID_MAN, FACE_OLD_MAN, FACE_DEFAULT, FACE_WHITE_WOMAN]
+    : [FACE_WHITE_WOMAN, FACE_OLD_LADY, FACE_DEFAULT]
 }
 
 // ─── Decode MP3 ArrayBuffer → mono Uint8Array of Int16 PCM at 16 kHz ─────────
@@ -123,7 +133,10 @@ export function SimliAvatar({ patientName, isSpeaking, onReady, onError, onMount
         const tokenRes = await fetch('/api/simli-token', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ faceId }),
+          body: JSON.stringify({
+            faceId,
+            fallbackFaceIds: getFallbackFaceIds(patientName, faceId),
+          }),
         })
         const tokenData = await tokenRes.json().catch(() => ({}))
         if (!tokenRes.ok || !tokenData?.session_token) {
