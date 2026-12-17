@@ -53,7 +53,7 @@ export async function middleware(request) {
       .eq('id', user.id)
       .single()
 
-    if (!profile || !['internal_admin', 'developer'].includes(profile.role)) {
+    if (!profile || !['internal_admin', 'developer', 'school_admin'].includes(profile.role)) {
       const url = request.nextUrl.clone()
       url.pathname = '/app'
       return NextResponse.redirect(url)

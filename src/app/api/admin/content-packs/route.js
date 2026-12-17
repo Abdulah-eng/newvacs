@@ -16,7 +16,7 @@ export async function POST(request) {
     .eq('id', user.id)
     .single()
 
-  if (profile?.role !== 'admin') {
+  if (!profile || !['internal_admin', 'developer', 'school_admin', 'content_reviewer'].includes(profile.role)) {
     return NextResponse.json({ error: 'Forbidden. Admin access required.' }, { status: 403 })
   }
 

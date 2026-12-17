@@ -3,6 +3,8 @@ import { createClient } from '../../../../lib/supabase/server'
 import { callJsonLlm } from '../../../../lib/ai/client'
 import { buildSoapGradingPrompt } from '../../../../lib/ai/prompts'
 import granularRubrics from '../../../../data/granular_rubrics.json'
+import { persistGradedSoapAttempt } from '../../../../lib/db/soapServer'
+import { resolveCaseMeta } from '../../../../lib/caseCatalog'
 
 // Maximum rubric items to send in a single LLM call.
 // At 70 items per chunk the JSON output stays well within the model's safe
@@ -50,6 +52,7 @@ export async function POST(request) {
   try {
     const body = await request.json()
     const {
+      caseId,
       studentSoap,
       goldSoap,
       transcript,
@@ -59,8 +62,8 @@ export async function POST(request) {
       visitDay
     } = body
 
-    const letter = getPatientLetter(patientName, weekId)
-    const key = `Week${weekId}_Patient_${letter}_${visitDay}`
+    const meta = resolveCaseMeta({ caseId, weekNumber: weekId, patientName, visitDay })
+    const key = meta.rubricKey || `Week${meta.weekNumber}_Patient_${getPatientLetter(patientName, meta.weekNumber)}_${meta.dayLabel || visitDay}`
     const granularRubric = granularRubrics[key]
 
     if (!granularRubric) {
@@ -132,10 +135,34 @@ export async function POST(request) {
       improvement_guidance: result.improvement_guidance || '',
       missed_items: missedItems,
       itemized_deductions: result.itemized_deductions || [],
-      unsafe_flags: sanitizedUnsafeFlags
+      unsafe_flags: sanitizedUnsafeFlags,
+      rubric_key: key,
     }
 
-    return NextResponse.json(formattedResult)
+    let submissionMeta = null
+    let persistWarning = null
+    try {
+      const persisted = await persistGradedSoapAttempt({
+        userId: user.id,
+        caseId: meta.caseId,
+        weekNumber: meta.weekNumber,
+        patientName,
+        visitDay: meta.visitDay,
+        studentSoap,
+        formattedResult,
+        granularRubric,
+      })
+      submissionMeta = persisted.meta
+    } catch (persistErr) {
+      console.error('Failed to persist graded SOAP submission to Supabase:', persistErr)
+      persistWarning = persistErr.message
+    }
+
+    return NextResponse.json({
+      ...formattedResult,
+      submission_meta: submissionMeta,
+      persist_warning: persistWarning,
+    })
   } catch (error) {
     console.error('SOAP grading AI error:', error)
     return NextResponse.json({ error: error.message || 'Failed to grade SOAP note' }, { status: 500 })

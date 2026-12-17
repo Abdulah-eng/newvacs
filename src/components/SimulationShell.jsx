@@ -92,7 +92,19 @@ function SimulationShellInner({ caseData, onExit }) {
   const togglePlan = (key) => update(s => ({ ...s, planSelections: { ...s.planSelections, [key]: !s.planSelections[key] }, __progress: { ...s.__progress, plan: true } }))
   const setPlanText = (key, val) => update(s => ({ ...s, planFreetext: { ...s.planFreetext, [key]: val }, __progress: { ...s.__progress, plan: true } }))
   const setSoap = (key, val) => update(s => ({ ...s, soap: { ...s.soap, [key]: val }, __progress: { ...s.__progress, soap: true } }))
-  const markGraded = (pct) => update(s => ({ ...s, graded: true, soapScore: typeof pct === 'number' ? pct : s.soapScore, __progress: { ...s.__progress, soap: true } }))
+  const markGraded = (gradeResult) => update(s => {
+    const isObj = gradeResult && typeof gradeResult === 'object'
+    const score = isObj ? gradeResult.total_score : gradeResult
+    return {
+      ...s,
+      graded: true,
+      resubmitting: false,
+      soapScore: typeof score === 'number' ? score : s.soapScore,
+      soapFeedback: isObj ? gradeResult : s.soapFeedback,
+      soapMeta: isObj && gradeResult.submission_meta ? gradeResult.submission_meta : s.soapMeta,
+      __progress: { ...s.__progress, soap: true },
+    }
+  })
   const markCounseling = () => markProgress('counseling')
   const unlockPreceptor = () => update(s => ({ ...s, preceptorUnlocked: true }))
 

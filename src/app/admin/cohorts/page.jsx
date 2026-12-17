@@ -1,4 +1,5 @@
 import React from 'react'
+import Link from 'next/link'
 import { createClient } from '../../../lib/supabase/server'
 import { Users, Calendar } from 'lucide-react'
 import { AdminCohortsClient, CohortRowActions } from '../../../components/admin/AdminCohortsClient'
@@ -55,7 +56,9 @@ export default async function AdminCohortsPage() {
                 {cohorts.map((cohort) => (
                   <tr key={cohort.id} className="hover:bg-slate-50/50 transition">
                     <td className="px-6 py-4">
-                      <div className="font-semibold text-slate-800">{cohort.cohort_name}</div>
+                      <Link href={`/admin/cohorts/${cohort.id}`} className="font-semibold text-navy hover:text-teal transition">
+                        {cohort.cohort_name}
+                      </Link>
                       <div className="text-[12px] text-slate-400 mt-0.5 font-mono">{cohort.id.substring(0, 8)}</div>
                     </td>
                     <td className="px-6 py-4">
@@ -82,7 +85,15 @@ export default async function AdminCohortsPage() {
                       </div>
                     </td>
                     <td className="px-6 py-4 text-right">
-                      <CohortRowActions cohort={cohort} />
+                      <div className="inline-flex items-center gap-2">
+                        <Link
+                          href={`/admin/cohorts/${cohort.id}`}
+                          className="rounded-lg border border-slate-200 px-3 py-1.5 text-[12px] font-semibold text-navy hover:bg-navy hover:text-white transition"
+                        >
+                          Dashboard →
+                        </Link>
+                        <CohortRowActions cohort={cohort} />
+                      </div>
                     </td>
                   </tr>
                 ))}

@@ -2,7 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { createClient } from '../../lib/supabase/server'
-import { Activity, LayoutDashboard, Users, UserPlus, BookOpen, LogOut, RefreshCw } from 'lucide-react'
+import { Activity, LayoutDashboard, Users, UserPlus, BookOpen, LogOut, ClipboardList } from 'lucide-react'
 import { AdminRefreshButton } from '../../components/admin/AdminRefreshButton'
 
 export const metadata = {
@@ -44,6 +44,7 @@ export default async function AdminLayout({ children }) {
           <NavLink href="/admin" icon={LayoutDashboard} label="Dashboard" exact />
           <NavLink href="/admin/cohorts" icon={Users} label="Cohorts" />
           <NavLink href="/admin/students" icon={UserPlus} label="Students" />
+          <NavLink href="/admin/submissions" icon={ClipboardList} label="SOAP Repository" />
           <NavLink href="/admin/curriculum" icon={BookOpen} label="Curriculum" />
         </nav>
 

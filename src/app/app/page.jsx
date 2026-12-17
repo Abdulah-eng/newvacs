@@ -3,22 +3,24 @@ import React, { useState, useEffect } from 'react'
 import CourseHome from '../../components/CourseHome'
 import ModuleShell from '../../components/week1/ModuleShell'
 import CapstoneShell from '../../components/capstone/CapstoneShell'
+import StudentGradeBook from '../../components/StudentGradeBook'
 import { getWeek } from '../../data/weeks'
 import { saveCaseState } from '../../lib/storage'
-import { hydrateFromSupabase } from '../../lib/storage-sync'
+import { hydrateAllWeeks } from '../../lib/storage-sync'
 import { useRouter } from 'next/navigation'
 import { createClient } from '../../lib/supabase/client'
 
 export default function AppShell() {
   const router = useRouter()
-  const [view, setView] = useState('course') // 'course' | 'module'
+  const [view, setView] = useState('course') // 'course' | 'module' | 'gradebook'
   const [weekId, setWeekId] = useState('week1')
+  const [initialCaseId, setInitialCaseId] = useState(null)
   const [demo, setDemo] = useState(false)
   const [hydrating, setHydrating] = useState(true)
 
   useEffect(() => {
     async function init() {
-      await hydrateFromSupabase('week1')
+      await hydrateAllWeeks()
       setHydrating(false)
     }
     init()
@@ -48,13 +50,26 @@ export default function AppShell() {
     )
   }
 
+  if (view === 'gradebook') {
+    return (
+      <StudentGradeBook
+        onBack={() => setView('course')}
+        onOpenCase={(wkId, cId) => {
+          setWeekId(wkId)
+          setInitialCaseId(cId)
+          setView('module')
+        }}
+      />
+    )
+  }
+
   if (view === 'module') {
     const currentWeek = getWeek(weekId)
     if (currentWeek.type === 'capstone') {
       return (
         <CapstoneShell
           week={currentWeek}
-          onExit={() => setView('course')}
+          onExit={() => { setInitialCaseId(null); setView('course') }}
         />
       )
     }
@@ -63,8 +78,10 @@ export default function AppShell() {
       <ModuleShell
         week={currentWeek}
         demo={demo}
+        initialCaseId={initialCaseId}
         onToggleDemo={toggleDemo}
-        onExit={() => setView('course')}
+        onOpenGradeBook={() => { setInitialCaseId(null); setView('gradebook') }}
+        onExit={() => { setInitialCaseId(null); setView('course') }}
       />
     )
   }
@@ -73,7 +90,8 @@ export default function AppShell() {
     <CourseHome
       demo={demo}
       onToggleDemo={toggleDemo}
-      onOpenWeek={(id) => { setWeekId(id); setView('module') }}
+      onOpenWeek={(id) => { setWeekId(id); setInitialCaseId(null); setView('module') }}
+      onOpenGradeBook={() => setView('gradebook')}
       onExit={handleSignOut}
     />
   )

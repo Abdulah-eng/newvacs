@@ -43,7 +43,7 @@ export default async function StudentProgressPage({ params }) {
   ] = await Promise.all([
     supabase.from('student_week_progress').select('*').eq('user_id', studentId),
     supabase.from('quiz_attempts').select('week_id, score, passed, attempt_number').eq('user_id', studentId),
-    supabase.from('soap_submissions').select('id, week_id, visit_day, soap_grades(total_score)').eq('user_id', studentId),
+    supabase.from('soap_submissions').select('id, week_id, visit_day, attempt_number, soap_grades(total_score)').eq('user_id', studentId),
     supabase.from('journal_club_submissions').select('id, week_id, journal_club_grades(total_score)').eq('user_id', studentId)
   ])
 
@@ -58,12 +58,18 @@ export default async function StudentProgressPage({ params }) {
       : null
 
     const soaps = soapData?.filter(s => s.week_id === weekId) || []
-    const getSoapScore = (day) => {
-      const sub = soaps.find(s => s.visit_day === day)
+    const getSoapEntry = (day) => {
+      const matching = soaps
+        .filter(s => s.visit_day === day)
+        .sort((a, b) => (Number(b.attempt_number) || 1) - (Number(a.attempt_number) || 1))
+      const sub = matching[0]
       if (!sub) return null
-      // soap_grades is an array or object depending on relation (one-to-one is object usually, but let's handle array too)
       const grades = Array.isArray(sub.soap_grades) ? sub.soap_grades[0] : sub.soap_grades
-      return grades?.total_score ?? 'Pending Grade'
+      return {
+        id: sub.id,
+        attempt: sub.attempt_number || 1,
+        score: grades?.total_score ?? 'Pending Grade',
+      }
     }
 
     const journal = journalData?.find(j => j.week_id === weekId)
@@ -72,7 +78,7 @@ export default async function StudentProgressPage({ params }) {
       : journal?.journal_club_grades
     const journalScore = journalGrade?.total_score ?? (journal ? 'Pending Grade' : null)
 
-    return { swp, bestQuiz, attempts: quizzes.length, soaps: { tue: getSoapScore('tue'), wed: getSoapScore('wed'), thu: getSoapScore('thu') }, journalScore }
+    return { swp, bestQuiz, attempts: quizzes.length, soaps: { tue: getSoapEntry('tue'), wed: getSoapEntry('wed'), thu: getSoapEntry('thu') }, journalScore }
   }
 
   const cohorts = student.cohort_members.map(m => m.cohort?.cohort_name).filter(Boolean)
@@ -145,7 +151,7 @@ export default async function StudentProgressPage({ params }) {
                 <div className="space-y-2">
                   <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Tuesday SOAP</h4>
                   {soaps.tue !== null ? (
-                    <ScoreCard score={soaps.tue} />
+                    <ScoreCard score={soaps.tue.score} href={`/admin/submissions/${soaps.tue.id}`} attempt={soaps.tue.attempt} />
                   ) : (
                     <EmptyState status={swp?.tue_status} />
                   )}
@@ -155,7 +161,7 @@ export default async function StudentProgressPage({ params }) {
                 <div className="space-y-2">
                   <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Wednesday SOAP</h4>
                   {soaps.wed !== null ? (
-                    <ScoreCard score={soaps.wed} />
+                    <ScoreCard score={soaps.wed.score} href={`/admin/submissions/${soaps.wed.id}`} attempt={soaps.wed.attempt} />
                   ) : (
                     <EmptyState status={swp?.wed_status} />
                   )}
@@ -165,7 +171,7 @@ export default async function StudentProgressPage({ params }) {
                 <div className="space-y-2">
                   <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Thursday SOAP</h4>
                   {soaps.thu !== null ? (
-                    <ScoreCard score={soaps.thu} />
+                    <ScoreCard score={soaps.thu.score} href={`/admin/submissions/${soaps.thu.id}`} attempt={soaps.thu.attempt} />
                   ) : (
                     <EmptyState status={swp?.thu_status} />
                   )}
@@ -196,24 +202,26 @@ export default async function StudentProgressPage({ params }) {
   )
 }
 
-function ScoreCard({ score }) {
-  if (score === 'Pending Grade') {
-    return (
-      <div className="bg-amber-50 rounded-xl p-3 border border-amber-100 flex items-center gap-2 text-amber-700">
-        <Activity size={16} />
-        <span className="text-[13px] font-semibold">Grading...</span>
+function ScoreCard({ score, href, attempt }) {
+  const inner = score === 'Pending Grade' ? (
+    <div className="bg-amber-50 rounded-xl p-3 border border-amber-100 flex items-center gap-2 text-amber-700 hover:border-amber-300 transition">
+      <Activity size={16} />
+      <span className="text-[13px] font-semibold">Pending / View</span>
+    </div>
+  ) : (
+    <div className="bg-slate-50 rounded-xl p-3 border border-slate-100 hover:border-teal transition">
+      <div className="flex items-end justify-between gap-1 mb-1">
+        <div>
+          <span className="text-2xl font-bold text-navy">{score}</span>
+          <span className="text-sm font-medium text-slate-400"> / 100</span>
+        </div>
+        {attempt > 1 && <span className="text-[11px] font-semibold text-teal">Attempt #{attempt}</span>}
       </div>
-    )
-  }
-
-  return (
-    <div className="bg-slate-50 rounded-xl p-3 border border-slate-100">
-      <div className="flex items-end gap-1 mb-1">
-        <span className="text-2xl font-bold text-navy">{score}</span>
-        <span className="text-sm font-medium text-slate-400 mb-1">/ 100</span>
-      </div>
+      {href && <p className="text-[11px] font-semibold text-teal">View full record →</p>}
     </div>
   )
+
+  return href ? <Link href={href} className="block">{inner}</Link> : inner
 }
 
 function EmptyState({ status }) {

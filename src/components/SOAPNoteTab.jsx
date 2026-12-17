@@ -1,12 +1,11 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { SectionTitle } from './ui'
 import { generateSoapDraft } from '../lib/soapGenerator'
-import { gradeSoap, gradeBand } from '../lib/grader'
-import { GRADING_RUBRICS } from '../data/cases'
+import { gradeBand } from '../lib/grader'
 import granularRubrics from '../data/granular_rubrics.json'
 import {
-  Wand2, Copy, Check, AlertTriangle, GraduationCap, CheckCircle2, Circle,
-  TrendingUp, ShieldAlert, Lightbulb, ListChecks, ChevronDown, ChevronRight, ShieldCheck, FileDown
+  Wand2, Copy, Check, AlertTriangle, GraduationCap, Circle,
+  TrendingUp, ShieldAlert, Lightbulb, ListChecks, ChevronDown, ChevronRight, ShieldCheck, FileDown, RotateCcw
 } from 'lucide-react'
 
 const SECTIONS = [
@@ -31,9 +30,16 @@ const NAME_TO_LETTER = {
 
 export function SOAPNoteTab({ c, state, soap, onChange, onGraded }) {
   const [loading, setLoading] = useState(false)
-  const [result, setResult] = useState(null)
+  const [result, setResult] = useState(() => state?.soapFeedback || null)
+  const [resubmitting, setResubmitting] = useState(false)
   const [copied, setCopied] = useState(false)
   const [showRubric, setShowRubric] = useState(false)
+
+  useEffect(() => {
+    if (state?.soapFeedback && !result) {
+      setResult(state.soapFeedback)
+    }
+  }, [state?.soapFeedback, result])
 
   function generate() {
     const draft = generateSoapDraft(c, state)
@@ -57,26 +63,35 @@ export function SOAPNoteTab({ c, state, soap, onChange, onGraded }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          caseId: c.id,
           studentSoap: soap,
           goldSoap: c.PRECEPTOR.plan, // using preceptor plan as gold standard
           transcript: state.chat || [],
           hiddenInfoLog: state.discovered || {},
           weekId: c.ENCOUNTER.week.split(' ')[1], // e.g. "Week 1 — Tuesday" -> "1"
           patientName: c.PATIENT.name,
-          visitDay: c.ENCOUNTER.day
+          visitDay: c.ENCOUNTER.day,
+          isResubmission: Boolean(state.graded),
         })
       })
-      
+
       const gradeResult = await res.json()
+      if (!res.ok) {
+        throw new Error(gradeResult.error || 'Failed to grade SOAP note')
+      }
       setResult(gradeResult)
-      onGraded?.(gradeResult.total_score)
+      setResubmitting(false)
+      onGraded?.(gradeResult)
     } catch (err) {
       console.error('Failed to grade SOAP:', err)
-      alert("Failed to reach the AI grader. Please check your connection and try again.")
+      alert(err.message || "Failed to reach the AI grader. Please check your connection and try again.")
     } finally {
       setLoading(false)
     }
   }
+
+  const currentAttempt = result?.submission_meta?.attempt_number || state?.soapMeta?.attempt_number || (state?.graded ? 1 : 0)
+  const canGrade = !loading && (!state.graded || resubmitting)
 
   return (
     <div>
@@ -87,17 +102,24 @@ export function SOAPNoteTab({ c, state, soap, onChange, onGraded }) {
           className="inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2 text-[13px] font-semibold text-white hover:bg-navydark transition">
           <Wand2 size={15} /> Generate Draft from Inputs
         </button>
-        <button onClick={grade} disabled={loading || state.graded}
-          className="inline-flex items-center gap-2 rounded-lg bg-teal px-4 py-2 text-[13px] font-semibold text-white hover:bg-teal/90 disabled:opacity-60 disabled:cursor-not-allowed transition">
-          {loading ? (
-            <span className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full border-2 border-white/30 border-t-white animate-spin" />
-              Grading…
-            </span>
-          ) : (
-            <><GraduationCap size={15} /> {state.graded ? 'Already Graded' : 'Grade Against Model SOAP'}</>
-          )}
-        </button>
+        {canGrade ? (
+          <button onClick={grade} disabled={loading}
+            className="inline-flex items-center gap-2 rounded-lg bg-teal px-4 py-2 text-[13px] font-semibold text-white hover:bg-teal/90 disabled:opacity-60 disabled:cursor-not-allowed transition">
+            {loading ? (
+              <span className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+                Grading…
+              </span>
+            ) : (
+              <><GraduationCap size={15} /> {resubmitting ? `Submit Resubmission (Attempt ${currentAttempt + 1})` : 'Grade Against Model SOAP'}</>
+            )}
+          </button>
+        ) : (
+          <button onClick={() => setResubmitting(true)}
+            className="inline-flex items-center gap-2 rounded-lg bg-teal/90 px-4 py-2 text-[13px] font-semibold text-white hover:bg-teal transition">
+            <RotateCcw size={15} /> Revise &amp; Resubmit (Attempt {currentAttempt + 1})
+          </button>
+        )}
         <button onClick={copyAll}
           className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-[13px] font-semibold text-slate-700 hover:bg-slate-50 transition">
           {copied ? <><Check size={15} className="text-teal" /> Copied</> : <><Copy size={15} /> Copy note</>}

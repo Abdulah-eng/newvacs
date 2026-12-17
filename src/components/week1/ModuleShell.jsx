@@ -17,11 +17,11 @@ function initialDay(week) {
   return (unlocked[unlocked.length - 1] || week.days[0]).key
 }
 
-export default function ModuleShell({ week, demo, onToggleDemo, onExit }) {
+export default function ModuleShell({ week, demo, initialCaseId = null, onToggleDemo, onOpenGradeBook, onExit }) {
   setDemoMode(demo) // reflect course-level demo into this week's gate logic before any gate reads
   const { module, state } = week
   const [day, setDay] = useState(() => initialDay(week))
-  const [caseId, setCaseId] = useState(null)
+  const [caseId, setCaseId] = useState(initialCaseId)
   const [journalOpen, setJournalOpen] = useState(false)
   const [debriefOpen, setDebriefOpen] = useState(false)
   const [showSummary, setShowSummary] = useState(false)
@@ -61,6 +61,12 @@ export default function ModuleShell({ week, demo, onToggleDemo, onExit }) {
               <p className="text-[12px] text-slate-300">{module.subtitle}</p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
+              {onOpenGradeBook && (
+                <button onClick={onOpenGradeBook}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-2 text-[12px] font-semibold text-white hover:bg-white/20 transition">
+                  <Award size={14} /> Grade Book
+                </button>
+              )}
               <button onClick={onToggleDemo} title="Demo bypass: unlock all days and patients without completing gates"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[12px] font-semibold transition ring-1 ${
                   demo ? 'bg-teal text-white ring-teal/40' : 'bg-white/10 text-slate-200 ring-white/15 hover:bg-white/20'}`}>

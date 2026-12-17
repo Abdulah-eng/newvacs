@@ -1,6 +1,6 @@
 import React from 'react'
 import { createClient } from '../../lib/supabase/server'
-import { Users, BookOpen, GraduationCap, ArrowRight } from 'lucide-react'
+import { Users, BookOpen, GraduationCap, ArrowRight, ClipboardList, Download } from 'lucide-react'
 import Link from 'next/link'
 
 export default async function AdminDashboard() {
@@ -10,11 +10,13 @@ export default async function AdminDashboard() {
   const [
     { count: studentsCount },
     { count: cohortsCount },
-    { count: weeksCount }
+    { count: weeksCount },
+    { count: submissionsCount }
   ] = await Promise.all([
     supabase.from('profiles').select('*', { count: 'exact', head: true }).eq('role', 'student'),
     supabase.from('cohorts').select('*', { count: 'exact', head: true }).eq('status', 'active'),
-    supabase.from('weeks').select('*', { count: 'exact', head: true })
+    supabase.from('weeks').select('*', { count: 'exact', head: true }),
+    supabase.from('soap_submissions').select('*', { count: 'exact', head: true })
   ])
 
   return (
@@ -25,9 +27,10 @@ export default async function AdminDashboard() {
       </div>
 
       {/* Stats Grid */}
-      <div className="grid sm:grid-cols-3 gap-6 mb-10">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
         <StatCard title="Active Students" value={studentsCount || 0} icon={Users} color="bg-teal" href="/admin/students" />
         <StatCard title="Active Cohorts" value={cohortsCount || 0} icon={GraduationCap} color="bg-navy" href="/admin/cohorts" />
+        <StatCard title="SOAP Submissions" value={submissionsCount || 0} icon={ClipboardList} color="bg-emerald-600" href="/admin/submissions" />
         <StatCard title="Total Weeks" value={weeksCount || 0} icon={BookOpen} color="bg-indigo-600" href="/admin/curriculum" />
       </div>
 
@@ -36,9 +39,17 @@ export default async function AdminDashboard() {
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
           <h2 className="font-head text-xl text-navy mb-4">Quick Actions</h2>
           <div className="space-y-3">
-            <ActionLink href="/admin/cohorts" title="Manage Cohorts" desc="Create and edit student groups" />
+            <ActionLink href="/admin/submissions" title="SOAP Repository" desc="Search, filter, and inspect full SOAP notes, rubrics, and feedback" />
+            <ActionLink href="/admin/cohorts" title="Cohort Dashboards" desc="View cohort averages, weekly trends, missing work, and support flags" />
             <ActionLink href="/admin/students" title="Invite Students" desc="Send email invitations to new students" />
             <ActionLink href="/admin/curriculum" title="View Curriculum" desc="Manage disease states and weekly content" />
+            <a href="/api/admin/export" className="group flex items-center justify-between p-3 rounded-xl border border-slate-100 hover:border-teal/30 hover:bg-teal/5 transition">
+              <div>
+                <h3 className="font-semibold text-sm text-slate-800 group-hover:text-teal transition">Export Grades &amp; Feedback Spreadsheet</h3>
+                <p className="text-[12px] text-slate-500">Download CSV of all cohort SOAP grades, rubrics, and feedback</p>
+              </div>
+              <Download size={16} className="text-slate-300 group-hover:text-teal transition" />
+            </a>
           </div>
         </div>
 

@@ -74,7 +74,7 @@ function WeekCard({ week, locked, onOpen }) {
   )
 }
 
-export default function CourseHome({ demo, onToggleDemo, onOpenWeek, onExit }) {
+export default function CourseHome({ demo, onToggleDemo, onOpenWeek, onOpenGradeBook, onExit }) {
   const week1Done = WEEK1.state.weekComplete()
   const lockedFor = (week) => week.index > 1 && !week1Done && !demo
 
@@ -91,6 +91,12 @@ export default function CourseHome({ demo, onToggleDemo, onOpenWeek, onExit }) {
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-2">
+              {onOpenGradeBook && (
+                <button onClick={onOpenGradeBook} title="View your SOAP submissions, grades, rubric deductions, and feedback"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-teal px-3 py-2 text-[12px] font-semibold text-white hover:bg-teal/90 transition">
+                  <GraduationCap size={14} /> My Grade Book
+                </button>
+              )}
               <button onClick={onToggleDemo} title="Demo bypass: unlock all weeks, days, and patients without completing gates"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[12px] font-semibold transition ring-1 ${
                   demo ? 'bg-teal text-white ring-teal/40' : 'bg-white/10 text-slate-200 ring-white/15 hover:bg-white/20'}`}>
