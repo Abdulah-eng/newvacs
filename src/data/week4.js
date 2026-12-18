@@ -64,6 +64,7 @@ export const AZALEA_JOURNAL = {
   subtitle: "Can We Prevent Stroke Without Increasing Bleeding? — The AZALEA-TIMI 71 Trial",
   description: "Evaluate the AZALEA-TIMI 71 trial and apply it to Week 4 patients. The pedagogical payoff: understanding that Factor XI inhibition may fundamentally change the bleeding-efficacy tradeoff in anticoagulation, and recognizing which patients face the greatest barrier of bleeding-related anticoagulation discontinuation.",
   citation: "Piccini JP, Patel MR, Mahaffey KW, et al. Abelacimab versus Rivaroxaban in Patients with Atrial Fibrillation. N Engl J Med. 2024;391:105-116.",
+  articleUrl: "https://www.nejm.org/doi/full/10.1056/NEJMoa2406674",
   trial: {
     name: "AZALEA-TIMI 71",
     facts: [

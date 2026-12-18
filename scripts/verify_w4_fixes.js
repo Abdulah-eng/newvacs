@@ -19,7 +19,7 @@ const aiClient = fs.readFileSync(path.join(__dirname, '../src/lib/ai/client.js')
 const interviewTab = fs.readFileSync(path.join(__dirname, '../src/components/PatientInterviewTab.jsx'), 'utf8');
 
 let passed = 0;
-let total = 51;
+let total = 54;
 
 // 1. MT-TUE-01: 2A.5 full credit accepts SpO2 98% with or without room air
 try {
@@ -95,7 +95,7 @@ try {
   const c = patientsW4.W4_CASES.find(x => x.id === 'w4-michael_t4-thu');
   const trend = c.OBJECTIVE_EXTRA.find(x => x.label === 'Objective Trend & Home Vitals');
   assert(trend.value.includes('baseline BNP 320 pg/mL') && trend.value.includes('previous NT-proBNP 165 pg/mL'));
-  assert(prompts.includes('biomarkers (3A.6)'));
+  assert(prompts.includes('biomarkers (2B.8, 2B.9, 2B.10, 2C.2, 3A.6)'));
   console.log('✅ MT-THU-03: 3A.6 credits NT-proBNP 165->92 same-assay trend and distinguishes baseline BNP 320');
   passed++;
 } catch (e) { console.error('❌ MT-THU-03 failed:', e.message); }
@@ -622,6 +622,51 @@ try {
   console.log('✅ W4-ALL-W4-RUBRICS-AUDIT: Stale Week 4 rubric strings cleaned and 1B.17 explicit');
   passed++;
 } catch (e) { console.error('❌ W4-ALL-W4-RUBRICS-AUDIT failed:', e.message); }
+
+// 45. W4-RETEST-R5-BNP-NTPROBNP: MT Tue/Wed/Thu Labs explicitly state BNP vs NT-proBNP cannot be compared numerically & Thu rubric updated
+try {
+  const mtTue = patientsW4.W4_CASES.find(c => c.id === 'w4-michael_t4-tue');
+  const mtWed = patientsW4.W4_CASES.find(c => c.id === 'w4-michael_t4-wed');
+  const mtThu = patientsW4.W4_CASES.find(c => c.id === 'w4-michael_t4-thu');
+  const tueBnp = mtTue.LABS.find(l => l.label === 'BNP');
+  const wedNt = mtWed.LABS.find(l => l.label === 'NT-proBNP');
+  const thuNt = mtThu.LABS.find(l => l.label === 'NT-proBNP');
+  assert(tueBnp && tueBnp.note && tueBnp.note.includes('cannot be compared numerically'));
+  assert(wedNt && wedNt.note && wedNt.note.includes('cannot be compared numerically'));
+  assert(thuNt && thuNt.note && thuNt.note.includes('cannot be compared numerically'));
+  const thuExtra = mtThu.OBJECTIVE_EXTRA[0].value;
+  assert(!thuExtra.includes('320 pg/mL →'), 'Thursday objective must not chain BNP 320 with arrow to NT-proBNP');
+  assert(!mtThu.ASSESSMENT_CARDS[0].questions[0].defaultAnswer.includes('baseline 320 pg/mL to previous 165'));
+  const rubThu = rubrics['Week4_Patient_A_Thursday'];
+  const r2B8 = rubThu.find(x => x.id === '2B.8');
+  const r2B9 = rubThu.find(x => x.id === '2B.9');
+  assert(r2B8.description.includes('NT-proBNP') && r2B9.description.includes('NT-proBNP'));
+  assert(prompts.includes("NEVER write 'NT-proBNP 320→165→92'"));
+  console.log('✅ W4-RETEST-R5-BNP-NTPROBNP: MT BNP vs NT-proBNP assay notes, Thu assessment/rubric, and prompt safeguard verified');
+  passed++;
+} catch (e) { console.error('❌ W4-RETEST-R5-BNP-NTPROBNP failed:', e.message); }
+
+// 46. W4-RETEST-R12-MT-WED: Prompts align MT Wednesday grading with all live AI-patient self-care disclosures
+try {
+  assert(prompts.includes('no major change in energy yet'));
+  assert(prompts.includes('without a regular walking/exercise routine yet'));
+  assert(prompts.includes('consistent daily medication adherence with zero missed doses'));
+  assert(prompts.includes('inconsistent daily weights, no home BP cuff yet, and no formal dietary salt intake changes yet'));
+  console.log('✅ W4-RETEST-R12-MT-WED: MT Wednesday grader prompts cover all live AI-patient self-care/adherence facts');
+  passed++;
+} catch (e) { console.error('❌ W4-RETEST-R12-MT-WED failed:', e.message); }
+
+// 47. W4-RETEST-MINOR-POLISH: PatientRail supports visit-specific cardTag and RJ Wednesday shows CHA2DS2-VASc breakdown
+try {
+  const patientRail = fs.readFileSync(path.join(__dirname, '../src/components/week1/PatientRail.jsx'), 'utf8');
+  const mtThu = patientsW4.W4_CASES.find(c => c.id === 'w4-michael_t4-thu');
+  const rjWed = patientsW4.W4_CASES.find(c => c.id === 'w4-robert_j4-wed');
+  assert(patientRail.includes('c?.ENCOUNTER?.cardTag || p.tag'));
+  assert(mtThu.ENCOUNTER.cardTag === 'HFrEF → HFimpEF');
+  assert(rjWed.PROBLEMS[0].detail.includes('HF +1, HTN +1, Age 76 +2, DM +1, CAD/Vascular +1'));
+  console.log('✅ W4-RETEST-MINOR-POLISH: MT follow-up cardTag progression & RJ Wednesday CHA2DS2-VASc components verified');
+  passed++;
+} catch (e) { console.error('❌ W4-RETEST-MINOR-POLISH failed:', e.message); }
 
 console.log('\n================================================================');
 console.log(`  Summary: ${passed} / ${total} tests passed!`);

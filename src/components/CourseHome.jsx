@@ -13,8 +13,8 @@ function WeekCard({ week, locked, onOpen }) {
     { icon: FlaskConical, label: 'Presentation', value: snap.complete ? 'Complete' : 'Pending' },
   ] : [
     { icon: GraduationCap, label: 'Monday quiz', value: snap.quizPassed ? `Passed · ${snap.quizBest}%` : (snap.quizBest ? `Best ${snap.quizBest}%` : 'Not started') },
-    { icon: Stethoscope, label: 'Clinic cases graded', value: `${snap.casesGraded} / ${snap.totalCases}` },
-    { icon: FlaskConical, label: 'Journal club', value: snap.journalDone ? 'Complete' : 'Pending' },
+    { icon: Stethoscope, label: 'Clinic cases graded', value: `${snap.casesGraded} / ${snap.totalCases}${snap.soapAvg != null ? ` · Avg ${snap.soapAvg}%` : ''}` },
+    { icon: FlaskConical, label: 'Journal club', value: snap.journalScore != null ? `${snap.journalScore}%` : (snap.journalDone ? 'Complete' : 'Pending') },
   ]
   return (
     <div className={`rounded-2xl border bg-white shadow-sm overflow-hidden transition ${locked ? 'border-slate-200 opacity-90' : 'border-slate-200 hover:shadow-md'}`}>

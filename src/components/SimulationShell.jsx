@@ -203,11 +203,11 @@ function SimulationShellInner({ caseData, onExit }) {
               </div>
               <div className="border-r border-white/15 px-5">
                 <p className="text-[11px] text-slate-400 font-bold tracking-wider uppercase">LAST SEEN</p>
-                <p className="text-[13px] text-white mt-1 font-medium">{P.lastSeen || '03/18/2026'}</p>
+                <p className="text-[13px] text-white mt-1 font-medium">{caseData.ENCOUNTER?.lastSeen || P.lastSeen || '03/18/2026'}</p>
               </div>
               <div className="pl-5">
                 <p className="text-[11px] text-slate-400 font-bold tracking-wider uppercase">NEXT APPT</p>
-                <p className="text-[13px] text-white mt-1 font-medium">{P.nextAppt || '06/30/2026 10:30'}</p>
+                <p className="text-[13px] text-white mt-1 font-medium">{caseData.ENCOUNTER?.nextAppt || P.nextAppt || '06/30/2026 10:30'}</p>
               </div>
             </div>
           </div>

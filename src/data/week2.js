@@ -47,7 +47,7 @@ export const GUIDELINE_REVIEW2 = {
     },
     {
       id: 'integration', title: 'Cardiorenal Integration', color: '7c3aed',
-      pdf: 'CKD___HLD_Integration_Guideline_Summary',
+      pdf: 'CKD___HLD_Integration_Guideline_Summary.pdf',
       points: [
         { label: 'CKD multiplies CV risk', text: 'Many CKD patients have a cardiovascular event before reaching kidney failure — reduce CV risk alongside kidney protection.' },
         { label: 'Albuminuria ≈ eGFR', text: 'Evaluate eGFR and UACR together; albuminuria marks both kidney-progression and cardiovascular risk.' },
@@ -66,6 +66,7 @@ export const CONFIDENCE_JOURNAL = {
   subtitle: 'Combination Cardiorenal Protection — The CONFIDENCE Trial',
   description: 'Evaluate the CONFIDENCE trial and apply it to Week 2 patients: when foundational therapy (ACEi/ARB + SGLT2i) leaves residual albuminuria, does adding finerenone help? The pedagogical payoff is recognizing residual cardiorenal risk and matching combination therapy to the right high-risk patient — David Chen.',
   citation: 'Agarwal R, Filippatos G, Pitt B, et al. Combination Therapy with Finerenone and Empagliflozin in Chronic Kidney Disease and Type 2 Diabetes (CONFIDENCE). N Engl J Med. 2025.',
+  articleUrl: 'https://www.nejm.org/doi/full/10.1056/NEJMoa2410659',
   trial: {
     name: 'CONFIDENCE',
     facts: [

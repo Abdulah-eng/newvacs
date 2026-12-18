@@ -7,9 +7,10 @@ import { makeCase } from './caseFactory.js'
 
 const jamesTue = makeCase({
   id: 'james-tue',
-  PATIENT: { name: 'James Wilson', age: 62, dob: '03/12/1964', sex: 'male', ethnicity: 'White', mrn: 'B-204417' },
+  PATIENT: { name: 'James Wilson', age: 62, dob: '08/19/1964', sex: 'male', ethnicity: 'White', mrn: 'B-204417', lastSeen: '02/14/2026 (PCP)', nextAppt: '05/20/2026 09:30' },
   ENCOUNTER: {
     day: 'Tuesday', type: 'Initial Ambulatory Care Visit', difficulty: 'Core', difficultyTone: 'teal',
+    lastSeen: '02/14/2026 (PCP)', nextAppt: '05/20/2026 09:30',
     setting: 'Collaborative Practice Ambulatory Care Pharmacy Clinic',
     chiefConcern: "My doctor wanted me to check in about my diabetes and blood pressure.",
     snapshotSummary: 'James Wilson is a 62-year-old male referred to ambulatory care pharmacy services for collaborative management of uncontrolled type 2 diabetes mellitus and hypertension in an ambulatory care pharmacy clinic. An SGLT2 inhibitor (empagliflozin) was prescribed four months ago but has no fill history.',
@@ -226,6 +227,7 @@ const jamesWed = makeCase({
   PATIENT: jamesTue.PATIENT,
   ENCOUNTER: {
     day: 'Wednesday', type: '3-Month Follow-Up', difficulty: 'Intermediate', difficultyTone: 'teal',
+    lastSeen: '05/20/2026', nextAppt: '08/19/2026 09:30',
     setting: 'Collaborative Practice Ambulatory Care Pharmacy Clinic',
     chiefConcern: "Things are definitely better, but medications are still expensive.",
     snapshotSummary: '3-month collaborative practice follow-up visit. Empagliflozin 10 mg successfully initiated 3 months ago via patient assistance program. Medication stretching resolved. A1C improved from 8.8% to 7.9%, BP improved from 152/94 to 138/86 mmHg, LDL-C improved from 103 to 84 mg/dL, weight reduced by 2.5 kg.',
@@ -546,6 +548,7 @@ const jamesThu = makeCase({
   PATIENT: jamesTue.PATIENT,
   ENCOUNTER: {
     day: 'Thursday', type: '6-Month Follow-Up', difficulty: 'Advanced', difficultyTone: 'amber',
+    lastSeen: '08/19/2026', nextAppt: '11/18/2026 09:30',
     setting: 'Collaborative Practice Ambulatory Care Pharmacy Clinic',
     chiefConcern: "Things are going pretty well, but I still worry about keeping everything affordable.",
     snapshotSummary: '62-year-old male presenting for scheduled 6-month follow-up (final follow-up) in an ambulatory care pharmacy clinic under collaborative practice agreement. BP is controlled (128/80 mmHg, repeat 126/78 mmHg) and A1C near goal (7.1%), weight down 5.5 kg total, and empagliflozin access maintained without difficulty. Focus on long-term disease maintenance, proactive affordability surveillance, and closing preventive care gaps.',
@@ -861,9 +864,10 @@ const jamesThu = makeCase({
 
 const lindaTue = makeCase({
   id: 'linda-tue',
-  PATIENT: { name: 'Linda Martinez', age: 68, dob: '03/12/1958', sex: 'female', ethnicity: 'Hispanic / Latina', mrn: 'C-892110', allergiesSummary: 'Penicillin (Rash and hives)' },
+  PATIENT: { name: 'Linda Martinez', age: 68, dob: '11/04/1958', sex: 'female', ethnicity: 'Hispanic / Latina', mrn: 'C-892110', allergiesSummary: 'Penicillin (Rash and hives)', lastSeen: '01/22/2026 (Cardiology)', nextAppt: '04/28/2026 14:00' },
   ENCOUNTER: {
     day: 'Tuesday', type: 'Initial Ambulatory Care Visit', difficulty: 'Advanced', difficultyTone: 'amber',
+    lastSeen: '01/22/2026 (Cardiology)', nextAppt: '04/28/2026 14:00',
     setting: 'Collaborative Practice Ambulatory Care Pharmacy Clinic',
     chiefConcern: "My doctor told me my kidneys aren't doing as well as they should be, and honestly that's what worries me the most.",
     snapshotSummary: '68-year-old female with T2DM, HTN, CKD Stage 3a with severe albuminuria, and a prior STEMI. Referred for cardiorenal risk reduction prioritization in an ambulatory care pharmacy clinic.',
@@ -1086,7 +1090,8 @@ const lindaWed = makeCase({
   id: 'linda-wed',
   PATIENT: lindaTue.PATIENT,
   ENCOUNTER: {
-    day: 'Wednesday', type: 'First Follow-Up', difficulty: 'Advanced', difficultyTone: 'amber',
+    day: 'Wednesday', type: '3-Month Follow-Up', difficulty: 'Advanced', difficultyTone: 'amber',
+    lastSeen: '04/28/2026', nextAppt: '07/28/2026 14:00',
     setting: 'Collaborative Practice Ambulatory Care Pharmacy Clinic',
     chiefConcern: "My blood pressure is much better, but I'm still worried about my kidneys.",
     snapshotSummary: '3-month collaborative practice follow-up visit. Blood pressure controlled at 130/78 mmHg (repeat 128/78 mmHg) on lisinopril 40 mg titration. UACR improved from 452 to 330 mg/g (27% reduction), but persistent Category A3. Serum potassium 4.8 mEq/L. LDL-C improved to 76 mg/dL on atorvastatin 40 mg. Sequential prioritization of cardiorenal and secondary ASCVD risk reduction.',
@@ -1390,7 +1395,8 @@ const lindaThu = makeCase({
   id: 'linda-thu',
   PATIENT: lindaTue.PATIENT,
   ENCOUNTER: {
-    day: 'Thursday', type: 'Final Follow-Up', difficulty: 'Advanced', difficultyTone: 'amber',
+    day: 'Thursday', type: '6-Month Follow-Up', difficulty: 'Advanced', difficultyTone: 'amber',
+    lastSeen: '07/28/2026', nextAppt: '10/27/2026 14:00',
     setting: 'Collaborative Practice Ambulatory Care Pharmacy Clinic',
     chiefConcern: "I finally feel like I have a handle on all of this.",
     snapshotSummary: '68-year-old female presenting for scheduled 6-month follow-up (final follow-up / transition of care) in an ambulatory care pharmacy clinic under collaborative practice agreement for management of CKD Stage 3a with improving albuminuria (reclassified from A3 to A2), type 2 diabetes mellitus near goal (A1C 7.2%), controlled hypertension (124/76 mmHg), and secondary ASCVD prevention (prior STEMI s/p PCI/DES, LDL 63 mg/dL on atorvastatin 80 mg + ezetimibe 10 mg). Focus on transition of care, comprehensive maintenance care plan, and lifelong cardiorenal monitoring.',

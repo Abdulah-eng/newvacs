@@ -16,7 +16,7 @@ export const DAYS = [
   { key: 'mon', label: 'Monday', kind: 'learn', title: 'Guideline Review + Quiz', blurb: 'Learn the rules of the game, then pass the 40-item quiz at ≥90% to unlock Tuesday.' },
   { key: 'tue', label: 'Tuesday', kind: 'clinic', title: 'Initial Visits', blurb: 'First contact — review the chart, interview, and write an initial SOAP for each patient.' },
   { key: 'wed', label: 'Wednesday', kind: 'clinic', title: '3-Month Follow-up', blurb: 'Did it work? Reassess response and intensify where needed.' },
-  { key: 'thu', label: 'Thursday', kind: 'clinic', title: '2nd Follow-up', blurb: 'Advanced reasoning — manage evolving response and barriers.' },
+  { key: 'thu', label: 'Thursday', kind: 'clinic', title: '6-Month Follow-up', blurb: 'Advanced reasoning — manage evolving response and barriers.' },
   { key: 'fri', label: 'Friday', kind: 'journal', title: 'Journal Club', blurb: 'Evidence to bedside — apply the FLOW trial, then generate your weekly summary.' },
 ]
 
@@ -63,6 +63,7 @@ export const FLOW_JOURNAL = {
   subtitle: 'GLP-1 Receptor Agonists for Cardiorenal Protection in T2DM + CKD',
   description: 'Apply the FLOW trial to real Week 1 patients. The pedagogical payoff: recognizing which of this week’s patients best matches the high-risk FLOW phenotype, and that GLP-1 RAs are cardiorenal therapy — not just glucose-lowering.',
   citation: 'Perkovic V, Tuttle KR, Rossing P, et al. Effects of Semaglutide on Chronic Kidney Disease in Patients with Type 2 Diabetes (FLOW). N Engl J Med. 2024.',
+  articleUrl: 'https://www.nejm.org/doi/full/10.1056/NEJMoa2403347',
   trial: {
     name: 'FLOW',
     facts: [

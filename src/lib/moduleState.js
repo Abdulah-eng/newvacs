@@ -87,13 +87,25 @@ export function createModuleState(config) {
   function snapshot() {
     const totalCases = config.clinicDays.length * config.patients.length
     let casesGraded = 0
-    for (const d of config.clinicDays) for (const p of config.patients) if (patientComplete(p.id, d)) casesGraded++
+    const scores = []
+    for (const d of config.clinicDays) {
+      for (const p of config.patients) {
+        const st = loadCaseState(config.caseId(p.id, d))
+        if (st.graded === true) {
+          casesGraded++
+          if (typeof st.soapScore === 'number') scores.push(st.soapScore)
+        }
+      }
+    }
+    const soapAvg = scores.length > 0 ? Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 10) / 10 : null
+    const jc = loadCaseState(config.journalId)
+    const journalScore = typeof jc.aiGrade?.total_score === 'number' ? jc.aiGrade.total_score : null
     return {
       pct: Math.round(weekProgress() * 100),
       quizPassed: quizPassed(),
       quizBest: quizBest(),
-      casesGraded, totalCases,
-      journalDone: journalComplete(),
+      casesGraded, totalCases, soapAvg,
+      journalDone: journalComplete(), journalScore,
       complete: weekComplete(),
     }
   }

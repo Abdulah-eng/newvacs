@@ -20,7 +20,7 @@ const michaelTue = makeCase({
   },
   VITALS: { bp: '138/84 mmHg', bpRepeat: '136/82 mmHg', hr: '82 bpm', rr: '18 breaths/min', temp: '98.4°F', spo2: '98%', spo2Qualifier: 'on room air', weight: '102 kg', height: "5'10\"", bmi: '32.2 kg/m²', vitalsTime: '09/09/2026 09:14', flags: {} },
   LABS: [
-    { label: 'BNP', value: '320', unit: 'pg/mL', flag: 'high', labDate: '09/09/2026 07:50' },
+    { label: 'BNP', value: '320', unit: 'pg/mL', flag: 'high', ref: '<100', labDate: '09/09/2026 07:50', note: 'Baseline BNP assay (NT-proBNP not obtained; BNP and NT-proBNP are distinct assays and cannot be compared numerically)' },
     { label: 'K', value: '4.3', unit: 'mEq/L', flag: 'normal', labDate: '09/09/2026 07:50' },
     { label: 'SCr', value: '1.0', unit: 'mg/dL', flag: 'normal', labDate: '09/09/2026 07:50' },
     { label: 'eGFR', value: '88', unit: 'mL/min/1.73m²', flag: 'normal', labDate: '09/09/2026 07:50' },
@@ -218,6 +218,7 @@ const michaelWed = makeCase({
   PATIENT: { ...michaelTue.PATIENT },
   ENCOUNTER: { week: 'Week 4', 
     day: 'Wednesday', type: '3-Month Follow-up', difficulty: 'Core', difficultyTone: 'teal',
+    cardTag: 'HFrEF · GDMT Follow-Up',
     chiefConcern: "I'm taking all the new pills, but I feel a bit dizzy when I stand up.",
     snapshotSummary: 'Michael was started on the 4 pillars. He is experiencing orthostatic hypotension. HCTZ discontinuation is the key management step.',
     diseaseStates: ['HFrEF'],
@@ -226,7 +227,7 @@ const michaelWed = makeCase({
   },
   VITALS: { bp: '106/68', bpRepeat: '104/66', hr: '62', rr: '16', temp: '98.6°F', spo2: '97%', spo2Qualifier: 'on room air', weight: '101 kg', height: "5'10\"", bmi: '31.9', vitalsTime: '09/24/2026 09:14', flags: { bp: 'warn' } },
   LABS: [
-    { label: 'NT-proBNP', value: '165', unit: 'pg/mL', flag: 'high', labDate: '09/24/2026 07:50' },
+    { label: 'NT-proBNP', value: '165', unit: 'pg/mL', flag: 'high', ref: '<125', labDate: '09/24/2026 07:50', note: 'Follow-up NT-proBNP assay (baseline visit measured BNP 320 pg/mL; BNP and NT-proBNP are distinct assays and cannot be compared numerically)' },
     { label: 'K', value: '4.5', unit: 'mEq/L', flag: 'normal', labDate: '09/24/2026 07:50' },
     { label: 'SCr', value: '1.08', unit: 'mg/dL', flag: 'normal', labDate: '09/24/2026 07:50' },
     { label: 'eGFR', value: '80', unit: 'mL/min/1.73m²', flag: 'normal', labDate: '09/24/2026 07:50' }
@@ -234,7 +235,7 @@ const michaelWed = makeCase({
   ALERTS: [],
   PROBLEMS: [
     { name: 'Orthostatic Hypotension (Primary MTP)', detail: 'Volume depletion from HCTZ + Carvedilol + Sacubitril/Valsartan. Target HCTZ for discontinuation while preserving GDMT.', flag: 'high' },
-    { name: 'HFrEF', detail: 'On 4-pillar GDMT x 3 months. Ankle edema resolved, weight down 1 kg from baseline (102 kg to 101 kg), NT-proBNP 165 pg/mL (baseline visit used BNP 320 pg/mL; distinct assays not directly comparable numerically).', flag: 'normal' },
+    { name: 'HFrEF', detail: 'On 4-pillar GDMT x 3 months. Ankle edema resolved, weight down 1 kg from baseline (102 kg to 101 kg), NT-proBNP 165 pg/mL (baseline visit used BNP 320 pg/mL; BNP and NT-proBNP are distinct assays and cannot be compared numerically).', flag: 'normal' },
     { name: 'Hypertension', detail: 'BP low due to GDMT + HCTZ — discontinue HCTZ to raise BP headroom for GDMT maintenance', flag: 'warn' },
   ],
   MEDICATIONS: [
@@ -254,7 +255,7 @@ const michaelWed = makeCase({
     { label: 'Past Surgical History', value: 'Appendectomy at age 24.' }
   ],
   OBJECTIVE_EXTRA: [
-    { label: 'Objective Trend Analysis', value: 'Weight: 101 kg (fluid reduction from baseline 102 kg to 101 kg; edema resolved). Cardiac biomarkers: NT-proBNP 165 pg/mL (significantly improved clinical trend compared to baseline BNP 320 pg/mL; noting difference in assay from baseline BNP to follow-up NT-proBNP). SCr: 1.08 mg/dL / eGFR 80 (stable change from baseline 1.0 / 88). BP: 106/68 mmHg (repeat 104/66 mmHg) — low BP consistent with orthostatic risk.' }
+    { label: 'Objective Trend Analysis', value: 'Weight: 101 kg (fluid reduction from baseline 102 kg to 101 kg; edema resolved). Cardiac biomarkers: NT-proBNP 165 pg/mL (baseline visit measured BNP 320 pg/mL — noting difference in assay from baseline BNP to follow-up NT-proBNP; BNP and NT-proBNP are distinct assays and cannot be compared numerically). SCr: 1.08 mg/dL / eGFR 80 (stable change from baseline 1.0 / 88). BP: 106/68 mmHg (repeat 104/66 mmHg) — low BP consistent with orthostatic risk.' }
   ],
   INTERVIEW_FIELDS: [
     { key: 'dizziness', label: 'Dizziness Assessment', placeholder: 'When does he feel dizzy?' },
@@ -265,7 +266,7 @@ const michaelWed = makeCase({
     'Why is MRA therapy appropriate today?',
     'Should mild orthostatic symptoms change management?',
     'What monitoring is required after spironolactone initiation?',
-    'Why is BNP trending useful?',
+    'Why is same-assay natriuretic peptide trending useful (and why can BNP and NT-proBNP not be compared numerically)?',
     'What is the next long-term goal?'
   ],
   INTERVIEW_KNOWLEDGE: [
@@ -311,7 +312,7 @@ const michaelWed = makeCase({
         {
           key: 'q3',
           q: 'What findings demonstrate treatment efficacy on 4-pillar GDMT?',
-          defaultAnswer: 'HFrEF is clinically improving on 4-pillar GDMT, evidenced by complete resolution of peripheral edema, 1 kg fluid weight reduction (102 kg -> 101 kg), and NT-proBNP 165 pg/mL (improved clinical trend noting distinct assay from baseline BNP 320 pg/mL).'
+          defaultAnswer: 'HFrEF is clinically improving on 4-pillar GDMT, evidenced by complete resolution of peripheral edema, 1 kg fluid weight reduction (102 kg -> 101 kg), and NT-proBNP 165 pg/mL (baseline visit measured BNP 320 pg/mL; BNP and NT-proBNP are distinct assays and cannot be compared numerically).'
         },
         {
           key: 'q4',
@@ -351,6 +352,7 @@ const michaelThu = makeCase({
   PATIENT: { ...michaelTue.PATIENT },
   ENCOUNTER: { week: 'Week 4', 
     day: 'Thursday', type: '6-Month Follow-Up', difficulty: 'Advanced', difficultyTone: '7c3aed',
+    cardTag: 'HFrEF → HFimpEF',
     chiefConcern: "I feel great and my heart function improved. Can I stop taking these medications?",
     snapshotSummary: 'Michael presents to the ambulatory care cardiology clinic for a 6-month follow-up after GDMT optimization (transitioned from carvedilol/dapagliflozin to once-daily metoprolol succinate 100 mg [maximally tolerated dose; HR 62 bpm] and empagliflozin 10 mg). EF improved from 35% to 45% (HFimpEF). Asks about discontinuing medications now that he feels well.',
     diseaseStates: ['HFrEF', 'HFimpEF', 'Hypertension', 'Hyperlipidemia'],
@@ -359,7 +361,7 @@ const michaelThu = makeCase({
   },
   VITALS: { bp: '112/68', bpRepeat: '114/70', hr: '62', rr: '16', temp: '98.1°F', spo2: '98%', spo2Qualifier: 'on room air', weight: '97 kg', height: "5'10\"", bmi: '30.7', vitalsTime: '12/24/2026 09:14', flags: {} },
   LABS: [
-    { label: 'NT-proBNP', value: '92', unit: 'pg/mL', flag: 'normal', labDate: '12/24/2026 07:50' },
+    { label: 'NT-proBNP', value: '92', unit: 'pg/mL', flag: 'normal', ref: '<125', labDate: '12/24/2026 07:50', note: 'Same-assay follow-up NT-proBNP (prior 3-mo NT-proBNP 165 pg/mL; baseline visit measured BNP 320 pg/mL — BNP and NT-proBNP are distinct assays and cannot be compared numerically)' },
     { label: 'Na', value: '137', unit: 'mEq/L', flag: 'normal', labDate: '12/24/2026 07:50' },
     { label: 'K', value: '4.8', unit: 'mEq/L', flag: 'normal', labDate: '12/24/2026 07:50' },
     { label: 'BUN', value: '20', unit: 'mg/dL', flag: 'normal', labDate: '12/24/2026 07:50' },
@@ -397,7 +399,7 @@ const michaelThu = makeCase({
     { label: 'Past Surgical History', value: 'Appendectomy at age 24.' }
   ],
   OBJECTIVE_EXTRA: [
-    { label: 'Objective Trend & Home Vitals', value: 'Repeat Echocardiogram (6-Month): LVEF 45% (significantly improved from baseline LVEF 35%). Mild LV dilation reduced. Echocardiogram interpretation demonstrates improved left ventricular systolic function, consistent with Heart Failure with Improved Ejection Fraction (HFimpEF). Natriuretic peptide downward trend: baseline BNP 320 pg/mL → previous NT-proBNP 165 pg/mL → current NT-proBNP 92 pg/mL (same-assay NT-proBNP 165 to 92 pg/mL, demonstrating marked biochemical improvement from baseline BNP 320 pg/mL). Home vital sign measurements corroborate office blood pressure and heart rate values (home BP average: 115/70 mmHg, home HR average: 62 bpm). Weight: 97 kg (BMI 30.7 kg/m²). Serum potassium (4.8 mEq/L) and eGFR (75 mL/min/1.73m²) are acceptable and non-limiting for MRA/ARNi therapy, supporting safety and continuation of the 4-drug GDMT regimen.' }
+    { label: 'Objective Trend & Home Vitals', value: 'Repeat Echocardiogram (6-Month): LVEF 45% (significantly improved from baseline LVEF 35%). Mild LV dilation reduced. Echocardiogram interpretation demonstrates improved left ventricular systolic function, consistent with Heart Failure with Improved Ejection Fraction (HFimpEF). Cardiac biomarkers: same-assay NT-proBNP improved from previous NT-proBNP 165 pg/mL (3-month) to current NT-proBNP 92 pg/mL (6-month). Baseline visit measured a different assay (baseline BNP 320 pg/mL); BNP and NT-proBNP are distinct assays and cannot be compared numerically. Home vital sign measurements corroborate office blood pressure and heart rate values (home BP average: 115/70 mmHg, home HR average: 62 bpm). Weight: 97 kg (BMI 30.7 kg/m²). Serum potassium (4.8 mEq/L) and eGFR (75 mL/min/1.73m²) are acceptable and non-limiting for MRA/ARNi therapy, supporting safety and continuation of the 4-drug GDMT regimen.' }
   ],
   INTERVIEW_FIELDS: [
     { key: 'discontinuation', label: 'Medication Education & Discontinuation Query', placeholder: 'Address patient question about stopping medications' },
@@ -433,7 +435,7 @@ const michaelThu = makeCase({
         { 
           key: 'q1', 
           q: 'What is the updated diagnosis based on repeat echocardiogram and clinical course?',
-          defaultAnswer: 'Heart Failure with Improved Ejection Fraction (HFimpEF). 58-year-old male with HFrEF (baseline LVEF 35%) shows significant clinical improvement with repeat echocardiogram LVEF 45% (demonstrating improved left ventricular systolic function), marked exercise tolerance improvement (walking 30-40 min), complete resolution of edema, stable weight (97 kg), and NT-proBNP downward trend from baseline 320 pg/mL to previous 165 pg/mL to current 92 pg/mL. Home vital sign measurements corroborate office blood pressure and heart rate values (home BP 115/70 mmHg, home HR 62 bpm). No HF hospitalizations or ED visits since GDMT initiation. Excellent adherence and therapy tolerated without adverse effects. Serum potassium (4.8 mEq/L) and eGFR (75 mL/min/1.73m²) are acceptable and not limiting therapy.'
+          defaultAnswer: 'Heart Failure with Improved Ejection Fraction (HFimpEF). 58-year-old male with HFrEF (baseline LVEF 35%) shows significant clinical improvement with repeat echocardiogram LVEF 45% (demonstrating improved left ventricular systolic function), marked exercise tolerance improvement (walking 30-40 min), complete resolution of edema, stable weight (97 kg), and same-assay NT-proBNP improvement from previous 165 pg/mL (3-month) to current 92 pg/mL (6-month); baseline visit measured BNP 320 pg/mL (distinct assays that cannot be compared numerically). Home vital sign measurements corroborate office blood pressure and heart rate values (home BP 115/70 mmHg, home HR 62 bpm). No HF hospitalizations or ED visits since GDMT initiation. Excellent adherence and therapy tolerated without adverse effects. Serum potassium (4.8 mEq/L) and eGFR (75 mL/min/1.73m²) are acceptable and not limiting therapy.'
         },
         { 
           key: 'q2', 
@@ -1403,7 +1405,7 @@ const robertWed = makeCase({
     { level: "warn", text: "Pre-procedural planning for elective screening colonoscopy (~3 weeks out). Hold Apixaban 5 mg BID for 48 hours prior to procedure. Do NOT initiate LMWH (heparin) bridging." }
   ],
   PROBLEMS: [
-    { name: "1. Persistent Nonvalvular Atrial Fibrillation (AFib) — Periprocedural Anticoagulation Planning", detail: "CHA2DS2-VASc = 6. Elective colonoscopy (~3 weeks out). Hold Apixaban 48h pre-procedure; NO LMWH bridging.", flag: "warn" },
+    { name: "1. Persistent Nonvalvular Atrial Fibrillation (AFib) — Periprocedural Anticoagulation Planning", detail: "CHA2DS2-VASc = 6 (HF +1, HTN +1, Age 76 +2, DM +1, CAD/Vascular +1). Elective colonoscopy (~3 weeks out). Hold Apixaban 48h pre-procedure; NO LMWH bridging.", flag: "warn" },
     { name: "2. Heart Failure with Reduced Ejection Fraction (HFrEF) — Stable", detail: "Diagnosed 4 years ago, LVEF 30% baseline. Clinically stable on 4-pillar GDMT.", flag: "normal" },
     { name: "3. Chronic Kidney Disease Stage 3b (CKD 3b) — Stable", detail: "SCr 1.79 mg/dL, eGFR 39 mL/min/1.73m² (stable). Only 1 of 3 Apixaban dose-reduction criteria met (SCr ≥1.5; age 76 <80, wt 82 kg >60 kg); continue 5 mg BID.", flag: "warn" },
     { name: "4. Coronary Artery Disease (CAD), Type 2 Diabetes (T2DM), Hypertension (HTN) & Hyperlipidemia (HLD) — Stable", detail: "s/p NSTEMI 3 years ago and PCI with DES. HbA1c 6.9%. Stable on Rosuvastatin 40 mg daily and 4-pillar GDMT.", flag: "normal" },

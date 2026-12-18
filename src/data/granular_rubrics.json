@@ -14658,9 +14658,9 @@
     },
     {
       "id": "1A.3",
-      "description": "Visit type: first follow-up / scheduled follow-up / ambulatory care visit",
+      "description": "Visit type: 3-month follow-up / first follow-up / scheduled follow-up / ambulatory care visit",
       "points": 0.4,
-      "fullCredit": "States follow-up visit / scheduled follow-up",
+      "fullCredit": "States 3-month follow-up / follow-up visit / scheduled follow-up",
       "halfCredit": "States visit, no type",
       "zeroCredit": "Omits"
     },
@@ -47464,18 +47464,18 @@
     },
     {
       "id": "2B.8",
-      "description": "BNP current: 92 pg/mL",
+      "description": "NT-proBNP current: 92 pg/mL (follow-up NT-proBNP assay; distinct from baseline BNP)",
       "points": 0.7,
-      "fullCredit": "States current BNP 92 pg/mL",
-      "halfCredit": "BNP stated, value imprecise",
+      "fullCredit": "States current NT-proBNP 92 pg/mL (or accepts if student explicitly notes follow-up assay)",
+      "halfCredit": "NT-proBNP stated, value imprecise",
       "zeroCredit": "Omits"
     },
     {
       "id": "2B.9",
-      "description": "BNP previous: 165 pg/mL",
+      "description": "NT-proBNP previous: 165 pg/mL (3-month follow-up assay)",
       "points": 0.5,
-      "fullCredit": "States previous BNP 165 pg/mL",
-      "halfCredit": "States prior BNP, no value",
+      "fullCredit": "States previous NT-proBNP 165 pg/mL",
+      "halfCredit": "States prior NT-proBNP, no value",
       "zeroCredit": "Omits"
     },
     {
@@ -63532,7 +63532,7 @@
       "id": "1B.9",
       "description": "Reports inadequate, nonrestorative sleep (5–6 hours nightly) despite fatigue",
       "points": 0.25,
-      "fullCredit": "States inadequate, nonrestorative sleep (5–6 hours nightly) despite fatigue",
+      "fullCredit": "States inadequate, nonrestorative sleep (5–6 hours nightly) despite fatigue (never require adequate sleep)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -64996,7 +64996,7 @@
       "id": "4C.4",
       "description": "Acknowledges no previous tobacco quit attempts in counseling (future quit would be first)",
       "points": 0.3,
-      "fullCredit": "Acknowledges no prior tobacco quit attempts (never penalize omitting fabricated prior quit)",
+      "fullCredit": "Acknowledges no prior tobacco quit attempts or omits prior-quit discussion since patient has never tried to quit (never penalize omitting a fabricated prior quit attempt)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -67606,9 +67606,9 @@
     },
     {
       "id": "1B.24",
-      "description": "Believes she will eventually stop smoking completely",
+      "description": "Maintains 4 weeks of complete tobacco abstinence with cravings improved using walking and deep breathing",
       "points": 0.2092,
-      "fullCredit": "States 4 weeks completely tobacco-free / sustained cessation (or believes will stop completely)",
+      "fullCredit": "States 4 weeks completely tobacco-free with cravings managed via walking and deep breathing (never require future smoking cessation belief)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -67982,9 +67982,9 @@
     },
     {
       "id": "1G.4",
-      "description": "Patient anticipates eventual complete tobacco abstinence",
+      "description": "Patient committed to maintaining complete tobacco abstinence (4 weeks tobacco-free)",
       "points": 0.4184,
-      "fullCredit": "States 4 weeks completely tobacco-free / sustained cessation (or believes will stop completely)",
+      "fullCredit": "States 4 weeks completely tobacco-free / committed to sustained abstinence and relapse prevention",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -68702,10 +68702,10 @@
     },
     {
       "id": "3E.2",
-      "description": "Current status: near abstinence",
+      "description": "Current status: 4 weeks of complete tobacco abstinence (0 cigarettes/day)",
       "points": 0.43,
-      "fullCredit": "States near abstinence",
-      "halfCredit": "States significant reduction, not near abstinence",
+      "fullCredit": "States 4 weeks complete tobacco abstinence (0 cigarettes/day)",
+      "halfCredit": "States quit smoking, missing 4-week duration",
       "zeroCredit": "Omits"
     },
     {
@@ -68718,9 +68718,9 @@
     },
     {
       "id": "3E.4",
-      "description": "Stage of change: preparation stage",
+      "description": "Stage of change: Action stage (recent cessation, 4 weeks tobacco-free)",
       "points": 0.67,
-      "fullCredit": "States preparation stage",
+      "fullCredit": "States Action stage (or recent cessation / 4 weeks tobacco-free; never require preparation stage)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -68734,25 +68734,25 @@
     },
     {
       "id": "3E.6",
-      "description": "Significantly increased readiness for cessation noted",
+      "description": "Sustained motivation and confidence to remain tobacco-free",
       "points": 0.42,
-      "fullCredit": "States significantly increased readiness",
+      "fullCredit": "States sustained confidence or motivation to remain tobacco-free",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
     {
       "id": "3E.7",
-      "description": "Patient believes complete abstinence is achievable",
+      "description": "Patient demonstrates commitment to maintaining complete tobacco abstinence long-term",
       "points": 0.37,
-      "fullCredit": "States believes abstinence achievable",
+      "fullCredit": "States commitment to maintaining complete tobacco abstinence",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
     {
       "id": "3E.8",
-      "description": "Tobacco reduction associated with improved mood, reduced stress, and healthier coping",
+      "description": "Tobacco abstinence associated with improved mood, reduced stress, and healthier coping",
       "points": 0.52,
-      "fullCredit": "States associated with improved mood, stress, and coping",
+      "fullCredit": "States abstinence/cessation associated with improved mood, stress, and healthier coping",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -68766,17 +68766,17 @@
     },
     {
       "id": "3E.10",
-      "description": "Goal: support complete tobacco cessation",
+      "description": "Goal: maintain complete tobacco abstinence and prevent relapse",
       "points": 0.37,
-      "fullCredit": "States support complete cessation",
+      "fullCredit": "States goal to maintain complete abstinence and prevent relapse",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
     {
       "id": "3E.11",
-      "description": "Guideline-supported pharmacotherapy options for future consideration enumerated (acceptable per USPSTF and VA/DoD CPG 2026: NRT [nicotine transdermal patch, lozenge, gum, inhaler, or nasal spray], bupropion SR, or varenicline)",
+      "description": "Relapse-prevention coping strategies reinforced (and FDA-approved cessation options noted only if needed for relapse risk)",
       "points": 0.37,
-      "fullCredit": "Lists at least one FDA-approved cessation pharmacotherapy option",
+      "fullCredit": "Reinforces coping strategies and relapse prevention (or mentions FDA-approved cessation options if needed for relapse risk; never require initiating a new quit date)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -73242,9 +73242,9 @@
     },
     {
       "id": "4E.9",
-      "description": "Note: pharmacotherapy not initiated; patient not at action stage (per USPSTF: provide pharmacotherapy when patient is ready — acceptable options: NRT [patch, gum, lozenge, inhaler, nasal spray], bupropion SR, varenicline)",
+      "description": "Pharmacotherapy readiness: discusses/offers OTC NRT (patch/gum) or cessation pharmacotherapy for upcoming quit date within 2 weeks",
       "points": 0.6,
-      "fullCredit": "States no pharmacotherapy initiated; patient not at action stage",
+      "fullCredit": "Offers/discusses OTC NRT or guideline-supported cessation pharmacotherapy for the upcoming 2-week target quit date (or notes pharmacotherapy starts at quit date)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -73684,9 +73684,9 @@
     },
     {
       "id": "1B.18",
-      "description": "Significant improvement in family and social relationships; no longer isolates socially",
+      "description": "Marital reconciliation in progress (improved communication, dinners together, increased spousal support while living separated in apartment) and active hobbies/social engagement",
       "points": 0.4,
-      "fullCredit": "States marital reconciliation in progress (communicating better, dinner together, living separated) and reduced social isolation",
+      "fullCredit": "States marital reconciliation in progress (communicating better, dinners together, living separated) and/or improved social/family engagement",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -75750,9 +75750,9 @@
     },
     {
       "id": "1B.12",
-      "description": "Functional impairment: isolates from spouse / reduced emotional engagement",
+      "description": "Functional/interpersonal impairment: separated from spouse, lives alone, limited social support and reduced emotional engagement",
       "points": 0.25,
-      "fullCredit": "States marital/spousal impact with isolation",
+      "fullCredit": "States separated/living alone with limited social support or reduced emotional engagement",
       "halfCredit": "States relationship impact, no detail",
       "zeroCredit": "Omits"
     },
@@ -76006,9 +76006,9 @@
     },
     {
       "id": "1D.10",
-      "description": "Relationship impact: symptoms affected marriage — isolates from spouse, little emotional energy for social engagement",
+      "description": "Relationship & social support: separated from spouse, lives alone, limited social support (brother provides support; desire to reconcile is motivating factor)",
       "points": 0.55,
-      "fullCredit": "States marital impact with isolation and low emotional energy",
+      "fullCredit": "States separated/living alone with limited social support, brother support, or desire for marital reconciliation",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -76270,9 +76270,9 @@
     },
     {
       "id": "1G.7",
-      "description": "Patient goal: improved spousal relationship / more emotional energy for family",
+      "description": "Patient goal: desire to feel better and reconcile with wife",
       "points": 0.35,
-      "fullCredit": "States improved marital or family engagement as goal",
+      "fullCredit": "States desire to feel better and/or desire to reconcile with wife",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -77912,9 +77912,9 @@
     },
     {
       "id": "1B.21",
-      "description": "Decreased social isolation",
+      "description": "Functional/recreational recovery: improved work functioning, resumed hobbies (woodworking, truck restoration), and planning family vacation while separated/living alone",
       "points": 0.202,
-      "fullCredit": "States less social isolation",
+      "fullCredit": "States improved work functioning, resumed hobbies, or family vacation planning while separated/living alone (never require decreased social isolation or time with spouse)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -78200,17 +78200,17 @@
     },
     {
       "id": "1D.10",
-      "description": "Social engagement: increased",
+      "description": "Social & support context: separated, lives alone; primary support from CBT sessions and behavioral health clinic; resumed hobbies and vacation plans",
       "points": 0.303,
-      "fullCredit": "States increased social engagement",
+      "fullCredit": "Documents CBT/clinic as primary support and/or resumed hobbies/work/vacation plans while separated and living alone",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
     {
       "id": "1D.11",
-      "description": "Social isolation decreased from prior visit",
+      "description": "Support network status: primary support is CBT/behavioral health clinic (uncertain about other support; separated, lives alone)",
       "points": 0.2525,
-      "fullCredit": "States isolation decreased",
+      "fullCredit": "Documents separated/living alone with CBT/clinic as primary support (never deduct for omitting decreased social isolation)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },
@@ -79136,9 +79136,9 @@
     },
     {
       "id": "3D.7",
-      "description": "Social isolation decreased",
+      "description": "Functional recovery supported by work efficiency, resumed hobbies, and CBT/clinic engagement",
       "points": 0.25,
-      "fullCredit": "States decreased social isolation",
+      "fullCredit": "States improved work, hobbies, family vacation plans, or CBT/clinic engagement (never require unsupported decreased social isolation)",
       "halfCredit": "—",
       "zeroCredit": "—"
     },

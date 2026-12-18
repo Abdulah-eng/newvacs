@@ -1,6 +1,10 @@
 import React from 'react'
 import { loadCaseState, saveCaseState } from '../../lib/storage'
-import { ChevronLeft, Award, GraduationCap, ClipboardList, FlaskConical, TrendingUp, AlertTriangle, CheckCircle2 } from 'lucide-react'
+import { CASE_BY_ID } from '../../data/cases'
+import {
+  ChevronLeft, Award, GraduationCap, ClipboardList, FlaskConical,
+  TrendingUp, AlertTriangle, CheckCircle2, Eye
+} from 'lucide-react'
 
 const band = pct => pct >= 85 ? { t: 'text-teal', b: 'bg-teal/10' } : pct >= 65 ? { t: 'text-teal', b: 'bg-teal/5' } : pct >= 40 ? { t: 'text-amber-600', b: 'bg-amber-50' } : { t: 'text-red-500', b: 'bg-red-50' }
 
@@ -12,25 +16,41 @@ export default function WeeklySummary({ week, onBack }) {
 
   const rows = patients.map(p => {
     const cells = clinicDays.map(d => {
-      const st = loadCaseState(caseId(p.id, d))
-      return { day: d, graded: st.graded === true, score: typeof st.soapScore === 'number' ? st.soapScore : null }
+      const cid = caseId(p.id, d)
+      const st = loadCaseState(cid)
+      const caseDef = CASE_BY_ID[cid]
+      const discovered = Object.values(st.discovered || {}).filter(Boolean).length
+      const expectedHidden = caseDef?.INTERVIEW_FIELDS?.length || caseDef?.INTERVIEW_KNOWLEDGE?.length || 0
+      return {
+        day: d,
+        cid,
+        graded: st.graded === true,
+        score: typeof st.soapScore === 'number' ? st.soapScore : null,
+        discovered,
+        expectedHidden,
+      }
     })
     return { patient: p, cells }
   })
 
   const scores = rows.flatMap(r => r.cells).filter(c => c.score != null).map(c => c.score)
-  const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null
+  const avg = scores.length ? Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 10) / 10 : null
   const gradedCount = rows.flatMap(r => r.cells).filter(c => c.graded).length
   const journalDone = state.journalComplete()
-  
-  const discoveredHiddenCount = rows.flatMap(r => r.cells).reduce((acc, c) => {
-    const st = loadCaseState(caseId(r.patient.id, c.day))
-    return acc + Object.keys(st.discovered || {}).length
-  }, 0)
+
+  const discoveredHiddenCount = rows.reduce(
+    (acc, r) => acc + r.cells.reduce((cellAcc, c) => cellAcc + c.discovered, 0),
+    0
+  )
+  const totalHiddenCount = rows.reduce(
+    (acc, r) => acc + r.cells.reduce((cellAcc, c) => cellAcc + c.expectedHidden, 0),
+    0
+  )
 
   const jc = loadCaseState(journal?.id || 'none')
   const jcAnswered = journal?.questions ? journal.questions.filter(q => (jc.responses?.[q.id] || '').trim().length > 0).length : 0
   const jcTotal = journal?.questions?.length || 0
+  const jcScore = typeof jc.aiGrade?.total_score === 'number' ? jc.aiGrade.total_score : null
 
   // strengths / growth heuristics
   const strengths = []
@@ -51,36 +71,72 @@ export default function WeeklySummary({ week, onBack }) {
   const SUMMARY_KEY = `summary-${week.id}`
   const [aiSummary, setAiSummary] = React.useState(() => {
     const s = loadCaseState(SUMMARY_KEY)
-    return s.overall_weekly_score ? s : null
+    return s && s.overall_weekly_score !== undefined ? s : null
   })
   const [loadingAi, setLoadingAi] = React.useState(false)
+  const [aiError, setAiError] = React.useState('')
 
   async function generateAiSummary() {
     setLoadingAi(true)
+    setAiError('')
     try {
+      const diseaseStates = module.title
+        .replace(/^Week\s+\d+\s*[—–-]\s*/i, '')
+        .split(/\s*[+&]\s*/)
+        .filter(Boolean)
+
+      const detailedSoapScores = rows.flatMap(r =>
+        r.cells
+          .filter(c => c.score != null)
+          .map(c => ({
+            patient: r.patient.name,
+            day: dayLabel(c.day),
+            score: c.score,
+          }))
+      )
+
+      const firstScore = quiz.firstScore ?? quiz.attempts?.[0]?.score ?? 0
+      const finalScore = quiz.bestScore || 0
+
       const res = await fetch('/api/ai/weekly-summary', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          studentName: 'Demo Student', // In real app, fetch from Supabase auth
           weekNumber: week.index,
           weekTitle: module.title,
-          diseaseStates: module.subtitle.split(' + '),
-          quizFirstScore: quiz.firstScore || quiz.attempts[0]?.score || 0,
-          quizFinalScore: quiz.bestScore || 0,
-          quizAttempts: quiz.attempts.length,
-          soapScores: rows.flatMap(r => r.cells).filter(c => c.score != null).map(c => c.score),
-          journalScore: journalDone ? (jc.aiGrade?.total_score || 100) : 0,
-          hiddenInfoStats: { discovered: discoveredHiddenCount, total: clinicDays.length * patients.length * 3 } // Approx 3 hidden facts per case
-        })
+          diseaseStates: diseaseStates.length > 0 ? diseaseStates : [module.subtitle],
+          quizFirstScore: firstScore,
+          quizFinalScore: finalScore,
+          quizAttempts: quiz.attempts?.length || 0,
+          soapScores: detailedSoapScores,
+          journalScore: jcScore ?? (journalDone ? 100 : 0),
+          hiddenInfoStats: {
+            discovered: discoveredHiddenCount,
+            total: totalHiddenCount || clinicDays.length * patients.length * 3,
+          },
+        }),
       })
       const data = await res.json()
-      if (data.error) throw new Error(data.error)
-      setAiSummary(data)
-      saveCaseState(SUMMARY_KEY, data)
+      if (!res.ok || data.error) {
+        throw new Error(data.error || 'Failed to generate AI summary.')
+      }
+
+      const storedPayload = {
+        ...data,
+        _meta: {
+          quizFirstScore: firstScore,
+          quizFinalScore: finalScore,
+          soapAverage: avg,
+          journalScore: jcScore,
+          discoveredHiddenCount,
+          totalHiddenCount,
+        },
+      }
+      setAiSummary(storedPayload)
+      saveCaseState(SUMMARY_KEY, storedPayload)
     } catch (err) {
       console.error(err)
-      alert("Failed to generate AI summary.")
+      setAiError(err.message || 'Failed to generate AI summary.')
     } finally {
       setLoadingAi(false)
     }
@@ -102,16 +158,40 @@ export default function WeeklySummary({ week, onBack }) {
 
       <div className="max-w-4xl mx-auto px-6 py-8 space-y-6">
         {/* top stats */}
-        <div className="grid sm:grid-cols-3 gap-4">
-          <Stat icon={GraduationCap} label="Monday quiz (best)" value={quiz.bestScore ? `${quiz.bestScore}%` : '—'}
-            sub={quiz.attempts.length ? `First ${quiz.firstScore ?? quiz.attempts[0]?.score}% · ${quiz.attempts.length} attempt${quiz.attempts.length === 1 ? '' : 's'}` : 'Not attempted'} good={quiz.bestScore >= 90} />
-          <Stat icon={ClipboardList} label="Avg SOAP score" value={avg != null ? `${avg}%` : '—'} sub={`${gradedCount} of ${totalCases} cases graded`} good={avg != null && avg >= 65} />
-          <Stat icon={FlaskConical} label={`${journal?.trial?.name || 'Journal'} journal club`} value={journalDone ? 'Complete' : `${jcAnswered}/${jcTotal}`} sub={journalDone ? 'All prompts answered' : 'In progress'} good={journalDone} />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <Stat
+            icon={GraduationCap}
+            label="Monday quiz (best)"
+            value={quiz.bestScore ? `${quiz.bestScore}%` : '—'}
+            sub={quiz.attempts?.length ? `First ${quiz.firstScore ?? quiz.attempts[0]?.score}% · ${quiz.attempts.length} attempt${quiz.attempts.length === 1 ? '' : 's'}` : 'Not attempted'}
+            good={quiz.bestScore >= 90}
+          />
+          <Stat
+            icon={ClipboardList}
+            label="Avg SOAP score"
+            value={avg != null ? `${avg}%` : '—'}
+            sub={`${gradedCount} of ${totalCases} cases graded`}
+            good={avg != null && avg >= 65}
+          />
+          <Stat
+            icon={FlaskConical}
+            label={`${journal?.trial?.name || 'Journal'} journal club`}
+            value={jcScore != null ? `${jcScore}%` : journalDone ? 'Complete' : `${jcAnswered}/${jcTotal}`}
+            sub={jcScore != null ? `${jcAnswered}/${jcTotal} prompts · AI graded` : journalDone ? 'All prompts answered' : 'In progress'}
+            good={journalDone}
+          />
+          <Stat
+            icon={Eye}
+            label="Hidden info discovered"
+            value={totalHiddenCount > 0 ? `${discoveredHiddenCount} / ${totalHiddenCount}` : `${discoveredHiddenCount}`}
+            sub="Across patient interviews"
+            good={totalHiddenCount > 0 && discoveredHiddenCount >= Math.ceil(totalHiddenCount * 0.7)}
+          />
         </div>
 
         {/* SOAP matrix */}
         <div className="rounded-2xl border border-slate-200 bg-white shadow-sm p-5">
-          <h2 className="font-head text-lg text-navy mb-3">SOAP scores by patient & day</h2>
+          <h2 className="font-head text-lg text-navy mb-3">SOAP scores by patient &amp; day</h2>
           <div className="overflow-x-auto">
             <table className="w-full text-[13px]">
               <thead>
@@ -146,10 +226,19 @@ export default function WeeklySummary({ week, onBack }) {
         </div>
 
         {/* AI Generator Button */}
-        <div className="text-center py-4">
-          <button onClick={generateAiSummary} disabled={loadingAi} className="inline-flex items-center gap-2 rounded-lg bg-navy px-6 py-3 text-[14px] font-semibold text-white hover:bg-navydark transition disabled:opacity-50">
-            {loadingAi ? 'Generating Comprehensive AI Summary...' : 'Generate Comprehensive AI Summary'}
+        <div className="text-center py-2 space-y-3">
+          <button
+            onClick={generateAiSummary}
+            disabled={loadingAi}
+            className="inline-flex items-center gap-2 rounded-lg bg-navy px-6 py-3 text-[14px] font-semibold text-white hover:bg-navydark transition disabled:opacity-50"
+          >
+            {loadingAi ? 'Generating Comprehensive AI Summary...' : aiSummary ? 'Regenerate Comprehensive AI Summary' : 'Generate Comprehensive AI Summary'}
           </button>
+          {aiError && (
+            <div className="max-w-xl mx-auto rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] text-red-700">
+              {aiError}
+            </div>
+          )}
         </div>
 
         {/* AI Summary Display or Static Fallback */}
@@ -165,7 +254,7 @@ export default function WeeklySummary({ week, onBack }) {
               <div>
                 <p className="text-[14px] text-slate-700 leading-relaxed italic border-l-2 border-teal pl-3">{aiSummary.summary_narrative}</p>
               </div>
-              
+
               <div className="grid md:grid-cols-2 gap-5">
                 <div>
                   <h4 className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-teal mb-2"><CheckCircle2 size={15}/> Key Strengths</h4>
@@ -192,6 +281,13 @@ export default function WeeklySummary({ week, onBack }) {
                 </div>
               </div>
 
+              {aiSummary.readiness_statement && (
+                <div className="bg-teal/5 p-4 rounded-xl border border-teal/20">
+                  <h4 className="text-[12px] font-bold uppercase tracking-wide text-teal mb-1">Readiness Assessment</h4>
+                  <p className="text-[13px] text-slate-700">{aiSummary.readiness_statement}</p>
+                </div>
+              )}
+
               <div className="bg-blue-50/50 p-4 rounded-xl border border-blue-100">
                 <h4 className="text-[13px] font-bold text-navy mb-2">Recommendations for Next Week</h4>
                 <p className="text-[13px] text-slate-600 mb-3">{aiSummary.recommendations}</p>
@@ -217,7 +313,6 @@ export default function WeeklySummary({ week, onBack }) {
             </div>
           </div>
         )}
-
       </div>
     </div>
   )

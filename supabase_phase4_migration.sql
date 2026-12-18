@@ -235,3 +235,20 @@ CREATE POLICY "jcg_own" ON journal_club_grades FOR SELECT
     submission_id IN (SELECT id FROM journal_club_submissions WHERE user_id = auth.uid())
     OR is_admin_or_school()
   );
+
+-- weekly_summaries & cumulative_summaries: allow student upsert/update on own records
+DROP POLICY IF EXISTS "ws_insert_own" ON weekly_summaries;
+CREATE POLICY "ws_insert_own" ON weekly_summaries FOR INSERT
+  WITH CHECK (user_id = auth.uid());
+DROP POLICY IF EXISTS "ws_update_own" ON weekly_summaries;
+CREATE POLICY "ws_update_own" ON weekly_summaries FOR UPDATE
+  USING (user_id = auth.uid())
+  WITH CHECK (user_id = auth.uid());
+
+DROP POLICY IF EXISTS "cs_insert_own" ON cumulative_summaries;
+CREATE POLICY "cs_insert_own" ON cumulative_summaries FOR INSERT
+  WITH CHECK (user_id = auth.uid());
+DROP POLICY IF EXISTS "cs_update_own" ON cumulative_summaries;
+CREATE POLICY "cs_update_own" ON cumulative_summaries FOR UPDATE
+  USING (user_id = auth.uid())
+  WITH CHECK (user_id = auth.uid());

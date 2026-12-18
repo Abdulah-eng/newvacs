@@ -4,7 +4,7 @@ import { JOURNAL_CLUB, SELF_RATINGS } from '../data/journalClub'
 import { loadCaseState, saveCaseState } from '../lib/storage'
 import {
   ChevronLeft, BookOpen, FlaskConical, Target, TrendingUp, ShieldCheck,
-  CheckCircle2, Eye, EyeOff, Award, ListChecks,
+  CheckCircle2, Award, ListChecks, ExternalLink,
 } from 'lucide-react'
 
 const SUMMARY_FIELDS = [
@@ -69,7 +69,19 @@ export default function JournalClubPage({ onBack, config = JOURNAL_CLUB, weekId 
 
       <div className="max-w-4xl mx-auto px-6 py-8">
         <p className="text-[14px] text-slate-600 leading-relaxed mb-2">{JC.description}</p>
-        <p className="text-[12px] text-slate-400 italic mb-6">{JC.citation}</p>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <p className="text-[12px] text-slate-400 italic flex-1 min-w-[240px]">{JC.citation}</p>
+          {JC.articleUrl && (
+            <a
+              href={JC.articleUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-teal/30 bg-teal/5 px-3.5 py-1.5 text-[12px] font-semibold text-teal hover:bg-teal hover:text-white transition shrink-0"
+            >
+              <ExternalLink size={13} /> Open Assigned Article (NEJM)
+            </a>
+          )}
+        </div>
 
         {/* Progress / completion */}
         <div className="mb-6 rounded-xl border border-slate-200 bg-white shadow-sm p-4">

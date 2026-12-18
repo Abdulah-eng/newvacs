@@ -29,18 +29,29 @@ export async function syncToSupabase(caseId, state) {
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return
 
-    // 0. Weekly Summary
+    // 0. Weekly Summary (schema uses score_rollup JSONB + summary_text)
     if (caseId.startsWith('summary-')) {
       const weekStr = caseId.split('-')[1] || 'week1'
       const dbWeekId = await resolveWeekId(weekStr)
       if (!dbWeekId) return
       if (state.overall_weekly_score !== undefined) {
         await saveWeeklySummary(dbWeekId, {
-          quiz_first_score: state._meta?.quizFirstScore || 0,
-          quiz_final_score: state._meta?.quizFinalScore || 0,
-          journal_score: state._meta?.journalScore || 0,
-          overall_score: state.overall_weekly_score,
-          summary_json: state,
+          summary_text: state.summary_narrative || '',
+          key_strengths: state.key_strengths || '',
+          reasoning_gaps: state.clinical_reasoning_gaps || '',
+          missed_monitoring: state.missed_monitoring_items || '',
+          missed_counseling: state.missed_counseling_points || '',
+          missed_hidden_info: state.missed_hidden_info || '',
+          guideline_review_topics: state.guideline_review_topics || '',
+          readiness_statement: state.readiness_statement || '',
+          recommendations: state.recommendations || '',
+          score_rollup: {
+            quiz_first: state._meta?.quizFirstScore || 0,
+            quiz_final: state._meta?.quizFinalScore || 0,
+            journal_score: state._meta?.journalScore ?? null,
+            overall: state.overall_weekly_score,
+            ai_summary: state,
+          },
         })
       }
       return
@@ -266,8 +277,9 @@ export async function hydrateAllWeeks() {
     // 4. Weekly Summaries
     for (const summary of summaries || []) {
       const wn = weekNumByUuid.get(summary.week_id) || 1
-      if (summary.summary_json) {
-        localStorage.setItem(`vacs::summary-week${wn}`, JSON.stringify(summary.summary_json))
+      const payload = summary.score_rollup?.ai_summary || summary.summary_json || null
+      if (payload) {
+        localStorage.setItem(`vacs::summary-week${wn}`, JSON.stringify(payload))
       }
     }
   } catch (err) {

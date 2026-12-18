@@ -36,8 +36,13 @@ export default function PatientRail({ week, dayKey, onOpenCase }) {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <h3 className={`font-head text-lg ${unlocked ? 'text-navy' : 'text-slate-400'}`}>{p.name}</h3>
-                    <Badge tone={unlocked ? 'teal' : 'slate'}>{p.tag}</Badge>
+                    <Badge tone={unlocked ? 'teal' : 'slate'}>{c?.ENCOUNTER?.cardTag || p.tag}</Badge>
                     {complete && <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal/10 text-teal ring-1 ring-teal/20"><CheckCircle2 size={12} /> Complete</span>}
+                    {complete && typeof st.soapScore === 'number' && (
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-navy/10 text-navy">
+                        Score: {st.soapScore}%
+                      </span>
+                    )}
                     {started && <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-600 ring-1 ring-amber-200">In progress</span>}
                   </div>
                   <p className={`text-[12px] mt-0.5 ${unlocked ? 'text-slate-500' : 'text-slate-400'}`}>

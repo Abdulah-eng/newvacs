@@ -65,6 +65,7 @@ export const ESCAPE_TRD_JOURNAL = {
   subtitle: "Escalating Therapy After Antidepressant Failure — The ESCAPE-TRD Trial",
   description: "Evaluate the ESCAPE-TRD trial and apply it to Week 5 patients. The pedagogical payoff: distinguishing nonadherence from true treatment-resistant depression, and understanding when escalation to advanced therapies like esketamine is clinically justified.",
   citation: "Daly EJ, Singh JB, Fedgchin M, et al. Esketamine Nasal Spray versus Quetiapine Extended Release for Treatment-Resistant Depression. N Engl J Med. 2023;388:227-239.",
+  articleUrl: "https://www.nejm.org/doi/full/10.1056/NEJMoa2304145",
   trial: {
     name: "ESCAPE-TRD",
     facts: [

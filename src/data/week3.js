@@ -68,6 +68,7 @@ export const MATINEE_JOURNAL = {
   subtitle: "Targeting Eosinophilic Inflammation Beyond Optimized Inhaled Therapy",
   description: "Evaluate the MATINEE trial and apply it to Week 3 patients. The pedagogical payoff: understanding when biologic therapy is justified in eosinophilic COPD, and that a high eosinophil count alone is not sufficient — it must be combined with exacerbation burden and optimized inhaled therapy.",
   citation: "Pavord ID, Rabe KF, Martinez FJ, et al. Mepolizumab to Prevent Exacerbations in COPD with an Eosinophilic Phenotype (MATINEE). N Engl J Med. 2025.",
+  articleUrl: "https://www.nejm.org/doi/full/10.1056/NEJMoa2413181",
   trial: {
     name: "MATINEE",
     facts: [

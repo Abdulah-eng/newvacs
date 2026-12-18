@@ -21,11 +21,11 @@ import { MODULE5, PATIENTS5, caseIdFor5, GUIDELINE_REVIEW5, ESCAPE_TRD_JOURNAL }
 import { QUIZ_ITEMS as QUIZ5, PASS_THRESHOLD as PASS5 } from './quiz5'
 import { buildDebrief5, CLOSING5, replyTo5 } from './preceptorDebrief5'
 // Shared day skeleton (keys/kinds identical across weeks); blurbs are week-specific.
-const days = (journalName) => [
+const days = (journalName, thuTitle = '2nd Follow-up') => [
   { key: 'mon', label: 'Monday', kind: 'learn', title: 'Guideline Review + Quiz', blurb: 'Learn the rules of the game, then pass the quiz at ≥90% to unlock Tuesday.' },
   { key: 'tue', label: 'Tuesday', kind: 'clinic', title: 'Initial Visits', blurb: 'First contact — review the chart, interview, and write an initial SOAP for each patient.' },
   { key: 'wed', label: 'Wednesday', kind: 'clinic', title: '3-Month Follow-up', blurb: 'Did it work? Reassess response and intensify where needed.' },
-  { key: 'thu', label: 'Thursday', kind: 'clinic', title: '2nd Follow-up', blurb: 'Advanced reasoning — manage evolving response and barriers.' },
+  { key: 'thu', label: 'Thursday', kind: 'clinic', title: thuTitle, blurb: 'Advanced reasoning — manage evolving response and barriers.' },
   { key: 'fri', label: 'Friday', kind: 'journal', title: 'Journal Club', blurb: `Evidence to bedside — apply the ${journalName} trial, then debrief and generate your weekly summary.` },
 ]
 
@@ -33,7 +33,7 @@ export const WEEK1 = {
   id: 'week1', index: 1,
   module: MODULE,
   blurb: 'Hypertension and type 2 diabetes — uncover hidden nonadherence and OTC contributors, then drive cardiorenal therapy in a high-risk patient.',
-  days: days('FLOW'),
+  days: days('FLOW', '6-Month Follow-up'),
   patients: PATIENTS,
   clinicDays: CLINIC_DAYS,
   caseId: caseIdFor,
